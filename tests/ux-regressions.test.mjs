@@ -22,3 +22,24 @@ test("returning homepage ignores untouched wizard and tolerates malformed deep l
   assert.equal(buildContinueJourney({wizardDraft:{wizardStep: 1}})[0].href, "#example-case");
   assert.equal(routeForHash("#%"), "home");
 });
+
+test("MOD-C01 reader exposes the complete learner journey and preserves source status", async () => {
+  const { StubDocument } = await import("./stub_document.mjs");
+  const { StubElement } = await import("./stub_element.mjs");
+  const { mountCourseReader } = await import("../course-reader.js");
+  const raw = JSON.parse(await readFile(new URL("../backward-design-module.json", import.meta.url), "utf8"));
+  const doc = new StubDocument();
+  globalThis.document = doc;
+  const root = new StubElement("main");
+  await mountCourseReader(root, {
+    storage: { getItem: () => null, setItem() {} },
+    load: async (name) => name === "backward-design-module.json" ? raw : name === "micro-modules.json" ? { modules: [] } : { nodes: [] },
+  }).open("backward-design-for-language-teachers");
+  const collectText = (node) => [node.textContent || "", ...(node.children || []).map(collectText)].join(" ");
+  const rendered = collectText(root);
+  for (const step of ["Start here: check your prior knowledge", "Theory: backward design", "Teaching case", "Guided practice", "Independent practice", "Formative rubric", "Use feedback and revise", "Transfer: try an unfamiliar skill or context", "Reflection questions", "Course information"])
+    assert.ok(rendered.includes(step), `missing learner-facing step: ${step}`);
+  assert.ok(rendered.includes("approved"), "reader must show supplied course status");
+  assert.ok(rendered.includes("All rights reserved by publisher; citation only."), "reader must retain source-use terms");
+  delete globalThis.document;
+});

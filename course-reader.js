@@ -38,22 +38,35 @@ export function normaliseCourse(raw) {
       essentialQuestions: raw.essentialQuestions || [],
       outcomes: raw.learningOutcomes || [],
       sections: [
-        { heading: "Why backward design", body: raw.theory || "" },
+        { heading: "Start here: check your prior knowledge", items: raw.diagnosticEntry?.prompts || raw.prerequisiteKnowledge || [] },
+        { heading: "Theory: backward design", body: raw.theory || "" },
         ...(raw.keyConcepts?.length
           ? [{ heading: "Key concepts", items: raw.keyConcepts }]
           : []),
         {
           heading: "Teaching case",
-          body: [raw.teachingCase?.context, raw.teachingCase?.baseline].filter(Boolean).join(" "),
+          body: [raw.teachingCase?.context, raw.teachingCase?.baseline, raw.teachingCase?.diagnosisShortfall, raw.teachingCase?.designMove].filter(Boolean).join(" "),
         },
         { heading: "Guided practice", items: raw.guidedPractice || [] },
         { heading: "Independent practice", items: raw.independentPractice || [] },
+        ...(raw.assessmentRubric?.dimensions?.length
+          ? [{ heading: "Formative rubric", body: raw.assessmentRubric.notice, rubric: raw.assessmentRubric.dimensions }]
+          : []),
+        ...(raw.improvementPlan
+          ? [{ heading: "Use feedback and revise", body: raw.improvementPlan }]
+          : []),
+        ...(raw.stage1DesiredResults?.transferGoals?.length
+          ? [{ heading: "Transfer: try an unfamiliar skill or context", items: raw.stage1DesiredResults.transferGoals }]
+          : []),
       ],
       practiceTask: raw.authenticTeachingTask?.instructions || "",
       successEvidence: raw.authenticTeachingTask?.successEvidence || [],
       reflectionQuestions: raw.reflectionQuestions || [],
       knowledgeNodeIds: raw.knowledgeNodeIds || [],
       references: raw.references || raw.furtherReading || [],
+      courseStatus: raw.status || "status not supplied",
+      courseVersion: raw.version || "version not supplied",
+      licensing: raw.licensing || "Licensing information not supplied",
     };
   }
   return {
@@ -174,6 +187,12 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
       article.append(el("h4", "", section.heading));
       if (section.body) article.append(el("p", "", section.body));
       if (section.items?.length) article.append(textList(section.items));
+      if (section.rubric?.length) {
+        for (const dimension of section.rubric) {
+          article.append(el("h5", "", dimension.name || dimension.id));
+          if (dimension.levels?.length) article.append(textList(dimension.levels));
+        }
+      }
     }
     article.append(el("h4", "", "Practice task for your next lesson"), el("p", "", course.practiceTask));
     if (course.successEvidence.length) {
@@ -222,6 +241,11 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
     checklist.append(progressLine);
     article.append(checklist);
 
+    if (course.courseStatus) {
+      article.append(el("h4", "", "Course information"), el("p", "muted", `Status: ${course.courseStatus} · Version: ${course.courseVersion}`));
+    }
+    if (course.licensing) article.append(el("p", "muted small", course.licensing));
+
     if (course.references.length) {
       article.append(el("h4", "", "Further reading"));
       const refs = el("ul");
@@ -237,6 +261,10 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
           item.append(link);
         } else {
           item.textContent = label;
+        }
+        if (ref && typeof ref === "object") {
+          const notes = [ref.approvalStatus, ref.use, ref.license].filter(Boolean);
+          if (notes.length) item.append(el("p", "muted small", notes.join(" · ")));
         }
         refs.append(item);
       }
