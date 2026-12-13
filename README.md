@@ -2,7 +2,7 @@
 
 Open Educator Web helps language teachers turn one real classroom challenge into an evidence-based professional growth cycle.
 
-This folder is a static, self-contained Open Agentic Web prototype. It includes a public agent network, the official skill's browser runtime copy, BYOK model settings, site actions, and a bridge that shares only public de-identified reads with other agent websites.
+This folder is a static, self-contained Open Agentic Web prototype. It includes a public agent network, the bundled browser runtime with OEW access controls, BYOK model settings, site actions, and a bridge that shares only public de-identified reads with other agent websites.
 
 ## Run locally
 
@@ -18,7 +18,7 @@ Then open <http://127.0.0.1:8080/>, expand **AI model settings**, add your own p
 
 The assistant sends the visitor's messages and the page data it reads to the LLM provider the visitor chooses. Do not enter student names, school names, class identifiers, or other identifying information.
 
-For a local check, use a key with a low spending limit. Afterwards, delete the saved setup under **Advanced settings (optional)** and close the tab.
+This branch stores new profiles in sessionStorage only. Older releases may have left saved profiles on disk or loopback cookies. Clear legacy site data separately after exporting any records you want to keep. For a local check, use a key with a low spending limit. Afterwards, delete the saved setup under **Advanced settings (optional)** and close the tab.
 
 ## Verify
 
@@ -39,6 +39,9 @@ The partner check requires the local server above to be running. The build check
 With Python Playwright and Chromium installed, run the following synthetic checks. Set CHROMIUM to a browser executable if needed. Keep real teacher records and live provider calls out of these tests.
 
 ```shell
+python3 checks/byok-session.py
+python3 checks/public-origins.py --local
+python3 checks/mod-c01.py
 python3 checks/record-lifecycle.py
 python3 checks/inquiry.py
 python3 checks/peer-fixture.py
@@ -68,7 +71,7 @@ Site actions exposed as `website_*` tools:
 | `set_growth_cycle_draft` | write | Replace the in-page draft; does not save permanently |
 | `save_growth_cycle` | irreversible | Save in browser local storage after confirmation |
 
-The main bridge exposes nine public reads. See [the exact allowlist](tests/public-bridge-scope.test.mjs) and [peer protocol](docs/interoperability.md). Local drafts, inquiry evidence and saved cycles are excluded.
+The main bridge exposes nine public reads and the peer exposes three. See [the exact allowlist](tests/public-bridge-scope.test.mjs) and [peer protocol](docs/interoperability.md). Local drafts, inquiry evidence and saved cycles are excluded.
 
 ## Workspace integration (Issues #4–#7)
 
@@ -99,7 +102,7 @@ The main bridge exposes nine public reads. See [the exact allowlist](tests/publi
 - `agent-mcp.json`, `.well-known/` — generated discovery files; do not edit by hand.
 - `bridge/action-bridge.html`, `bridge/agent-manifest.json` — generated bridge files; do not edit by hand.
 - `bridge/bridge-actions.js` — public reads shared with other agent sites.
-- `runtime/` — copied browser runtime; do not edit this copy.
+- `runtime/` — bundled browser runtime with reviewed OEW changes. Preserve the policy and session storage changes on upgrades.
 - `competency-framework.json`, `demo-growth-cycle.json` — public framework and demo data.
 - `tests/` — Node integration tests using a scripted model; no LLM provider is called.
 
@@ -126,7 +129,7 @@ A Netlify-compatible `_headers` file is included. Do not send `X-Frame-Options` 
 
 - Static hosting only, with the skill's patched copy of the nsdeploy browser runtime.
 - `set_growth_cycle_draft` is a reversible write and runs without a confirmation dialog. Saving requires confirmation because it is marked irreversible.
-- Every agent can see every `website_*` tool; agent instructions assign responsibilities, but the runtime does not enforce per-agent tool isolation.
+- Both bundled runners restrict website actions by agent at discovery, presentation and dispatch. See [ENG-001](docs/eng-001.md). An external caller running its own software is constrained by the public bridge, not by our local role filter.
 - Open issue #9 describes two public reads. The existing deployed bridge also shares seven public curriculum reads. Reconcile scope before signing off.
 - The LLM provider must allow browser CORS requests.
 - Everything in `open_educator_web.network.json`, including agent instructions, is public.

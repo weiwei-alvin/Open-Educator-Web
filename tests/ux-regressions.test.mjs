@@ -39,6 +39,11 @@ test("MOD-C01 reader exposes the complete learner journey and preserves source s
   const rendered = collectText(root);
   for (const step of ["Start here: check your prior knowledge", "Theory: backward design", "Teaching case", "Guided practice", "Independent practice", "Formative rubric", "Use feedback and revise", "Transfer: try an unfamiliar skill or context", "Reflection questions", "Course information"])
     assert.ok(rendered.includes(step), `missing learner-facing step: ${step}`);
+  for (const text of [
+    raw.diagnosticEntry.prompt, raw.diagnosticEntry.evidenceToBring, raw.diagnosticEntry.routing,
+    ...raw.priorKnowledgeCheck.questions, raw.priorKnowledgeCheck.routing,
+    raw.feedbackLoop.revisionOpportunity, raw.transferTask.distinctFromAuthenticTask, raw.transferTask.evidence,
+  ]) assert.ok(text && rendered.includes(text), `missing course evidence: ${text}`);
   assert.ok(rendered.includes("approved"), "reader must show supplied course status");
   assert.ok(rendered.includes("All rights reserved by publisher; citation only."), "reader must retain source-use terms");
   delete globalThis.document;

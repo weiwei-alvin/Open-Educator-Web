@@ -32,6 +32,14 @@ export function formatReference(ref) {
 export function normaliseCourse(raw) {
   if (!raw) return null;
   if (raw.id === "MOD-C01" || raw.authenticTeachingTask) {
+    const entry = raw.diagnosticEntry;
+    const prior = raw.priorKnowledgeCheck;
+    const feedback = raw.feedbackLoop;
+    const transfer = raw.transferTask;
+    const transferItems = [...new Set([
+      ...(raw.stage1DesiredResults?.transferGoals || []),
+      transfer?.description, transfer?.distinctFromAuthenticTask, transfer?.evidence,
+    ].filter(Boolean))];
     return {
       id: "backward-design-for-language-teachers",
       title: raw.title,
@@ -39,7 +47,14 @@ export function normaliseCourse(raw) {
       essentialQuestions: raw.essentialQuestions || [],
       outcomes: raw.learningOutcomes || [],
       sections: [
-        { heading: "Start here: check your prior knowledge", items: raw.diagnosticEntry?.prompts || raw.prerequisiteKnowledge || [] },
+        {
+          heading: "Start here: check your prior knowledge",
+          body: entry?.prompt,
+          items: [
+            ...(raw.prerequisiteKnowledge || []), ...(entry?.prompts || []),
+            entry?.evidenceToBring, ...(prior?.questions || []), prior?.routing, entry?.routing,
+          ].filter(Boolean),
+        },
         { heading: "Theory: backward design", body: raw.theory || "" },
         ...(raw.keyConcepts?.length
           ? [{ heading: "Key concepts", items: raw.keyConcepts }]
@@ -54,10 +69,14 @@ export function normaliseCourse(raw) {
           ? [{ heading: "Formative rubric", body: raw.assessmentRubric.notice, rubric: raw.assessmentRubric.dimensions }]
           : []),
         ...(raw.improvementPlan
-          ? [{ heading: "Use feedback and revise", body: raw.improvementPlan }]
+          ? [{
+              heading: "Use feedback and revise",
+              body: raw.improvementPlan,
+              items: [feedback?.source, feedback?.revisionOpportunity, feedback?.notice].filter(Boolean),
+            }]
           : []),
-        ...(raw.stage1DesiredResults?.transferGoals?.length
-          ? [{ heading: "Transfer: try an unfamiliar skill or context", items: raw.stage1DesiredResults.transferGoals }]
+        ...(transferItems.length
+          ? [{ heading: "Transfer: try an unfamiliar skill or context", items: transferItems }]
           : []),
       ],
       practiceTask: raw.authenticTeachingTask?.instructions || "",

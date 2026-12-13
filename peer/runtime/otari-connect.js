@@ -233,7 +233,7 @@ export class OtariConnect {
     OtariConnect.saveKey(key);
     return {
       status: "connected",
-      message: "Connected to Otari. Your new key is saved in this browser for this site. "
+      message: "Connected to Otari. Your new key is saved for this tab session. "
         + `It uses the model ${OtariConnect.MODEL} and spends within the limit you approved. `
         + "To see what it spends or revoke it, use Manage this key on Otari in ⚙ AI model settings.",
     };

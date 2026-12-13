@@ -1,31 +1,21 @@
-// byok.js - persistent browser-side BYOK profile storage.
-//
-// Keys never go in URLs. Profiles are stored in localStorage, and on loopback
-// hosts only we mirror them to a host cookie so settings follow nsDeploy across
-// localhost/127.0.0.1 ports. Do not enable cookie mirroring for non-local hosts:
-// cookies are sent to the serving host on every request. The setup applied in a
-// tab is also kept in that tab's sessionStorage, so other tabs cannot change it.
-
+// OEW #4: tab session only. Never load or mirror legacy persistent profiles.
 import { normalizeModelName } from "./model.js";
 
-const STORE_KEY = "nsweb-byok-profiles-v1";
-const COOKIE_NAME = "nsweb_byok_profiles_v1";
+const STORE_KEY = "oew-session-profiles-v1";
 const TAB_KEY_ITEM = "nsweb-byok-tab-key";
 // Older pages and the service's shared-key script keep a key here with no router.
 const LOOSE_KEY_ITEM = "nsweb-byok-key";
 const TAB_ROUTER_ITEM = "nsweb-byok-router";
 const TAB_MODEL_ITEM = "nsweb-byok-model";
 const VERSION = 1;
-const COOKIE_MAX_AGE = 60 * 60 * 24 * 180; // 180 days
-const COOKIE_VALUE_LIMIT = 3800;
 const MAX_PROFILES = 12;
 
 const emptyStore = () => ({ version: VERSION, selectedId: "", updatedAt: "", profiles: [] });
 
 export function loadByokStore() {
-  const local = readLocalStore();
-  const cookie = readCookieStore();
-  return newerStore(local, cookie) || emptyStore();
+  try {
+    return normalizeStore(JSON.parse(sessionStorage.getItem(STORE_KEY) || "null")) || emptyStore();
+  } catch { return emptyStore(); }
 }
 
 export function getSelectedByokProfile(store = loadByokStore()) {
@@ -56,13 +46,15 @@ export function upsertByokProfile(profile, { select = true } = {}) {
 
 export function deleteByokProfile(id) {
   const store = loadByokStore();
+  const removed = store.profiles.find(p => p.id === id);
   const profiles = store.profiles.filter((p) => p.id !== id);
   const nextStore = {
     version: VERSION,
-    selectedId: store.selectedId === id ? (profiles[0]?.id || "") : store.selectedId,
+    selectedId: store.selectedId === id ? "" : store.selectedId,
     updatedAt: new Date().toISOString(),
     profiles,
   };
+  if (removed?.key && loadTabByokSetup(null).key === removed.key) clearTabByokSetup();
   saveByokStore(nextStore);
   return nextStore;
 }
@@ -104,12 +96,6 @@ export function portableByokRouter(router) {
     }
   } catch {}
   return value;
-}
-
-export function canUseByokCookie() {
-  if (typeof location === "undefined") return false;
-  const host = location.hostname;
-  return host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "[::1]";
 }
 
 // Keep the key, router and model of the setup applied in this tab. Router and
@@ -169,37 +155,7 @@ export function loadTabByokSetup(savedProfile = getSelectedByokProfile()) {
 
 function saveByokStore(store) {
   const normalized = normalizeStore(store);
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(normalized)); } catch {}
-  writeCookieStore(normalized);
-}
-
-function readLocalStore() {
-  try { return normalizeStore(JSON.parse(localStorage.getItem(STORE_KEY) || "null")); } catch { return null; }
-}
-
-function readCookieStore() {
-  if (!canUseByokCookie() || typeof document === "undefined") return null;
-  const prefix = `${COOKIE_NAME}=`;
-  const part = document.cookie.split("; ").find((c) => c.startsWith(prefix));
-  if (!part) return null;
-  try { return normalizeStore(JSON.parse(decodeURIComponent(part.slice(prefix.length)))); } catch { return null; }
-}
-
-function writeCookieStore(store) {
-  if (!canUseByokCookie() || typeof document === "undefined") return;
-  const value = encodeURIComponent(JSON.stringify(store));
-  const attrs = `Path=/; Max-Age=${COOKIE_MAX_AGE}; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
-  if (value.length <= COOKIE_VALUE_LIMIT) {
-    document.cookie = `${COOKIE_NAME}=${value}; ${attrs}`;
-  } else {
-    document.cookie = `${COOKIE_NAME}=; Path=/; Max-Age=0; SameSite=Lax`;
-  }
-}
-
-function newerStore(a, b) {
-  if (!a) return b;
-  if (!b) return a;
-  return String(b.updatedAt || "") > String(a.updatedAt || "") ? b : a;
+  sessionStorage.setItem(STORE_KEY, JSON.stringify(normalized));
 }
 
 function normalizeStore(raw) {

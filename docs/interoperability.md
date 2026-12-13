@@ -6,7 +6,7 @@ As of 2026-12-13 both existing production origins passed HTTPS discovery, CORS, 
 
 | Site | Origin | Network | Front agent | Shared bridge reads |
 | --- | --- | --- | --- | --- |
-| Main | `https://open-educator-web.pages.dev` | `open_educator_web` | `growth_companion` | `get_competency_framework`, `get_demo_growth_cycle` and seven [public curriculum reads](../tests/public-bridge-scope.test.mjs) |
+| Main | `https://open-educator-web.pages.dev` | `open_educator_web` | `growth_companion` | `get_competency_framework`, `get_demo_growth_cycle`, `get_curriculum_map`, `get_core_disciplines`, `get_knowledge_graph`, `get_learning_system`, `get_instructional_system`, `get_pilot_module`, `get_micro_modules` |
 | Peer | `https://open-educator-peer.pages.dev` (separate Pages project) | `open_educator_peer` | `peer_companion` | `get_peer_contract`, `get_public_catalog`, `search_public_catalog` |
 
 The peer bundle is the `peer/` directory deployed as its own site root. It
@@ -21,9 +21,29 @@ consent; exactly one alternative viewpoint and one contextual practice; never
 modifies a teacher record or replaces a confirmed diagnosis; teacher may
 accept, edit, or ignore.
 
+## Bridge access and evidence (#9)
+
+The [main registry](../bridge/bridge-actions.js) and [peer registry](../peer/bridge/bridge-actions.js) permit every caller origin (`*`) to invoke the nine and three reads above. The public action list is independent of the local [site action registry](../site-actions.js). The main manifest also lists `get_growth_cycle_state`, `set_growth_cycle_draft` and `save_growth_cycle` for local use. Neither bridge registers these. The [transport](../runtime/action-transport.js) checks caller, action and argument schema before dispatch. A public read may expose course content and review metadata. Publication of a record does not grant reuse or recommendation rights.
+
+Issue #9 specifies two main reads. Seven additional curriculum reads are already exposed. Their retention needs creator approval or removal and redeployment before #9 can pass. A read-only bridge does not restrict direct HTTP access to other published files. Use a separate release allowlist.
+
+- `node --test tests/public-bridge-scope.test.mjs tests/peer-interoperability.test.mjs` checks both registries and inserts synthetic private markers in the main page state.
+- `python3 checks/public-origins.py --local` serves separate loopback origins with the branch runtimes. Each real bridge frame receives synthetic storage markers. The client calls all twelve reads with default arguments, checks for marker leakage and verifies that both sites reject each private action before argument handling. This tests browser isolation locally. It makes no production privacy, TLS or model claim.
+- `python3 checks/public-origins.py` uses fresh browser contexts on the deployed HTTPS origins. It checks discovery, CORS, exact catalogs, all twelve public reads and targeted catalog queries. It sends no private requests or credentials. A successful run describes the deployed versions only.
+
+## AI output boundaries (#4, #7)
+
+| Path | Enforced checks | Limits |
+| --- | --- | --- |
+| BYOK chat and delegated prose | The runtime handles model messages. [site.js](../site.js) checks the outbound peer request and requires per-call consent. | A reply can contain incorrect claims, identifiers, invented sources or misleading confidence. A JSON-looking message is still free text. The chat transcript does not automatically pass through the diagnosis or peer response validators. |
+| Main draft and save actions | [site-actions.js](../site-actions.js) defines argument schemas. [script.js](../script.js) checks supplied diagnosis objects through [validateDiagnosisOutput](../diagnosis-validation.js), including allowed IDs and qualitative confidence. Save requires a separate confirmation in the application flow. | Diagnosis is optional. Validation of a supplied object cannot verify the truth of evidence, correctness of a hypothesis, or anonymity of text. Teacher review remains necessary. |
+| One-time example viewpoint | [PeerCallSession.execute](../peer-consent.js) runs `validatePeerResponse` on the returned object before the workspace displays it. The response must contain one alternative viewpoint and a bounded practice object. | The receiver uses rules. This check does not apply to unrestricted BYOK chat or prove teaching quality. |
+
+Never submit identifiable evidence. Local-only actions are private to the bridge, but when used in a BYOK conversation their results may enter provider context. Review summaries manually before consent. Treat prose as a suggestion, and verify evidence, source and suitability before acting.
+
 ## Structured resource discovery scenario
 
-An external agent can, without any key or private data:
+Public catalog and bridge reads require no key or private data. Model inference requires a provider key.
 
 1. Fetch `https://open-educator-peer.pages.dev/agent-manifest.json` and
    discover network `open_educator_peer`.
@@ -56,7 +76,7 @@ Rebuild and redeploy the peer whenever those files change; the snapshot
 - Use the pinned generator in README. Keep the peer as a separate root. Publish peer/ first after approval, verify /viewpoint.html and its framing policy, then publish the approved main bundle. Do not include research or raw operational logs in a site artifact. GitHub visibility does not authorize educational reuse.
 - Run `python3 checks/public-origins.py` in a fresh environment with Python Playwright and Chromium. Verify both catalogs and exact public allowlists. The hosted bridge URLs redirect to extensionless paths. Both worked during the read-only check.
 - Run `python3 checks/peer-fixture.py` for offline regression only. For live acceptance repeat the preview with synthetic evidence on the independently deployed sites. Check cancellation, one exact postMessage, origin, replay refusal, offline fallback, no private fields, and an unchanged original record. Record both deploy IDs. Verify model delegation separately with an authorized, spend-limited key.
-- See research/PROGRESS.md for evidence and research/HANDOFF.md for remaining decisions. #9 originally listed framework and example only. The existing nine-read surface remains open for scope review.
+- See research/PROGRESS.md for evidence and research/HANDOFF.md for remaining decisions. #9 originally listed framework and example only. The existing nine-read main surface remains open for scope review.
 
 ## Public verification checklist
 
@@ -101,8 +121,8 @@ Rebuild and redeploy the peer whenever those files change; the snapshot
 - The new receiver has only fixture evidence. Existing public discovery does not prove its delivery path.
 - Live BYOK behaviour of the peer network (real provider, CORS, model output
   shape) is unverified; deterministic `peer.js` preview is contract-only.
-  Model output must still pass `validatePeerResponse` before display.
+  Any future adapter that imports model responses into the structured viewpoint panel must validate them first.
 - Catalog is a snapshot; it can drift from main-site JSON until rebuilt and
   redeployed. `generatedAt` must be checked during verification.
 - 14 external resources remain pending human approval for reuse (reference-only); 14 original micro-modules and the pilot are creator-approved 2026-12-11;
-  discovery must keep them review-only.
+  discovery keeps pending resources review-only.

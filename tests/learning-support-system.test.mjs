@@ -134,5 +134,6 @@ test("System 04 navigation, evidence, consent, privacy, and fallback are explici
   assert.match(contract.privacyAndPermissions.peerCall, /fresh consent bound to that exact payload/i);
   assert.ok(contract.privacyAndPermissions.peerPayloadDenylist.includes("API keys"));
   assert.match(contract.privacyAndPermissions.cancellation, /no transmission and no automatic retry/i);
+  assert.match(contract.privacyAndPermissions.cancellation, /After dispatch.*delivery uncertain.*fresh consent/i);
   assert.ok(contract.acceptance.length >= 6);
 });
