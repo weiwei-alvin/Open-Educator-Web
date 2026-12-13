@@ -14,6 +14,7 @@ import {
   applyPeerDecision,
   buildPeerPayloadPreview,
 } from "./peer-consent.js";
+import { MAIN, RECEIVER, sendViewpoint } from "./peer-transport.js";
 import { createPeerViewpoint } from "./peer/peer.js";
 
 export const PEER_PURPOSE =
@@ -39,12 +40,14 @@ export function createWorkspaceController({
   if (storage) App.page.configureStorage(storage);
   else App.page.hydrateSavedCycle();
 
-  const destination =
+  const remote = globalThis.location?.origin === MAIN && !peerDestination && !peerTransport;
+  const destination = remote ? RECEIVER :
     peerDestination ||
     (typeof location !== "undefined" ? new URL("peer/", location.href).href : "http://localhost:8080/peer/");
-  const transport = peerTransport || (async (payload) => createPeerViewpoint(payload));
+  const transport = peerTransport || (remote ? sendViewpoint : async (payload) => createPeerViewpoint(payload));
 
   let peerSession = null;
+  let peerBusy = false;
   let peerPreview = null;
   let peerResponse = null;
   let peerDecision = null;
@@ -135,10 +138,11 @@ export function createWorkspaceController({
     },
 
     buildPeerPreview(state) {
+      if (peerBusy) throw Error("Wait for the current attempt to finish.");
       const cycle = guidedDemoCycle(state);
       peerPreview = buildPeerPayloadPreview({
         destination,
-        purpose: PEER_PURPOSE,
+        purpose: remote ? "Send this example summary once for a rule-based alternative viewpoint and practice. No model call." : PEER_PURPOSE,
         summary: {
           challenge: cycle.challenge,
           teachingSetting: "group",
@@ -163,13 +167,17 @@ export function createWorkspaceController({
       if (!confirm(`Send the exact previewed payload to ${peerPreview.destination} for this purpose: ${peerPreview.purpose}`)) {
         return { ok: false, error: "Peer call cancelled; consent was not granted and the draft is preserved.", draft: guidedDemoCycle(state) };
       }
-      peerSession.grantConsent();
-      const result = await peerSession.execute(transport, { draft: guidedDemoCycle(state) });
-      // Consent is consumed by the attempt; a retry needs a fresh preview.
+      const session = peerSession;
+      session.grantConsent();
+      // Consume before yielding, including during a double click or timeout.
       peerSession = null;
       peerPreview = null;
-      if (result.ok) peerResponse = result.response;
-      return result;
+      peerBusy = true;
+      try {
+        const result = await session.execute(transport, { draft: guidedDemoCycle(state) });
+        if (result.ok) peerResponse = result.response;
+        return result;
+      } finally { peerBusy = false; }
     },
 
     decidePeer(decision, editedViewpoint) {
@@ -409,7 +417,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
   liveCard.append(advanced);
   root.append(liveCard);
 
-  // #7 peer viewpoint with per-call consent (local contract preview).
+  // #7 per-call consent. Only the configured production origin uses the peer frame.
   const peerCard = element("section", "workspace-card");
   peerCard.id = "community";
   peerCard.append(
@@ -430,6 +438,8 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
     button("Preview what would be shared", () => {
       try {
         const preview = controller.buildPeerPreview(getGuidedState());
+        peerResponseBox.replaceChildren();
+        peerEdit.value = "";
         peerPreviewBox.textContent = `Destination: ${preview.destination}\nPurpose: ${preview.purpose}\nExact payload:\n${preview.previewText}`;
         say("Preview ready. Nothing has been sent; consent is still required.");
       } catch (error) {

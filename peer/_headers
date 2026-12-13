@@ -14,3 +14,6 @@
   Access-Control-Allow-Origin: *
 /runtime/sandbox-worker.js
   Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+/viewpoint.html
+  Content-Security-Policy: frame-ancestors https://open-educator-web.pages.dev
+  Referrer-Policy: no-referrer
