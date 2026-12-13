@@ -195,3 +195,13 @@ node "$S/check_partner.mjs" https://open-educator-peer.pages.dev/open_educator_p
 - 既有獨立 HTTPS 主站與 peer 都回應 200，瀏覽器跨站讀取雙方 manifest、network、公開資料與橋接成功。官方雙向 check_partner 本機及公開站均通過，兩站 bridge 的 .html 會重新導向無副檔名網址。曾遇單次連線逾時，重跑成功。尚未將分支內容公開部署。
 - 人工裁決及下一步見 HANDOFF.md 的 2026-12-13 條目。
 - 加驗公開搜尋動作 search_public_catalog，從主站跨來源取得 MOD-C01 的來源與授權狀態，並確認待審資源保留 unverified 與禁止推薦的說明。這是資料契約查核，未測試真實模型如何採用搜尋結果。
+
+## 2026-12-13 · PR #24 補正複驗
+
+以 [5461b8c](https://github.com/weiwei-alvin/Open-Educator-Web/commit/5461b8c6ade82396400a68d587f82aca577e11d2) 為受測版本。[獨立驗收報告](../docs/audits/independent-acceptance.md) · [逐工單矩陣](../docs/audits/acceptance-matrix.csv) · [實測輸出](../docs/audits/acceptance-results.txt)。本節為本輪狀態，先前段落保留作歷史。
+
+- PASS：#16 #17 #19 #22。僅限各單契約或流程。
+- PENDING_HUMAN_APPROVAL：#15 #18 #20。
+- FAIL：#9 現行九項公開讀取超過工單兩項。橋接隔離測試本身 PASS。
+- BLOCKED：#4 #7 #21 #23 #25。固定版建置與最小權限 PASS，候選版 FAIL，主辦方版本 NOT_VERIFIED。
+- 修復範圍包含角色權限、兩站 BYOK 分頁儲存、MOD-C01 起點／修訂／遷移顯示、21/5 契約與完整同意文字。重跑 180/180，兩站現行公開讀取 12/12。原核准、hold-scaling 與部署維持不變。

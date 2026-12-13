@@ -1,5 +1,7 @@
 # Open Educator Web — agentic website prototype
 
+[Independent acceptance report](docs/audits/independent-acceptance.md) · [Issue matrix](docs/audits/acceptance-matrix.csv) · [Test output](docs/audits/acceptance-results.txt)
+
 Open Educator Web helps language teachers turn one real classroom challenge into an evidence-based professional growth cycle.
 
 This folder is a static, self-contained Open Agentic Web prototype. It includes a public agent network, the bundled browser runtime with OEW access controls, BYOK model settings, site actions, and a bridge that shares only public de-identified reads with other agent websites.
