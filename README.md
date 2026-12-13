@@ -25,15 +25,26 @@ For a local check, use a key with a low spending limit. Afterwards, delete the s
 Run from this directory with Node 24 and Python 3 plus jsonschema. Use [agentic-web ddbb57a](https://github.com/cognizant-ai-labs/agentic-web/tree/ddbb57adcf576c3ab1563766ee2adc59b8a990a3) for both networks. Upstream c664b0f changed website tool declarations and fails on this bundled runtime contract. Upgrade generator, browser runtime and both agent tool lists together in a separate reviewed migration.
 
 ```shell
-node /tmp/agentic-web/skills/agentify-website/scripts/build_network.mjs open_educator_web.hocon --manifest agent-manifest.json --check
+git clone https://github.com/cognizant-ai-labs/agentic-web.git /tmp/oew-tools
+git -C /tmp/oew-tools checkout --detach ddbb57adcf576c3ab1563766ee2adc59b8a990a3
+node checks/build-networks.mjs /tmp/oew-tools
 node --test tests/*.test.mjs
 python3 checks/schemas.py
 node scripts/validate-curriculum-module-index.mjs
-(cd peer && node /tmp/agentic-web/skills/agentify-website/scripts/build_network.mjs open_educator_peer.hocon --manifest agent-manifest.json --check)
-node /tmp/agentic-web/skills/agentify-website/scripts/check_partner.mjs http://localhost:8080/open_educator_web
+node /tmp/oew-tools/skills/agentify-website/scripts/check_partner.mjs http://localhost:8080/open_educator_web
 ```
 
-The partner check requires the local server above to be running.
+The partner check requires the local server above to be running. The build check verifies the pinned revision and checks both networks. For #25, run `node checks/build-networks.mjs /path/to/separate/checkout --candidate` to measure compatibility without changing the pin.
+
+With Python Playwright and Chromium installed, run the following synthetic checks. Set CHROMIUM to a browser executable if needed. Keep real teacher records and live provider calls out of these tests.
+
+```shell
+python3 checks/record-lifecycle.py
+python3 checks/inquiry.py
+python3 checks/peer-fixture.py
+```
+
+See the [pilot protocol](docs/pilot-protocol-qa005.md) for separate human evidence requirements.
 
 ## Network and actions
 
