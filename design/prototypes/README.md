@@ -15,7 +15,7 @@ Google Fonts load from CDN with system fallbacks, so it still renders offline.
 
 ## Views (hash routes)
 
-`#home` editorial hero · `#academy` 16 disciplines in 4 areas ·
+`#home` editorial hero · `#academy` 21 disciplines in 5 areas ·
 `#knowledge` search/filter + concept detail + SVG graph slice ·
 `#library` Backward Design course + 14 real micro-module titles ·
 `#pathways` example case + own case + six modes + 8-stage cycle ·

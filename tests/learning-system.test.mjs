@@ -63,3 +63,17 @@ test("each mode traverses cycle differently", () => {
   const entries = new Set(Object.values(t).map((v) => v.entryStage));
   assert.ok(entries.size >= 3);
 });
+
+test("pathway contract protects teacher choice, prerequisite alternatives, and longitudinal evidence", () => {
+  const c = ls.pathwayContract;
+  assert.equal(c.steps.length, 6);
+  assert.match(c.recommendationPolicy, /teacher may accept, modify, decline/);
+  assert.deepEqual(c.prerequisitePolicy.types, ["required", "recommended"]);
+  for (const option of ["offer-shortest-remediation", "accept-teacher-confirmed-equivalent-evidence", "allow-defer"])
+    assert.ok(c.prerequisitePolicy.requiredMissing.includes(option));
+  assert.match(c.switchPolicy, /not failure/);
+  for (const field of ["method", "baseline", "followUpSameMethod", "timepoint", "confounders", "teacherDecision"])
+    assert.ok(c.longitudinalEvidence.minimum.includes(field));
+  assert.match(c.longitudinalEvidence.privacy, /not causal evidence/);
+  assert.ok(c.acceptanceCases.includes("self-directed-inquiry-source-quality"));
+});

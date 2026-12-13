@@ -1864,5 +1864,56 @@
       "contains": "Primary literature, evidence, controversies, limits.",
       "rule": "Extension for inquiry; never an entry threshold."
     }
-  ]
+  ],
+  "referenceCourseContract": {
+    "moduleId": "MOD-C01",
+    "statusSource": "course-approval-register",
+    "contractPurpose": "Design acceptance contract; does not grant new publication approval or claim a teacher pilot.",
+    "alignmentChain": [
+      "competency",
+      "independent-performance",
+      "assessment-evidence",
+      "learning-activity",
+      "actionable-feedback-and-revision",
+      "transfer"
+    ],
+    "diagnosticEntry": {
+      "check": [
+        "distinguish-goal-evidence-activity",
+        "rewrite-grammar-goal-as-observable-performance"
+      ],
+      "remediation": "Offer a short concept/example; do not require a full prerequisite course."
+    },
+    "scaffoldFade": {
+      "sequence": [
+        "worked-example",
+        "guided-production-with-frame",
+        "independent-production",
+        "unscaffolded-parallel-transfer"
+      ],
+      "removalCondition": "Remove frame before independent parallel task; if learner cannot perform, diagnose and adjust support; do not count scaffolded performance as independent."
+    },
+    "assessmentEvidence": [
+      "attempt-rate",
+      "accurate-use-rate",
+      "revision-quality",
+      "baseline-and-parallel-task",
+      "confounders"
+    ],
+    "feedbackLoop": "Feedback names one observable dimension, gives one actionable next step, and is followed by immediate revision and a parallel unscaffolded task.",
+    "authenticTaskConstraints": [
+      "one-class",
+      "preparation-at-most-15-minutes",
+      "one-primary-variable",
+      "de-identified-aggregates"
+    ],
+    "rubricDimensions": [
+      "outcome-clarity",
+      "evidence-alignment",
+      "activity-design",
+      "reflection-quality"
+    ],
+    "rubricUse": "Dimension-level formative feedback only; no aggregate teacher score, ranking, certification or performance evaluation.",
+    "transferTask": "Design for a new grammar point or class without a scaffold; teacher decides keep/adjust/stop and records limits. One pre/post comparison does not establish causality."
+  }
 }

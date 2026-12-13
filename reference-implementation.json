@@ -78,7 +78,7 @@
       ],
       "currentAssets": [
         "backward-design-module.json: theory, keyConcepts, essentialQuestions, enduringUnderstandings, furtherReading(3)",
-        "knowledge-graph.json: 48 nodes incl. transfer/alignment nodes",
+        "knowledge-graph.json: 63 nodes incl. transfer/alignment nodes",
         "docs/modules/backward-design-for-language-teachers.md"
       ],
       "status": "partial",
@@ -242,7 +242,7 @@
       "titleZh": "知識架構可運作",
       "criterionZh": "L1–L6 分支完整，知識節點可被課程引用且跨學科重用。",
       "status": "partial",
-      "evidence": "core-disciplines.json + knowledge-graph.json（48 節點/42 邊）；節點內容待審查。"
+      "evidence": "core-disciplines.json + knowledge-graph.json（63 節點/57 邊）；節點內容待審查。"
     },
     {
       "id": "G-REF-2",

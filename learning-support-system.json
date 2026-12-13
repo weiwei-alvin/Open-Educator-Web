@@ -645,5 +645,97 @@
         "status": "partial"
       }
     ]
+  },
+  "navigationAndEvidenceContract": {
+    "navigation": {
+      "inputs": [
+        "teacher-selected challenge",
+        "optional de-identified context",
+        "teacher-confirmed priority competency IDs",
+        "creator-approved curriculum, knowledge graph, and learning resources"
+      ],
+      "sharedNonAiCapabilities": [
+        "browse curriculum and knowledge nodes",
+        "inspect prerequisite relations",
+        "search approved materials",
+        "choose, reorder, skip, or stop suggested steps"
+      ],
+      "aiStepRequirements": [
+        "observable objective",
+        "small practice task",
+        "baseline-comparable success evidence",
+        "traceable competency/course/node source"
+      ],
+      "aiLimits": [
+        "use tool-returned IDs and approval states only",
+        "unknown information stays explicitly unknown",
+        "no inferred prerequisites, resources, or competency IDs"
+      ],
+      "fallback": "If AI is unavailable, invalid, or fails validation, preserve the draft and confirmed inputs; return to manual search and path selection without automatic retry or saving invalid diagnosis.",
+      "pendingResourcePolicy": "Pending or unapproved resources are never formal recommendations; state the gap and offer an offline practice or no recommendation."
+    },
+    "diagnosis": {
+      "minimumEvidence": "At least one teacher-provided, de-identified baseline evidence summary; otherwise offer one minimal evidence-collection task and no competence inference.",
+      "maxHypotheses": 3,
+      "requiredPerHypothesis": [
+        "observation separated from interpretation",
+        "supporting evidence",
+        "opposing evidence",
+        "missing information",
+        "falsifiable test method",
+        "valid competency IDs"
+      ],
+      "teacherDecision": [
+        "accept",
+        "edit",
+        "reject"
+      ],
+      "limits": [
+        "No causal conclusion from association or one observation.",
+        "No single teacher score, percentage confidence, ranking, certification, hiring, or performance decision.",
+        "Post-experiment evidence tests hypotheses; it never becomes evidence for the original diagnosis.",
+        "Report plausible confounders; one observed change does not establish causality or learning impact."
+      ]
+    },
+    "feedback": {
+      "aiAssessment": "Preliminary formative feedback only until calibrated against human-scored samples.",
+      "professionalPractice": "Important applied competence requires authentic teaching evidence and peer or qualified-observer review.",
+      "peerResponse": "Alternative viewpoint; teacher chooses to accept, edit, ignore, or manually copy it. Never silently writes to portfolio or alters diagnosis.",
+      "comparison": "Keep baseline, revision, and independent transfer evidence distinct; report dimension-level changes and uncertainty, never a rank."
+    },
+    "privacyAndPermissions": {
+      "localData": "Drafts, cycles, and portfolio data remain in the teacher browser; export and deletion remain available.",
+      "aiCall": "A BYOK request is sent only after the teacher explicitly invokes the AI action; key is session-only and excluded from records, exports, and peer payloads.",
+      "peerCall": "Off by default. Before every external call, show destination, purpose, and the complete editable de-identified payload; require fresh consent bound to that exact payload.",
+      "peerPayloadAllowlist": [
+        "teacher-reviewed de-identified summary",
+        "minimum learning question or design excerpt needed for viewpoint"
+      ],
+      "peerPayloadDenylist": [
+        "names or contact details",
+        "student raw work, audio, images, or grades",
+        "school or class identifiers",
+        "cookies or credentials",
+        "API keys",
+        "full chat history",
+        "portfolio records"
+      ],
+      "cancellation": "Decline, cancel, timeout, or error results in no transmission and no automatic retry; local reflection remains available.",
+      "permissions": {
+        "read": "local or public data access only",
+        "draftWrite": "explicit teacher request",
+        "saveCycle": "explicit teacher request plus browser confirmation",
+        "peerTransfer": "fresh per-call consent for the exact preview"
+      }
+    },
+    "acceptance": [
+      "Without baseline, no competence judgement is generated.",
+      "AI and non-AI routes can use the same approved data; manual navigation remains usable without an API key.",
+      "Unapproved materials never appear as formal recommendations and each path step is traceable.",
+      "Baseline and post-experiment evidence remain distinct and reflections state uncertainty and inference limits.",
+      "Changed peer payload requires new consent; decline, cancel, and failure do not transmit or retry.",
+      "Records and exports contain no credentials, direct identifiers, or student raw data.",
+      "Peer responses do not enter portfolio or rewrite hypotheses without teacher action; feedback is formative and unranked."
+    ]
   }
 }

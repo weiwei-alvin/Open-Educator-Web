@@ -3,7 +3,7 @@
 - 日期：2026-12-11（Asia/Taipei）｜狀態：設計規格，未實作（no production edits in this phase）
 - 依據：`design/audits/design-audit.md`（P0–P2）、`design/baseline-report.md`（現況證據）、`product-architecture.json`（八區＋共享資料模型＋AI 支援層）
 - Primary skill：Interface Design；supporting：Impeccable（Operate/Read modes）、Web Design Guidelines（a11y/表單/焦點）
-- 約束（不得違反）：公開頁是教師用的產品／服務，不是藍圖展示牆——四個問題、四系統、SSOT、approval/MVP/P0 等內部語言不上公開頁；不排名教師、但呈現能力短板與進步量；診斷是可推翻假設、教師確認才生效；AI 是支援層不是核心、無 AI 也能完成核心課程；hold-scaling（先做對 Backward Design reference implementation，不量產 16 學科）；公開閱讀、不強迫註冊、資料可攜、WCAG 2.2 AA 目標。
+- 約束（不得違反）：公開頁是教師用的產品／服務，不是藍圖展示牆——四個問題、四系統、SSOT、approval/MVP/P0 等內部語言不上公開頁；不排名教師、但呈現能力短板與進步量；診斷是可推翻假設、教師確認才生效；AI 是支援層不是核心、無 AI 也能完成核心課程；hold-scaling（先做對 Backward Design reference implementation，不量產 21 學科）；公開閱讀、不強迫註冊、資料可攜、WCAG 2.2 AA 目標。
 
 ## 1. Intent（先於版面）
 
@@ -29,7 +29,7 @@
 4. **共享實體、單一真相**：知識節點、學科、能力（D01–D15）、課程、資源、證據、成長循環、歷程成果被八區引用，不複製（`product-architecture.json` sharedDataModel）。介面後果：同一實體在任何區出現，名稱、狀態、下一步動作一致；點任何實體都去它的家（課程→Library 閱讀頁、節點→Knowledge 詳情、證據→Portfolio）。
 5. **誠實狀態、教師語言**：未建成的服務明示「籌備中＋現在能做什麼」，不假裝有課／有工具／有真人社群；但用教師語言，不用內部語言（不寫 pending-human-approval、partial、MVP）。狀態對照表見 §7。
 6. **公開閱讀、個人資料本機**：Explore 三區與課程閱讀免註冊、免 key；個人證據只存本機，匯出／刪除在 Portfolio 一處完成；AI key session-only。
-7. **定位感**（修 P0-5）：sticky 頁首＋目前區標示＋breadcrumb（區 › 學科/課程/節點）＋每區自己的長度；清單型內容搜尋／篩選優先，不全量攤開（Knowledge 48 節點、Library 清單）。
+7. **定位感**（修 P0-5）：sticky 頁首＋目前區標示＋breadcrumb（區 › 學科/課程/節點）＋每區自己的長度；清單型內容搜尋／篩選優先，不全量攤開（Knowledge 63 節點、Library 清單）。
 
 ## 3. 導覽模型
 
@@ -44,7 +44,7 @@
 
 | 組 | 意圖（教師心裡的話） | 區 | 一句話職責 |
 |---|---|---|---|
-| **Explore** 探索 | 「我想先懂這個領域」 | Academy 專業課程 | 16 學科地圖：這門學科在教什麼、有哪些課可上 |
+| **Explore** 探索 | 「我想先懂這個領域」 | Academy 專業課程 | 21 學科地圖：這門學科在教什麼、有哪些課可上 |
 | | | Knowledge 知識圖譜 | 概念、理論、方法與彼此的關聯；概念→課程直達 |
 | | | Library 開放資源庫 | 可讀的課程（微模組）與每課末尾的延伸閱讀 |
 | **Develop** 發展 | 「我想把課上得更好」 | Pathways 學習路徑 | 成長循環 workspace：證據→診斷→路徑→實踐→反思 |
@@ -66,8 +66,8 @@
 
 | 實體 | 家（canonical 頁） | 也出現在 | 點擊行為 |
 |---|---|---|---|
-| 學科 Discipline（16） | Academy 學科頁 | Knowledge 篩選、Library 分組、Pathways 路徑 | → 學科頁（課程＋概念節點＋籌備狀態） |
-| 知識節點 Node（48） | Knowledge 節點詳情 | Academy 學科頁、課程內文、Library | → 節點詳情（定義、關係、直達課程） |
+| 學科 Discipline（21） | Academy 學科頁 | Knowledge 篩選、Library 分組、Pathways 路徑 | → 學科頁（課程＋概念節點＋籌備狀態） |
+| 知識節點 Node（63） | Knowledge 節點詳情 | Academy 學科頁、課程內文、Library | → 節點詳情（定義、關係、直達課程） |
 | 課程 Course／微模組（14＋pilot） | Library 閱讀頁 | Academy、Pathways 路徑步驟、Knowledge 詳情 | → 閱讀頁（目錄、時間、實踐任務出口） |
 | 能力 Competency（D01–D15） | Assessment 維度視圖 | Pathways 診斷、Portfolio、課程標籤 | → Assessment 對應維度（短板／進步） |
 | 證據 Evidence | Portfolio 紀錄 | Pathways 步驟、Assessment、Community（同意後） | → Portfolio 該筆紀錄 |
@@ -106,8 +106,8 @@
 
 | 區 | 內部狀態 | 公開頁呈現（教師語言） | 現在能做 |
 |---|---|---|---|
-| Academy | partial | 學科頁明示每學科「有課／籌備中」 | 瀏覽 16 學科、進有課學科的課程與概念 |
-| Knowledge | partial（最接近完整） | 不需狀態標籤；無課節點給相關概念 | 搜尋/篩選 48 節點、直達課程 |
+| Academy | partial | 學科頁明示每學科「有課／籌備中」 | 瀏覽 21 學科、進有課學科的課程與概念 |
+| Knowledge | partial（最接近完整） | 不需狀態標籤；無課節點給相關概念 | 搜尋/篩選 63 節點、直達課程 |
 | Library | partial | 只呈現可讀課程；外部資源僅已核准者作延伸閱讀 | 讀 14 微模組＋pilot、接實踐任務 |
 | Pathways | partial | 範例案例完整可走；自己的案例可走、路徑為建議 | 完整成長循環（範例＋自己） |
 | Studio | planned（僅文案） | 明示「設計工具籌備中」，首屏給現在能做的實踐任務 | 彙整的實踐任務（微模組任務＋範例實驗） |

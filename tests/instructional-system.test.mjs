@@ -62,3 +62,17 @@ test("audit covers all 14 micro-modules plus the pilot with gaps", () => {
       assert.ok(["strong", "substantial", "partial"].includes(course[stage]), course.id);
   }
 });
+
+test("MOD-C01 reference contract aligns evidence, scaffold fading, feedback, and transfer", () => {
+  const c = system.referenceCourseContract;
+  assert.equal(c.moduleId, "MOD-C01");
+  assert.deepEqual(c.alignmentChain, ["competency", "independent-performance", "assessment-evidence", "learning-activity", "actionable-feedback-and-revision", "transfer"]);
+  assert.ok(c.diagnosticEntry.check.length >= 2);
+  assert.deepEqual(c.scaffoldFade.sequence, ["worked-example", "guided-production-with-frame", "independent-production", "unscaffolded-parallel-transfer"]);
+  for (const evidence of ["attempt-rate", "accurate-use-rate", "revision-quality", "baseline-and-parallel-task", "confounders"])
+    assert.ok(c.assessmentEvidence.includes(evidence));
+  assert.deepEqual(c.rubricDimensions, ["outcome-clarity", "evidence-alignment", "activity-design", "reflection-quality"]);
+  assert.match(c.rubricUse, /no aggregate teacher score/);
+  assert.match(c.transferTask, /does not establish causality/);
+  assert.match(c.statusSource, /course-approval-register/);
+});
