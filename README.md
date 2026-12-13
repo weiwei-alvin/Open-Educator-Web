@@ -62,7 +62,7 @@ Site actions exposed as `website_*` tools:
 | `get_growth_cycle_state` | read | Current draft, saved cycle, and version |
 | `get_competency_framework` | read | Public RS-001 fifteen-domain (D01–D15), 45-competency framework |
 | `get_curriculum_map` | read | Five-layer curriculum map, D01–D15, P0 path |
-| `get_core_disciplines` | read | Twenty-one core disciplines (L2) under five knowledge areas (L1), D01–D15 mapping, L3–L6 hierarchy |
+| `get_core_disciplines` | read | 21 core disciplines (L2) under 5 knowledge areas (L1), D01–D15 mapping, L3–L6 hierarchy. The structure is adopted. DISC-17–21 outlines still require content review. |
 | `get_pilot_module` | read | MOD-C01 Backward Design pilot module |
 | `get_demo_growth_cycle` | read | Public de-identified demo cycle |
 | `set_growth_cycle_draft` | write | Replace the in-page draft; does not save permanently |
