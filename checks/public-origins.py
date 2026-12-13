@@ -25,7 +25,7 @@ with sync_playwright() as p:
             response = page.goto(source, wait_until='domcontentloaded', timeout=90000)
             assert response.ok and page.url == source + '/'
             print(source, response.status, page.title(), flush=True)
-            for path in ['agent-manifest.json', network + '.network.json', dataset]:
+            for path in ['agent-manifest.json', network + '.network.json', dataset, 'links.json', '.well-known/nsdeploy.json']:
                 result = page.evaluate("""async url => {
                   const response = await fetch(url, {credentials:'omit', signal: AbortSignal.timeout(30000)});
                   if (!response.ok) throw Error(String(response.status));
@@ -44,6 +44,13 @@ with sync_playwright() as p:
                 if (!catalog.every(item => item.effect === 'read')) throw Error('Unexpected write');
                 const value = await client.request('execute', {name:action,args:{},requestId:crypto.randomUUID()});
                 if (!value || !Object.keys(value).length) throw Error('Empty public read');
+                if (action === 'get_peer_contract') {
+                  const search = args => client.request('execute', {name:'search_public_catalog',args,requestId:crypto.randomUUID()});
+                  const pilot = (await search({query:'backward design'})).entries.find(x => x.id === 'MOD-C01');
+                  const pending = (await search({kind:'learning-resource'})).entries.find(x => x.approvalStatus === 'pending-human-approval');
+                  if (!pilot?.source?.url || !pilot.license?.status || pending?.license?.status !== 'unverified' ||
+                      !pending.license.note.includes('must not be recommended')) throw Error('Catalog approval or source mismatch');
+                }
                 return catalog.map(item => item.name);
               } finally {client.dispose()}
             }""", [dest,action])

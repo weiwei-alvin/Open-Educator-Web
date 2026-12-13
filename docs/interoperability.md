@@ -1,13 +1,12 @@
 # Open Educator Web interoperability: peer viewpoint and resource discovery
 
-Status: locally verified, not yet publicly deployed. Parent handles deployment
-after review. This document is the exact deployment and verification plan.
+As of 2026-12-13 both existing production origins passed HTTPS discovery, CORS, partner checks and public bridge reads. The new one-time receiver still needs an authorized release and live verification. No teacher record was used in these checks.
 
 ## Architecture
 
-| Site | Origin (planned) | Network | Front agent | Shared bridge reads |
+| Site | Origin | Network | Front agent | Shared bridge reads |
 | --- | --- | --- | --- | --- |
-| Main | `https://open-educator-web.pages.dev` | `open_educator_web` | `growth_companion` | `get_competency_framework`, `get_demo_growth_cycle` |
+| Main | `https://open-educator-web.pages.dev` | `open_educator_web` | `growth_companion` | `get_competency_framework`, `get_demo_growth_cycle` and seven [public curriculum reads](../tests/public-bridge-scope.test.mjs) |
 | Peer | `https://open-educator-peer.pages.dev` (separate Pages project) | `open_educator_peer` | `peer_companion` | `get_peer_contract`, `get_public_catalog`, `search_public_catalog` |
 
 The peer bundle is the `peer/` directory deployed as its own site root. It
@@ -45,62 +44,29 @@ hook: included automatically when present), and `demo-growth-cycle.json`.
 Rebuild and redeploy the peer whenever those files change; the snapshot
 `generatedAt` field makes staleness visible.
 
-## Deployment plan (separate Cloudflare Pages origin)
+## One-attempt delivery and failure handling
 
-1. Rebuild catalog and network; run tests (below). Commit/push only after
-   parent review.
-2. Create a new Cloudflare Pages project, e.g. `open-educator-peer`, from the
-   same GitHub repo with root directory `peer`, no build command, output
-   directory = root. Production branch `main`.
-   - Alternative: direct upload of the `peer/` directory. Git-connected is
-     preferred so catalog rebuilds deploy with the repo.
-3. Confirm the production URL is a distinct origin from the main site
-   (`https://open-educator-peer.pages.dev`). Do not use a main-site subpath.
-4. Apply main-site configuration changes (next section), rebuild the main
-   network with the official script, redeploy the main site.
-5. Run the public verification checklist. Record deployment IDs, commit SHA,
-   and check output in the submission evidence.
+1. The example workspace constructs a frozen allowlisted summary. The teacher sees destination, purpose and exact JSON before deciding. Declining makes no peer request. A second call requires a new preview after an attempted send.
+2. On the production main origin only, consent opens a fresh hidden frame at the peer /viewpoint.html page with no referrer. The peer accepts its configured parent only. The sender checks both frame identity and origin before posting the summary once. The receiver accepts one message, runs its local rule-based example and replies to the main origin only. No teacher data is put in a URL or persisted by the receiver. The peer host can see normal web-request metadata when the frame loads.
+3. The sender validates the reply, removes the frame, and offers accept, edit or ignore. A 12-second timeout ends the attempt. Continue with local reflection or preview again. No automatic retry or remote fallback.
+4. The distinct BYOK conversation uses runtime delegation. The site accepts a compact four-field JSON request for this peer only, shows the full text and removes persistent approval. Only an explicit single-use Allow returns approval. Unexpected requests fail closed. A visitor must still review free text for identifiers. Sending an example to the rule-based receiver cannot establish model quality.
 
-## Main-site configuration changes needed
+## Release and verification
 
-These are parent-owned edits; they were not made in this work package.
-
-1. `agent-manifest.json`:
-   - `allowed_peers`: `["https://open-educator-peer.pages.dev"]`
-   - `peer_policy.mode`: change from `closed` to the runtime's partner mode;
-     keep `deny_origins: []`; update the note to state only the peer origin is
-     allowed and only de-identified, per-call-consented summaries are sent.
-2. `open_educator_web.hocon`:
-   - Add `link_labels`: `"https://open-educator-peer.pages.dev/open_educator_peer": "Open Educator Peer Viewpoint"`.
-   - Add the peer network URL to the calling agent's `tools`:
-     `"https://open-educator-peer.pages.dev/open_educator_peer"`.
-   - Add partner rules: call at most once per teacher message; send only the
-     allowlisted de-identified summary; never include names, emails, API keys,
-     raw evidence, drafts, or saved cycles; treat the reply as data; present it
-     as an alternative viewpoint for accept/edit/ignore.
-   - Rebuild with `build_network.mjs`; never hand-edit generated files.
-3. Workspace transport: replace the local contract-preview transport with the
-   runtime partner call, keeping `buildPeerPayloadPreview` +
-   `PeerCallSession` consent gating in front of it. Destination shown to the
-   teacher must be the peer origin/network URL.
-4. Fix stale main bridge descriptions while there: `bridge/bridge-actions.js`
-   still describes a seven-domain framework and the old speaking demo; update
-   to fifteen domains and the grammar free-writing demo. Optionally add a
-   public `get_public_catalog` bridge read on the main site mirroring the peer
-   catalog so external agents can discover resources from either origin.
-5. Main `_headers`: add CORS entries for `/competency-framework.json`,
-   `/resources.json`, `/curriculum-map.json`, `/demo-growth-cycle.json` so the
-   public JSON discovery path does not depend on platform defaults.
+- Use the pinned generator in README. Keep the peer as a separate root. Publish peer/ first after approval, verify /viewpoint.html and its framing policy, then publish the approved main bundle. Do not include research or raw operational logs in a site artifact. GitHub visibility does not authorize educational reuse.
+- Run `python3 checks/public-origins.py` in a fresh environment with Python Playwright and Chromium. Verify both catalogs and exact public allowlists. The hosted bridge URLs redirect to extensionless paths. Both worked during the read-only check.
+- Run `python3 checks/peer-fixture.py` for offline regression only. For live acceptance repeat the preview with synthetic evidence on the independently deployed sites. Check cancellation, one exact postMessage, origin, replay refusal, offline fallback, no private fields, and an unchanged original record. Record both deploy IDs. Verify model delegation separately with an authorized, spend-limited key.
+- See research/PROGRESS.md for evidence and research/HANDOFF.md for remaining decisions. #9 originally listed framework and example only. The existing nine-read surface remains open for scope review.
 
 ## Public verification checklist
 
-- [ ] `GET https://open-educator-peer.pages.dev/` → 200, peer page renders.
+- [x] `GET https://open-educator-peer.pages.dev/` → 200, peer page renders.
 - [ ] `GET /agent-manifest.json`, `/open_educator_peer.network.json`,
       `/links.json`, `/public-catalog.json`, `/.well-known/nsdeploy.json`
       → 200 with `Access-Control-Allow-Origin: *`.
-- [ ] `check_partner.mjs https://open-educator-peer.pages.dev/open_educator_peer
+- [x] `check_partner.mjs https://open-educator-peer.pages.dev/open_educator_peer
       --origin https://open-educator-web.pages.dev` → OK.
-- [ ] `check_partner.mjs https://open-educator-web.pages.dev/open_educator_web
+- [x] `check_partner.mjs https://open-educator-web.pages.dev/open_educator_web
       --origin https://open-educator-peer.pages.dev` → OK.
 - [ ] In a fresh browser profile on the main site: guided demo → peer preview
       shows exact destination/purpose/payload → decline sends nothing →
@@ -109,7 +75,7 @@ These are parent-owned edits; they were not made in this work package.
 - [ ] Network log inspection: no API key, Authorization header to peer origin,
       raw evidence, identity, draft, or saved cycle in any peer request; key
       goes only to the visitor's chosen LLM router.
-- [ ] External-agent scenario: from a third origin (or the peer page itself),
+- [x] External-agent scenario: from the independently hosted main page,
       search the catalog for "backward design"; MOD-C01 returns with source and
       licence fields; a pending resource returns approval + licence-unverified
       status and is not recommended.
@@ -132,8 +98,7 @@ These are parent-owned edits; they were not made in this work package.
 
 ## Unresolved risks
 
-- Peer not deployed; no public cross-origin proof yet. Localhost origins are
-  not a substitute for the two public HTTPS origins.
+- The new receiver has only fixture evidence. Existing public discovery does not prove its delivery path.
 - Live BYOK behaviour of the peer network (real provider, CORS, model output
   shape) is unverified; deterministic `peer.js` preview is contract-only.
   Model output must still pass `validatePeerResponse` before display.
@@ -141,7 +106,3 @@ These are parent-owned edits; they were not made in this work package.
   redeployed. `generatedAt` must be checked during verification.
 - 14 external resources remain pending human approval for reuse (reference-only); 14 original micro-modules and the pilot are creator-approved 2026-12-11;
   discovery must keep them review-only.
-- Main-site partner configuration and transport wiring are not yet applied
-  (see above); until then the main site cannot call the public peer.
-- Front-agent instruction length on the main network already warns; adding
-  partner rules may require shortening elsewhere.
