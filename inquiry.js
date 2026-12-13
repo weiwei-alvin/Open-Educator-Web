@@ -1,6 +1,6 @@
 import { LOCAL_KEYS, el, downloadText } from "./local-store.js";
 import { createGrowthCyclePersistence, exportGrowthCycleJson, sanitizeGrowthCycle } from "./persistence.js";
-import { MICRO_MODULE_INDEX } from "./micro-modules-index.js";
+import { APPROVED_COURSES, approvedCourse } from "./approved-course-catalog.js";
 
 export const questions = {
   challenge: "想改善哪個可觀察的表現？ · What should change?",
@@ -8,14 +8,14 @@ export const questions = {
   baseline: "起點日期與整體證據 · Baseline date and group evidence",
   hypothesis: "暫時的解釋（可修改或推翻） · Tentative hypothesis",
   testMethod: "什麼結果會推翻它？ · What could contradict it?",
-  moduleId: "選一門核准的短課 · Choose an approved short course",
+  moduleId: "選一門核准課程 · Choose an approved course",
   experiment: "下次只改哪一件事？ · One change to try in the next lesson",
   followUpSameMethod: "用相同判準再次觀察，記下日期與結果 · Follow-up date and comparable evidence",
   confounders: "還有哪些可能解釋？ · Other possible explanations or unknowns",
   reflection: "證據支持什麼、不能說明什麼？ · What can and can’t you conclude?",
   teacherDecision: "下一步要保留、調整、停止或改寫假設？ · Keep, adjust, stop or revise? Why?",
 };
-const approved = MICRO_MODULE_INDEX.filter(m => m.status === "approved");
+const approved = APPROVED_COURSES;
 
 export function inquiryRecord(values, draft = false) {
   const fields = {};
@@ -26,9 +26,9 @@ export function inquiryRecord(values, draft = false) {
       throw Error("請移除聯絡資訊與憑證，限 2000 字。Remove identifiers or credentials. Limit 2,000 characters.");
     fields[key] = value;
   }
-  const course = approved.find(m => m.id === fields.moduleId);
+  const course = approvedCourse(fields.moduleId);
   if (fields.moduleId && !course) throw Error("請重新選課 · Choose an approved course");
-  return sanitizeGrowthCycle({ ...fields, mode: "self-directed", draft, courseVersion: course?.version });
+  return sanitizeGrowthCycle({ ...fields, courseId: course?.canonicalId, mode: "self-directed", draft, courseVersion: course?.version });
 }
 
 function mount(root) {
@@ -77,6 +77,7 @@ function mount(root) {
   function load(row) {
     currentId = row?.id;
     for (const [key, field] of Object.entries(controls)) field.value = row?.[key] || "";
+    controls.moduleId.value = approvedCourse(row?.moduleId)?.id || "";
     showCourse();
     status.textContent = "";
   }

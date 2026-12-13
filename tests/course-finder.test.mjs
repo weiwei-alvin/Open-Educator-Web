@@ -2,17 +2,29 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { CATALOG, DISCIPLINES, FEATURED_COURSES, QUIZ, SKILLS, filterCourses, recommend } from "../course-finder.js";
-import { MICRO_MODULE_INDEX } from "../micro-modules-index.js";
+import { APPROVED_COURSES, buildApprovedCatalog } from "../approved-course-catalog.js";
 
-test("catalog is the real courses: Backward Design + 14 micro-modules", () => {
-  assert.equal(CATALOG.length, 15);
-  assert.equal(DISCIPLINES.length, 21);
-  for (const m of MICRO_MODULE_INDEX) {
-    const found = CATALOG.find((c) => c.id === m.id);
-    assert.ok(found, m.id);
-    assert.equal(found.title, m.title);
-    assert.equal(found.estimatedMinutes, m.estimatedMinutes);
+test("shared approved catalog has the exact canonical ID set", async () => {
+  const actual = new Set(CATALOG.map((course) => course.id));
+  const approved = new Set(APPROVED_COURSES.map((course) => course.id));
+  assert.deepEqual(actual, approved);
+  assert.equal(actual.size, 15);
+  assert.equal(APPROVED_COURSES.find((c) => c.canonicalId === "MOD-C01")?.id, "backward-design-for-language-teachers");
+  const microContent = JSON.parse(await readFile(new URL("../micro-modules.json", import.meta.url), "utf8"));
+  const backward = JSON.parse(await readFile(new URL("../backward-design-module.json", import.meta.url), "utf8"));
+  const contentIds = new Set([
+    ...microContent.modules.filter((m) => microContent.approvalStatus === "approved" && microContent.status === "approved" && m.status === "approved" && m.approvedBy === "creator").map((m) => m.id),
+    ...(backward.status === "approved" && backward.approvalStatus === "approved" && backward.approvedBy === "creator" ? [backward.id] : []),
+  ]);
+  assert.deepEqual(new Set(APPROVED_COURSES.map((c) => c.canonicalId)), contentIds);
+  const withheld = buildApprovedCatalog({...backward, status:"draft"}, [{id:"future", status:"pending-human-approval"}]);
+  assert.equal(withheld.length, 0);
+  for (const entry of APPROVED_COURSES) {
+    const source = [backward,...microContent.modules].find(x => x.id === entry.canonicalId);
+    assert.equal(entry.version, source.version);
+    assert.equal(entry.title, source.title);
   }
+  assert.equal(DISCIPLINES.length, 21);
   for (const c of CATALOG) {
     assert.ok(SKILLS[c.domainId], c.id);
     assert.ok(DISCIPLINES.includes(c.discipline), c.discipline);

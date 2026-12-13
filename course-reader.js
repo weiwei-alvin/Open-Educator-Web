@@ -3,6 +3,7 @@
 // practice, reflection, a local progress checklist, previous/next course,
 // and related concepts. Progress stays in this browser.
 import { CATALOG } from "./course-finder.js";
+import { approvedCourse } from "./approved-course-catalog.js";
 import { LOCAL_KEYS, el, readLocal, textList, writeLocal } from "./local-store.js";
 
 export const COURSE_ORDER = CATALOG.map((c) => c.id);
@@ -134,14 +135,15 @@ export async function loadCourses({ load = fetchJson } = {}) {
   const courses = new Map();
   const bd = normaliseCourse(backward);
   if (bd && backward.id === "MOD-C01" && backward.status === "approved" &&
-      backward.approvalStatus === "approved" && backward.approvedBy === "creator")
+      backward.approvalStatus === "approved" && backward.approvedBy === "creator" &&
+      approvedCourse(backward.id)?.id === bd.id)
     courses.set(bd.id, bd);
   for (const mod of micro.modules || []) {
     if (micro.approvalStatus !== "approved" || micro.status !== "approved" ||
         mod.status !== "approved" || mod.approvedBy !== "creator" ||
-        !COURSE_ORDER.includes(mod.id)) continue;
+        !approvedCourse(mod.id) || !COURSE_ORDER.includes(approvedCourse(mod.id).id)) continue;
     const course = normaliseCourse(mod);
-    if (course && course.id === mod.id) courses.set(course.id, course);
+    if (course && course.id === approvedCourse(mod.id).id) courses.set(course.id, course);
   }
   const nodeTitles = new Map((graph.nodes || []).map((n) => [n.id, `${n.titleEn} ${n.titleZh}`.trim()]));
   return { courses, nodeTitles };
@@ -161,6 +163,7 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
     root.replaceChildren(el("p", "muted", "Opening the course…"));
     try {
       const { courses, nodeTitles } = await ensureData();
+      courseId = approvedCourse(courseId)?.id || courseId;
       const course = courses.get(courseId);
       if (!course) {
         root.replaceChildren(el("p", "blocked-note", "That course could not be found. Choose one from the Academy or Library."));
@@ -303,6 +306,9 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
     open(id);
   }
   if (typeof window !== "undefined") {
+    window.addEventListener("oew:records-deleted", () => {
+      if (data?.courses.has(currentId)) render(data.courses.get(currentId), data.nodeTitles);
+    });
     window.addEventListener("hashchange", openFromHash);
     window.addEventListener("oew:open-course", (event) => open(event.detail?.courseId));
     openFromHash();
