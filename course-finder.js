@@ -88,7 +88,7 @@ export const FEATURED_COURSES = [
     outcome: "Turn marked work into a next step learners actually take." },
   { id: "micro-learner-context-mixed-ability-needs-analysis", topic: "Mixed-ability classes",
     outcome: "Plan one lesson that learners at different levels can all enter." },
-].map((f) => ({ ...CATALOG.find((c) => c.id === f.id), ...f }));
+].filter(f => CATALOG.some(c => c.id === f.id)).map((f) => ({ ...CATALOG.find((c) => c.id === f.id), ...f }));
 
 export function filterCourses({ query = "", discipline = "", skill = "", maxMinutes = 0 } = {}) {
   const q = query.trim().toLowerCase();

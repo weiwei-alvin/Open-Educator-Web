@@ -133,10 +133,15 @@ export async function loadCourses({ load = fetchJson } = {}) {
   ]);
   const courses = new Map();
   const bd = normaliseCourse(backward);
-  if (bd) courses.set(bd.id, bd);
+  if (bd && backward.id === "MOD-C01" && backward.status === "approved" &&
+      backward.approvalStatus === "approved" && backward.approvedBy === "creator")
+    courses.set(bd.id, bd);
   for (const mod of micro.modules || []) {
+    if (micro.approvalStatus !== "approved" || micro.status !== "approved" ||
+        mod.status !== "approved" || mod.approvedBy !== "creator" ||
+        !COURSE_ORDER.includes(mod.id)) continue;
     const course = normaliseCourse(mod);
-    if (course) courses.set(course.id, course);
+    if (course && course.id === mod.id) courses.set(course.id, course);
   }
   const nodeTitles = new Map((graph.nodes || []).map((n) => [n.id, `${n.titleEn} ${n.titleZh}`.trim()]));
   return { courses, nodeTitles };
@@ -183,7 +188,7 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
     }
     article.append(el("h4", "", "What you will be able to do"), textList(course.outcomes));
     for (const section of course.sections) {
-      if (!section.body && !section.items?.length) continue;
+      if (!section.body && !section.items?.length && !section.rubric?.length) continue;
       article.append(el("h4", "", section.heading));
       if (section.body) article.append(el("p", "", section.body));
       if (section.items?.length) article.append(textList(section.items));

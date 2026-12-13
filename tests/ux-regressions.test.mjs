@@ -43,3 +43,21 @@ test("MOD-C01 reader exposes the complete learner journey and preserves source s
   assert.ok(rendered.includes("All rights reserved by publisher; citation only."), "reader must retain source-use terms");
   delete globalThis.document;
 });
+
+test("course deep links cannot load withheld or unregistered material", async () => {
+  const { loadCourses } = await import("../course-reader.js");
+  const files = {};
+  for (const name of ["backward-design-module.json", "micro-modules.json", "knowledge-graph.json"])
+    files[name] = JSON.parse(await readFile(new URL("../" + name, import.meta.url), "utf8"));
+  const load = async name => files[name];
+  assert.equal((await loadCourses({ load })).courses.size, 15);
+  const micro = files["micro-modules.json"];
+  micro.modules[0].status = "pending-human-approval";
+  micro.modules.push({...micro.modules[1], id:"unregistered"});
+  files["backward-design-module.json"].approvalStatus = "draft";
+  const {courses} = await loadCourses({load});
+  assert.equal(courses.size, 13);
+  assert.ok(!courses.has(micro.modules[0].id) && !courses.has("unregistered"));
+  micro.approvalStatus = "pending-human-approval";
+  assert.equal((await loadCourses({load})).courses.size, 0);
+});
