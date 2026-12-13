@@ -720,7 +720,7 @@
         "full chat history",
         "portfolio records"
       ],
-      "cancellation": "Decline, cancel, timeout, or error results in no transmission and no automatic retry; local reflection remains available.",
+      "cancellation": "Decline, cancellation or validation failure before dispatch results in no transmission and no automatic retry. After dispatch, a timeout or error leaves delivery uncertain. Never retry automatically. Preserve local reflection and require fresh consent for a new attempt.",
       "permissions": {
         "read": "local or public data access only",
         "draftWrite": "explicit teacher request",
@@ -733,7 +733,7 @@
       "AI and non-AI routes can use the same approved data; manual navigation remains usable without an API key.",
       "Unapproved materials never appear as formal recommendations and each path step is traceable.",
       "Baseline and post-experiment evidence remain distinct and reflections state uncertainty and inference limits.",
-      "Changed peer payload requires new consent; decline, cancel, and failure do not transmit or retry.",
+      "Each attempt requires new consent. Block transmission on pre-dispatch failure, decline or cancellation. A missing response does not prove non-delivery. Never retry automatically.",
       "Records and exports contain no credentials, direct identifiers, or student raw data.",
       "Peer responses do not enter portfolio or rewrite hypotheses without teacher action; feedback is formative and unranked."
     ]
