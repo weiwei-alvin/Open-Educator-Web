@@ -29,7 +29,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_playwright() a
           localStorage.setItem(k.cycles,JSON.stringify({cycles:[{challenge:'SYNTHETIC-private',savedAt:'2026-12-13'}]}));
           localStorage.setItem(k.legacyCycle,'SYNTHETIC-private');
           localStorage.setItem(k.studioDrafts,JSON.stringify([{title:'SYNTHETIC-private'}]));
-          localStorage.setItem(k.courseProgress,JSON.stringify({'backward-design-for-language-teachers':{done:['read']}}));
+          localStorage.setItem(k.courseProgress,JSON.stringify({'backward-design-for-language-teachers':{done:['outcomes']}}));
           localStorage.setItem(k.wizardDraft,JSON.stringify({wizardStep:1}));
           localStorage.setItem('unrelated-site-key','keep');
           if (!localStorage.getItem(k.inquiries)) throw Error('missing inquiry');
@@ -51,9 +51,15 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_playwright() a
         other.goto(base + '#inquiry')
         other.select_option('#inquiry-history',index=1)
         assert other.input_value('#inquiry-challenge') == 'SYNTHETIC-private'
+        reader = context.new_page()
+        reader.goto(base + '#course=backward-design-for-language-teachers')
+        checked = reader.locator('#course-reader-app input:checked')
+        checked.first.wait_for(state='attached',timeout=6000)
         page.locator(entry).get_by_text('Delete', exact=False).last.click()
         other.wait_for_function("document.querySelector('#inquiry-challenge').value === ''")
-        for tab in (page,other):
+        checked.first.wait_for(state='detached',timeout=6000)
+        assert reader.locator('#course-reader-app input[type=checkbox]').count() == 5
+        for tab in (page,other,reader):
             assert tab.evaluate("""async () => {
               const {App} = await import('./script.js');
               const {AssistantMount} = await import('./site.js');
