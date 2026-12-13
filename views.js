@@ -7,7 +7,7 @@ export const HOME_IDS = new Set([
 ]);
 
 export const WORKSPACE_IDS = new Set([
-  "pathways", "example-case", "workspace-tools", "academy", "find",
+  "pathways", "inquiry", "example-case", "workspace-tools", "academy", "find",
   "diagnostic", "quiz-heading", "course-reader", "knowledge", "library",
   "studio", "portfolio", "portfolio-tools", "assessment", "community",
   "assistant",

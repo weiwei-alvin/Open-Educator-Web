@@ -52,3 +52,10 @@
 .timeline h4{margin:.15rem 0}
 @media(max-width:900px){.needs-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.needs-grid{grid-template-columns:1fr}.course-nav .btn{flex:1 1 100%}}
+
+#inquiry-editor { max-width: 44rem; }
+#inquiry-editor label { display: block; margin-block: 1rem .35rem; font-weight: 600; }
+#inquiry-editor :is(select, textarea) { box-sizing: border-box; width: 100%; padding: .7rem; font: inherit; }
+#inquiry-editor textarea { min-height: 5rem; resize: vertical; }
+#inquiry-editor .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+#inquiry-editor :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }

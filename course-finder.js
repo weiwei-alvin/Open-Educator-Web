@@ -64,7 +64,7 @@ export const CATALOG = [
     href: "#course=backward-design-for-language-teachers",
     kind: "Featured course",
   },
-  ...MICRO_MODULE_INDEX.map((m) => ({
+  ...MICRO_MODULE_INDEX.filter((m) => m.status === "approved").map((m) => ({
     id: m.id,
     title: m.title,
     estimatedMinutes: m.estimatedMinutes,

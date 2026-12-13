@@ -9,10 +9,11 @@ import { LOCAL_KEYS, downloadText, el, readLocal, removeLocal } from "./local-st
 export function readLocalRecords(storage) {
   const envelope = readLocal(storage, LOCAL_KEYS.cycles, { cycles: [] });
   const cycles = Array.isArray(envelope) ? envelope : envelope?.cycles || [];
+  const inquiries = readLocal(storage, LOCAL_KEYS.inquiries, {})?.cycles;
   const courseProgress = readLocal(storage, LOCAL_KEYS.courseProgress, {});
   const studioDrafts = readLocal(storage, LOCAL_KEYS.studioDrafts, []);
   return {
-    cycles: Array.isArray(cycles) ? cycles : [],
+    cycles: [...(Array.isArray(cycles) ? cycles : []), ...(Array.isArray(inquiries) ? inquiries : [])],
     courseProgress: courseProgress && typeof courseProgress === "object" ? courseProgress : {},
     studioDrafts: Array.isArray(studioDrafts) ? studioDrafts : [],
   };
@@ -23,9 +24,9 @@ export function buildDashboard({ cycles = [], courseProgress = {}, studioDrafts 
   for (const cycle of cycles) {
     timeline.push({
       at: cycle.savedAt || "",
-      kind: "Growth cycle",
+      kind: cycle.draft ? "Inquiry draft" : "Growth cycle",
       title: cycle.challenge ? String(cycle.challenge).slice(0, 120) : "Saved growth cycle",
-      detail: cycle.confirmedHypothesis ? `Confirmed hypothesis: ${cycle.confirmedHypothesis}` : "Diagnosis in progress",
+      detail: cycle.mode === "self-directed" ? (cycle.teacherDecision || "Inquiry in progress") : cycle.confirmedHypothesis ? `Confirmed hypothesis: ${cycle.confirmedHypothesis}` : "Diagnosis in progress",
     });
   }
   for (const [courseId, entry] of Object.entries(courseProgress)) {
@@ -181,6 +182,7 @@ export function mountDashboard(root, {
           return;
         }
         deleteAllLocalRecords(storage);
+        window.dispatchEvent(new Event("oew:records-deleted"));
         render("All local records deleted from this browser.");
       }),
     );
@@ -191,5 +193,6 @@ export function mountDashboard(root, {
 }
 
 if (typeof window !== "undefined") {
-  mountDashboard(document.querySelector("#portfolio-dashboard"));
+  const dashboard = mountDashboard(document.querySelector("#portfolio-dashboard"));
+  window.addEventListener("oew:inquiry-saved", () => dashboard?.refresh());
 }
