@@ -263,7 +263,11 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
 
   function openFromHash() {
     const match = /^#course=(.+)$/.exec(globalThis.location?.hash || "");
-    if (match) open(decodeURIComponent(match[1]));
+    if (!match) return;
+    let id;
+    try { id = decodeURIComponent(match[1]); }
+    catch { return; }
+    open(id);
   }
   if (typeof window !== "undefined") {
     window.addEventListener("hashchange", openFromHash);
