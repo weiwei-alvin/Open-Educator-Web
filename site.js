@@ -329,5 +329,19 @@ export class AssistantMount {
 
 // Boot only in a browser. Node tests import this file to check the dialog's words.
 if (typeof window !== "undefined") {
+  window.addEventListener("oew:records-deleted", () => {
+    const engine = AssistantMount.engine;
+    document.querySelector("#ns-newchat")?.click();
+    engine?.resetHistory();
+    if (engine?.trace) {
+      engine.trace.events.length = 0;
+      engine.trace.spans.clear();
+    }
+    const input = document.querySelector("#ns-input");
+    if (input) input.value = "";
+    document.querySelector("#ns-rows")?.replaceChildren();
+    const count = document.querySelector("#ns-count");
+    if (count) count.textContent = "0 events";
+  });
   await AssistantMount.start();
 }

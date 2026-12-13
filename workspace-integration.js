@@ -48,6 +48,12 @@ export function createWorkspaceController({
 
   let peerSession = null;
   let peerBusy = false;
+  let generation = 0;
+  function resetPeer() {
+    generation++;
+    peerSession = peerPreview = peerResponse = peerDecision = null;
+  }
+  globalThis.window?.addEventListener("oew:records-deleted", resetPeer);
   let peerPreview = null;
   let peerResponse = null;
   let peerDecision = null;
@@ -91,14 +97,12 @@ export function createWorkspaceController({
     },
 
     deleteAllLocalData() {
-      if (!confirm("Delete all locally saved Open Educator Web growth cycles from this browser?")) {
+      if (!confirm("Delete all learning records, inquiries, drafts, progress and current chat from this browser? AI provider settings are separate.")) {
         return { ok: false, reason: "Delete cancelled; local data was kept." };
       }
-      peerSession = null;
-      peerPreview = null;
-      peerResponse = null;
-      peerDecision = null;
-      return App.page.deleteAllLocalData({ confirmed: true });
+      const result = App.page.deleteAllLocalData({ confirmed: true });
+      if (result.ok) resetPeer();
+      return result;
     },
 
     setResourceLibrary(library) {
@@ -172,9 +176,11 @@ export function createWorkspaceController({
       // Consume before yielding, including during a double click or timeout.
       peerSession = null;
       peerPreview = null;
+      const attempt = generation;
       peerBusy = true;
       try {
         const result = await session.execute(transport, { draft: guidedDemoCycle(state) });
+        if (attempt !== generation) return { ok: false, error: "Discarded response to a deleted request." };
         if (result.ok) peerResponse = result.response;
         return result;
       } finally { peerBusy = false; }
@@ -240,7 +246,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
     }),
     button("Delete all local data", () => {
       const result = controller.deleteAllLocalData();
-      say(result.ok ? `Deleted ${result.deletedCount} saved cycle(s) from this browser.` : result.reason);
+      say(result.ok ? "All local learning records deleted from this browser." : result.reason);
       if (result.ok) onLocalDataDeleted?.();
     }),
   );
@@ -483,7 +489,14 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
   root.append(peerCard);
 
   root.append(status);
-  return { renderResources, say };
+  return { renderResources, say, reset() {
+    liveChallenge.value = liveEvidence.value = liveOutput.value = peerEdit.value = "";
+    peerPreviewBox.textContent = "No payload previewed yet.";
+    peerResponseBox.replaceChildren();
+    persistenceCard.querySelector("p").textContent = "No saved cycle loaded.";
+    renderResources();
+    say("");
+  } };
 }
 
 export async function bootWorkspace({
@@ -514,6 +527,7 @@ export async function bootWorkspace({
   });
   let guidedState = controller.restoredGuidedDemoState();
   const guided = mountGuidedDemo(guidedRoot, {
+    storage,
     initialState: guidedState,
     onStateChange: (state) => {
       guidedState = state;
@@ -521,14 +535,10 @@ export async function bootWorkspace({
   });
   const tools = mountWorkspaceTools(toolsRoot, controller, {
     getGuidedState: () => guided?.getState() || guidedState,
-    onLocalDataDeleted: () => {
-      guidedState = null;
-      mountGuidedDemo(guidedRoot, {
-        onStateChange: (state) => {
-          guidedState = state;
-        },
-      });
-    },
+  });
+  globalThis.window?.addEventListener("oew:records-deleted", () => {
+    guided?.reset();
+    tools?.reset();
   });
   try {
     const library = await loadResources();

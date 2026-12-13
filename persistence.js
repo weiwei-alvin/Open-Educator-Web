@@ -282,12 +282,19 @@ export function createGrowthCyclePersistence({
       return cycles.at(-1) || null;
     },
 
-    deleteAll() {
+    deleteAll(additionalKeys = []) {
       const deletedCount = readEnvelope().cycles.length;
-      storage.removeItem(storageKey);
-      for (const key of legacyStorageKeys) {
-        if (key !== storageKey) storage.removeItem(key);
+      const failedKeys = [];
+      for (const key of new Set([storageKey, ...legacyStorageKeys, ...additionalKeys])) {
+        try {
+          storage.removeItem(key);
+          if (storage.getItem(key) != null) failedKeys.push(key);
+        } catch { failedKeys.push(key); }
       }
+      if (failedKeys.length) return {
+        ok: false, failedKeys,
+        reason: "Some records could not be deleted. Check browser storage permissions and retry before leaving this device.",
+      };
       return { ok: true, deletedCount };
     },
 

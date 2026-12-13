@@ -372,7 +372,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
   state = { ...createGuidedDemoState(), ...state };
   let focusStepHeading = false;
 
-  function render(message = "") {
+  function render(message = "", persist = true) {
     root.replaceChildren();
 
     const step = Math.min(4, Math.max(0, state.wizardStep || 0));
@@ -633,12 +633,16 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
     root.append(nav);
     if (stepError) root.append(element("p", "blocked-note", stepError));
     focusStepHeading = false;
-    if (store) writeLocal(store, LOCAL_KEYS.wizardDraft, state);
+    if (store && persist) writeLocal(store, LOCAL_KEYS.wizardDraft, state);
     onStateChange?.(structuredClone(state));
   }
 
-  render();
+  render("", false);
   return {
+    reset() {
+      state = createGuidedDemoState();
+      render("", false);
+    },
     getState: () => structuredClone(state),
     getCycle: () => guidedDemoCycle(state),
   };

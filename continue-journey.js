@@ -117,6 +117,7 @@ export function mountContinueJourney(root, { storage = globalThis.localStorage }
   if (typeof window !== "undefined") {
     window.addEventListener("hashchange", render);
     window.addEventListener("focus", render);
+    window.addEventListener("oew:records-deleted", render);
   }
   return { render };
 }

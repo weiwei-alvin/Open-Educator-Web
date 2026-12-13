@@ -1,3 +1,4 @@
+import { LOCAL_KEYS } from "./local-store.js";
 import { GUIDED_DEMO } from "./guided-demo.js";
 import { CURRICULUM_MAP, PILOT_MODULE } from "./curriculum.js";
 import { COMPETENCY_IDS, FRAMEWORK_SUMMARY } from "./framework-data.js";
@@ -366,7 +367,7 @@ export class App {
 
     exportSavedCycle(format) {
       const persistence = this.ensurePersistence();
-      const cycle = this.savedCycle || persistence?.load();
+      const cycle = persistence?.load();
       if (!cycle) return { ok: false, reason: "No saved growth cycle to export." };
       if (!persistence) return { ok: false, reason: "Local storage is unavailable in this browser." };
       return format === "json"
@@ -374,17 +375,37 @@ export class App {
         : { ok: true, filename: "open-educator-web-growth-cycle.md", mimeType: "text/markdown", content: persistence.exportMarkdown(cycle) };
     },
 
-    deleteAllLocalData({ confirmed = false } = {}) {
+    deleteAllLocalData({ confirmed = false, storage } = {}) {
       if (confirmed !== true) return { ok: false, reason: "Explicit confirmation is required before deleting local data." };
-      const persistence = this.ensurePersistence();
-      const result = persistence ? persistence.deleteAll() : { ok: true, deletedCount: 0 };
+      // A running assistant could recreate a record after deletion.
+      if (globalThis.document?.getElementById?.("ns-newchat")?.disabled)
+        return { ok: false, reason: "Finish the current assistant request before deleting learning records." };
+      let result;
+      try {
+        const store = storage ? createGrowthCyclePersistence({ storage }) : this.ensurePersistence();
+        result = store?.deleteAll(Object.values(LOCAL_KEYS));
+      } catch { /* Storage access itself can be denied. */ }
+      this.resetLearningState();
+      return result || { ok: false, reason: "Cannot verify deletion. Browser storage is unavailable." };
+    },
+
+    resetLearningState() {
       this.savedCycle = null;
       this.draft = null;
       this.liveDiagnosis = createLiveDiagnosisState();
       this.version += 1;
-      return result;
+      globalThis.window?.dispatchEvent?.(new Event("oew:records-deleted"));
     },
   };
 }
 
 export { COMPETENCY_IDS };
+
+// Invalidate cached views in other tabs when a learning record is removed.
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", event => {
+    if (event.storageArea === window.localStorage && event.newValue === null &&
+        (event.key === null || Object.values(LOCAL_KEYS).includes(event.key)))
+      App.page.resetLearningState();
+  });
+}
