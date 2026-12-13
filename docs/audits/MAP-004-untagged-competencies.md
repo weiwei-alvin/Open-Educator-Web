@@ -1,6 +1,6 @@
 # MAP-004：21 項未標記能力內容審查
 
-範圍：核對 `curriculum-coverage-matrix.json` 的 21 個 untagged ID。逐看 14 個已核准微模組的正文、練習／實踐任務、rubric、assessment indicators、references；MOD-C01 另查 Stage 1 與單元文本。核准依據為 `research/governance/course-approval-register.md`。外部 reference 均未經授權再利用，也未把它當教材證據。此為人工內容審查，候選關係不改寫標籤、不代表學習者達標。
+範圍：核對 `curriculum-coverage-matrix.json` 的 21 個 untagged ID。逐看 14 個已核准微模組的正文、練習／實踐任務、rubric、assessment indicators、references；MOD-C01 另查 Stage 1 與單元文本。核准依據為 `research/governance/course-approval-register.md`。外部 reference 均未經授權再利用，也未把它當教材證據。此為 AI 輔助內容初審，尚待人工覆核，候選關係不改寫標籤、不代表學習者達標。
 
 判讀：**可能漏標**＝已核准內容具可辨認的目標、任務及評量線索，足以交人工覆核是否加標；**部分線索**＝有概念或單一活動，仍缺一項或多項細目能力要素；**內容不足**＝現有內容未支持此能力的完整表現，不能只靠標籤補救。單純字詞出現不算覆蓋。
 
