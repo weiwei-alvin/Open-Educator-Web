@@ -109,3 +109,10 @@ Last updated: 2026-12-12
 2. #25 已固定 ddbb57a 並限制六個角色。取得主辦方版本與升級核准前不切換。#4 需核定供應商及預算上限，金鑰不得放入 GitHub。新版不讀取舊版持久化設定，舊站使用者應在備份需要的資料後清除舊設定。
 3. #7 #9 另核准雙站部署，記錄部署 ID 再驗真實回覆。#10 #21 先處理 GOV-002 與試行同意，按 QA-005 分三軌蒐證。
 4. #15 #18 #20 五學科、教學規準與提案模板仍待人審。#23 維持 hold-scaling，MAP-004 不自動改標籤。合併及課程發布另行核准。
+
+## 2026-12-15 合規處置（創作者核准）
+
+- PR #24 合併至 main（merge commit 8eb7e40）；合併前實測 Node 測試 180/180、官方 pinned spec ddbb57a build_network --check 主站與 peer 皆 PASS。
+- 移除公開 repo 原始日誌：research/prompts/（agy-12.txt/.log、codex-b2.txt/.log）、research/governance/QA-001-agy-raw-output.md、research/pilot/PILOT-002-agy-raw-output.md（含本機路徑）。Git 歷史未清理。
+- key= 核對：兩份 CSV 為國家圖書館 PDF 下載連結參數、Knowledge-Nodes 為 module_key 欄位、GOV-002 為報告提及；無真實 API 金鑰。下載連結 key 已去敏為 REDACTED。
+- 未完成：257 筆未授權來源精選化（範圍大，待逐批處理）；官方 c664b0f 遷移未核准（主站 28、peer 7 項錯誤）。
