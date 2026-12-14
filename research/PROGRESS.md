@@ -211,5 +211,10 @@ node "$S/check_partner.mjs" https://open-educator-peer.pages.dev/open_educator_p
 
 - PR #24 合併至 main（merge commit 8eb7e40）；合併前實測 Node 測試 180/180、官方 pinned spec ddbb57a build_network --check 主站與 peer 皆 PASS。
 - 移除公開 repo 原始日誌：research/prompts/（agy-12.txt/.log、codex-b2.txt/.log）、research/governance/QA-001-agy-raw-output.md、research/pilot/PILOT-002-agy-raw-output.md（含本機路徑）。Git 歷史未清理。
-- key= 核對無真實 API 金鑰，下載連結 key 已去敏。未完成：257 筆未授權來源精選化、c664b0f 遷移。
+- key= 核對無真實 API 金鑰，下載連結 key 已去敏。未完成：257 筆授權欄位缺漏的來源精選化、c664b0f 遷移。
 - 首頁改版 feat/homepage-60s-learning-map（5c444ef）18 檔推送 main 部署。
+
+## 2026-12-15 授權欄位初查（NEEDS REVIEW）
+
+- 257 筆缺漏涉及 239 個來源 ID。欄位空白不代表侵權。三批初篩及補查後，內部候選表有 29 筆附權利聲明或使用條款線索（含限制及版本待核），228 筆仍為 unknown。
+- 本次僅更新進度，未回寫公開主表或分科表，未調整既有公開範圍。257 筆均維持 HOLD；待逐版查證、獨立複核及公開版精選。所有 Phase gate 不變。
