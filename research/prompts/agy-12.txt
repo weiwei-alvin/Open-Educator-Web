@@ -1,5 +1,0 @@
-Execute Open Educator Web research work order discipline 12 教學設計 only (07 already done, do not touch it).
-Read fully: /home/hatch/workspace/proactivity/open-educator-web-agentified/research/work-orders/OEW-R-12-教學設計.md and README.md in same folder. Follow spec exactly.
-Output: /home/hatch/workspace/proactivity/open-educator-web-agentified/research/disciplines/OEW-R-12/ with 8 files (01-research-report.md, 02-knowledge-map.md, 03-competency-framework.md, 04-learning-path.md, 05-practice-and-assessment.md, 06-evidence-register.csv, 07-agent-knowledge.md, 08-research-gaps.md) meeting minimum requirements and special deliverable.
-Taiwan Traditional Chinese + English terms. Source IDs OEW-R-12-S001... Core claims traceable. Only real sources (authors/title/year/DOI/URL match), verification_status honest, NEVER fabricate. 12-20 sources if genuine. Causal vs correlational distinguished, limitations, Taiwan+international. Anonymous/fictional cases. Original summaries only.
-Print summary: files created, source count.
