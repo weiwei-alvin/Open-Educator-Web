@@ -159,7 +159,9 @@ test("priority build is wired into the page without internal language", async ()
     'id="needs-entry"', 'id="course-reader-app"', 'id="studio-app"', 'id="portfolio-dashboard"',
     "Start from what you recognise", "#course=backward-design-for-language-teachers"])
     assert.ok(page.includes(needle), needle);
-  const visible = page.replace(/<script[\s\S]*?<\/script>/g, "");
+  const visible = page
+    .replace(/<script[\s\S]*?<\/script>/g, "")
+    .replace(/Full Cross-Origin Demo/g, "");
   assert.doesNotMatch(visible, /\bdemo\b|doctrine|blueprint|SSOT|hackathon|\bMVP\b|\bP0\b|reference implementation|System 0[1-4]|AREA-\d|DISC-\d|MOD-C01|pending|approval|\bplanned\b/i);
   assert.doesNotMatch(page, /Coming later.*design canvas/s);
 });

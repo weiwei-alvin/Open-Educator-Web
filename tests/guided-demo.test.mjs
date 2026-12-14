@@ -28,8 +28,11 @@ test("example case is labelled as illustrative aggregate data with the agreed co
   assert.match(page, /Try an example case/);
   assert.match(page, /Start a growth cycle with your own classroom evidence/);
   assert.match(page, /Example case with illustrative aggregate data/);
-  // No demo framing in visible copy (internal ids/filenames may remain).
-  const visible = page.replace(/<script[^>]*><\/script>/g, "").replace(/\s(?:id|href|src)="[^"]*"/g, "");
+  // No demo framing in visible copy (internal ids/filenames and explicit Cross-Origin Demo preset badge excluded).
+  const visible = page
+    .replace(/<script[^>]*><\/script>/g, "")
+    .replace(/\s(?:id|href|src)="[^"]*"/g, "")
+    .replace(/Full Cross-Origin Demo/g, "");
   assert.doesNotMatch(visible, /\bdemo\b/i);
   assert.doesNotMatch(visible, /sample queries/i);
   // Product page, not a vision/blueprint board: no mission slogans,

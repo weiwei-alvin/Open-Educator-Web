@@ -205,10 +205,11 @@ node "$S/check_partner.mjs" https://open-educator-peer.pages.dev/open_educator_p
 - FAIL：#9 現行九項公開讀取超過工單兩項。橋接隔離測試本身 PASS。
 - BLOCKED：#4 #7 #21 #23 #25。固定版建置與最小權限 PASS，候選版 FAIL，主辦方版本 NOT_VERIFIED。
 - 修復範圍包含角色權限、兩站 BYOK 分頁儲存、MOD-C01 起點／修訂／遷移顯示、21/5 契約與完整同意文字。重跑 180/180，兩站現行公開讀取 12/12。原核准、hold-scaling 與部署維持不變。
+- 2026-12-14 · feat/homepage-60s-learning-map: Implemented 60-second homepage learning map (`learning-map.js`, Hero + Origin A/B explainer, 5-link English nav, Trust & Interop Inspector), standalone `packages/oaw-privacy-guard/`, `README.md` sync, and `NOTICE`; 190/190 Node tests passing.
 
 ## 2026-12-15 合規處置（創作者核准）
 
 - PR #24 合併至 main（merge commit 8eb7e40）；合併前實測 Node 測試 180/180、官方 pinned spec ddbb57a build_network --check 主站與 peer 皆 PASS。
 - 移除公開 repo 原始日誌：research/prompts/（agy-12.txt/.log、codex-b2.txt/.log）、research/governance/QA-001-agy-raw-output.md、research/pilot/PILOT-002-agy-raw-output.md（含本機路徑）。Git 歷史未清理。
-- key= 核對：兩份 CSV 為國家圖書館 PDF 下載連結參數、Knowledge-Nodes 為 module_key 欄位、GOV-002 為報告提及；無真實 API 金鑰。下載連結 key 已去敏為 REDACTED。
-- 未完成：257 筆未授權來源精選化（範圍大，待逐批處理）；官方 c664b0f 遷移未核准（主站 28、peer 7 項錯誤）。
+- key= 核對無真實 API 金鑰，下載連結 key 已去敏。未完成：257 筆未授權來源精選化、c664b0f 遷移。
+- 首頁改版 feat/homepage-60s-learning-map（5c444ef）18 檔推送 main 部署。

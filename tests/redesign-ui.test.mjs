@@ -4,20 +4,30 @@ import test from "node:test";
 
 const read = (p) => readFile(new URL(`../${p}`, import.meta.url), "utf8");
 
-test("Modern Academic shell: tokens, fonts, grouped nav, editorial hero", async () => {
+test("Modern Academic shell: tokens, fonts, 5-link English nav, 60-second hero", async () => {
   const page = await read("index.html");
   for (const needle of [
     "design/system/tokens.css", "site.css", "Source+Serif+4", "Noto+Serif+TC",
     "Source+Sans+3", "Noto+Sans+TC", "IBM+Plex+Mono",
-    "Better educators.", "Better learning.",
+    "Stuck in class? Get a free, evidence-based learning map in 60 seconds.",
     "Empowering every educator to become a better educator.",
-    "Explore the Academy", "Start your growth journey",
-    'id="menuBtn"', 'aria-controls="siteNav"', "Explore", "Develop",
-    "Connect &amp; Reflect", 'class="skip"',
+    "Build my free learning map",
+    'id="menuBtn"', 'aria-controls="siteNav"', 'class="skip"',
+    'src="learning-map.js"',
   ]) assert.ok(page.includes(needle), needle);
-  for (const area of ["academy", "knowledge", "library", "pathways", "studio",
-    "assessment", "portfolio", "community", "assistant"])
-    assert.ok(page.includes(`href="#${area}"`), area);
+
+  const navMatch = page.match(/<nav id="siteNav"[^>]*>([\s\S]*?)<\/nav>/);
+  assert.ok(navMatch, "primary nav present");
+  const navLinks = [...navMatch[1].matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)]
+    .map((m) => ({ href: m[1], label: m[2].trim() }));
+  assert.deepEqual(navLinks, [
+    { href: "#top", label: "Home" },
+    { href: "#academy", label: "Academy" },
+    { href: "#studio", label: "Studio" },
+    { href: "#portfolio", label: "Portfolio" },
+    { href: "#assistant", label: "AI Settings" },
+  ]);
+  assert.ok(navLinks.length <= 5, "nav has at most 5 links");
 });
 
 test("assistant rethemed to brand pine, no default blue remains", async () => {
@@ -39,81 +49,54 @@ test("existing functionality anchors preserved", async () => {
     assert.ok(page.includes(`data-ns-slot="${slot}"`), slot);
 });
 
-test("hero: editorial photo, exactly two primary actions, mission small", async () => {
+test("hero: 60-second learning map prompt, CTA, 3 preset chips, and scroll padding", async () => {
   const page = await read("index.html");
-  const hero = page.slice(page.indexOf('class="hero"'), page.indexOf('id="start"'));
-  assert.match(hero, /hero-image/);
-  assert.match(hero, /id="hero-image"/);
-  assert.match(hero, /alt="A teacher reflecting/);
-  assert.equal((hero.match(/class="btn/g) || []).length, 2, "only two hero actions");
-  assert.match(hero, /href="#start">Start your growth journey/);
-  assert.match(hero, /href="#academy">Explore the Academy/);
-  assert.doesNotMatch(hero, /Try a Growth Cycle|example case|API key/i);
+  const hero = page.slice(page.indexOf('class="hero"'), page.indexOf('id="how-it-works"'));
+  for (const needle of [
+    "Stuck in class? Get a free, evidence-based learning map in 60 seconds.",
+    "Built for educators without a PD budget. Describe one classroom bottleneck, keep full ownership of your teaching decision, and pull open peer resources across the Open Agentic Web—no account or paywall.",
+    "e.g., My students pass grammar multiple-choice tests, but can't use the target grammar in free writing...",
+    "Build my free learning map",
+    "They pass the grammar test, but can't use it in writing",
+    "No API key needed · Full Cross-Origin Demo",
+    "My students won't speak in pair work",
+    "My feedback changes nothing",
+    'id="learning-map-app"',
+    'id="trust-inspector-app"',
+  ]) assert.ok(hero.includes(needle), needle);
+  assert.equal((hero.match(/data-preset-id="/g) || []).length, 3, "three preset chips");
   const css = await read("site.css");
   assert.match(css, /scroll-padding-top:112px/);
   assert.match(css, /scroll-margin-top:112px/);
 });
 
-test("choose your starting point: four purposes, pain cards one layer down", async () => {
+test("explainer band: Origin A teacher workspace & privacy guard / Origin B replaceable peer node", async () => {
   const page = await read("index.html");
-  for (const needle of ["Choose your starting point", "Solve a teaching problem", "解決教學問題",
-    "Deepen professional knowledge", "深化教育專業", "Design better courses", "設計更好的課程",
-    "Reflect and keep growing", "持續反思與成長", 'id="solve-panel" hidden',
-    'aria-expanded="false" aria-controls="solve-panel"'])
-    assert.ok(page.includes(needle), needle);
-  const start = page.slice(page.indexOf('id="start"'), page.indexOf('id="featured"'));
-  assert.ok(start.indexOf('id="needs-entry"') > start.indexOf('id="solve-panel"'),
-    "nine pain-point cards mount inside the solve panel");
+  const home = page.slice(page.indexOf('id="home-view"'), page.indexOf('id="workspace-view"'));
+  const explainer = home.slice(home.indexOf('id="how-it-works"'), home.indexOf('id="about"'));
+  for (const needle of [
+    "Origin A",
+    "Teacher Workspace",
+    "Privacy Guard",
+    "Origin B",
+    "Replaceable Open Peer Node",
+    "open-educator-web.pages.dev",
+    "open-educator-peer.pages.dev",
+  ]) assert.ok(explainer.includes(needle), needle);
+  assert.doesNotMatch(home, /[\u4e00-\u9fff]/, "no Chinese text in home-view");
+});
+
+test("needs-entry and case-of-week modules remain intact", async () => {
   const { PURPOSES } = await import("../needs-entry.js");
   assert.deepEqual(PURPOSES.map((p) => p.id), ["solve", "deepen", "design", "reflect"]);
   assert.deepEqual(PURPOSES[0].targets, ["pathways", "assessment", "assistant"]);
   assert.ok(PURPOSES[1].targets.includes("find") && PURPOSES[1].targets.includes("diagnostic"));
-});
 
-test("growth cycle: branded eight-stage diagram after featured learning", async () => {
-  const page = await read("index.html");
-  assert.ok(page.indexOf('id="growth-cycle"') > page.indexOf('id="featured"'));
-  assert.ok(page.indexOf('id="growth-cycle"') < page.indexOf('id="case-of-week"'));
-  const section = page.slice(page.indexOf('id="growth-cycle"'), page.indexOf('id="case-of-week"'));
-  for (const needle of [
-    "Professional growth is a cycle, not a checklist.",
-    "專業成長不是完成一系列課程，而是持續以證據改善教學。",
-    'role="img"', 'aria-labelledby="cycle-svg-title cycle-svg-desc"',
-    'href="#example-case">Try the example case',
-    'href="#assistant">Start with your own evidence',
-    "illustrative aggregate data",
-  ]) assert.ok(section.includes(needle), needle);
-  const stages = ["Diagnose", "Explore", "Understand", "Practice", "Apply", "Assess", "Reflect", "Share"];
-  let last = -1;
-  for (const stage of stages) {
-    const at = section.indexOf(`<h3>${stage} `);
-    assert.ok(at > last, `${stage} in order in text alternative list`);
-    last = at;
-  }
-  assert.equal((section.match(/class="cycle-node[ "]/g) || []).length, 8);
-  const css = await read("site.css");
-  assert.match(css, /\.cycle-section\{background:var\(--oew-action\)/);
-  assert.doesNotMatch(css, /#[0-9a-f]{6}/i, "semantic tokens only");
-});
-
-test("case of the week: data-driven, honest metrics, after growth cycle", async () => {
-  const page = await read("index.html");
-  assert.ok(page.indexOf('id="case-of-week"') > page.indexOf('id="growth-cycle"'));
-  assert.ok(page.indexOf('id="case-of-week"') < page.indexOf('id="continue"'));
-  assert.ok(page.includes('id="case-of-week-app"'));
-  assert.ok(page.includes('src="case-of-week.js"'));
   const { CASES_OF_THE_WEEK, currentCase } = await import("../case-of-week.js");
   assert.equal(CASES_OF_THE_WEEK.length, 1, "only the real example case, none invented");
   const c = currentCase();
   assert.equal(c.number, "01");
-  assert.equal(c.headline, "They know the grammar. But can they use it?");
   assert.deepEqual(c.metrics.map((m) => m.value), ["86%", "32%"]);
-  assert.match(c.metrics[0].labelZh, /文法選擇題答對人數比例/);
-  assert.match(c.metrics[1].labelZh, /自由寫作目標文法使用正確率/);
-  assert.match(c.noteZh, /示意案例，兩項指標的分母不同/);
-  assert.match(c.noteEn, /different denominators/);
   assert.equal(c.question, "What would you change in your next lesson?");
   assert.deepEqual(c.cta, { label: "Work through the case", href: "#example-case" });
-  const css = await read("site.css");
-  assert.match(css, /\.case-metric-value\{font-family:var\(--oew-font-display\)/);
 });

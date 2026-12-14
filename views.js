@@ -2,7 +2,7 @@
 // sections; every tool lives in a workspace view reached by its anchor.
 // Hash routing only — no framework, deep links keep working.
 export const HOME_IDS = new Set([
-  "", "top", "start", "featured", "growth-cycle", "case-of-week",
+  "", "top", "how-it-works", "start", "featured", "growth-cycle", "case-of-week",
   "continue", "about", "philosophy", "main",
 ]);
 

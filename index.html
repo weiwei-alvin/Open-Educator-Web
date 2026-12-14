@@ -27,6 +27,7 @@
   <script type="module" src="inquiry.js"></script>
   <script type="module" src="case-of-week.js"></script>
   <script type="module" src="continue-journey.js"></script>
+  <script type="module" src="learning-map.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,187 +39,64 @@
       </a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
       <nav id="siteNav" aria-label="Primary">
-        <div class="nav-group"><span class="nav-label">Explore</span>
-          <a href="#academy">Academy</a><a href="#knowledge">Knowledge</a><a href="#library">Library</a></div>
-        <div class="nav-group"><span class="nav-label">Develop</span>
-          <a href="#pathways">Pathways</a><a href="#studio">Studio</a><a href="#assessment">Assessment</a></div>
-        <div class="nav-group"><span class="nav-label">Connect &amp; Reflect</span>
-          <a href="#portfolio">Portfolio</a><a href="#community">Community</a><a href="#assistant">AI assistant</a></div>
+        <a href="#top">Home</a>
+        <a href="#academy">Academy</a>
+        <a href="#studio">Studio</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#assistant">AI Settings</a>
       </nav>
     </div>
   </header>
   <main id="main">
     <div id="home-view">
-    <div class="hero" id="top">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="hero-mission">Empowering every educator to become a better educator.</p>
-          <h1>Better educators.<br><span class="line2">Better learning.</span></h1>
-          <p class="lede">Bring one real classroom challenge. Diagnose it from evidence, learn what the diagnosis points to, and try a small change in your next lesson.</p>
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="wrap hero-stack">
+        <p class="hero-mission">Empowering every educator to become a better educator.</p>
+        <h1 id="hero-heading">Stuck in class? Get a free, evidence-based learning map in 60 seconds.</h1>
+        <p class="lede">Built for educators without a PD budget. Describe one classroom bottleneck, keep full ownership of your teaching decision, and pull open peer resources across the Open Agentic Web—no account or paywall.</p>
+        <div class="hero-form">
+          <label class="hero-input-label" for="bottleneck-input">Describe one classroom bottleneck</label>
+          <textarea id="bottleneck-input" rows="3" placeholder="e.g., My students pass grammar multiple-choice tests, but can't use the target grammar in free writing..."></textarea>
           <div class="hero-cta">
-            <a class="btn btn-primary btn-lg" href="#start">Start your growth journey</a>
-            <a class="btn btn-lg" href="#academy">Explore the Academy</a>
+            <button class="btn btn-primary btn-lg" type="button" id="build-map-btn">Build my free learning map</button>
+          </div>
+          <div class="preset-chips" role="group" aria-label="Try a classroom bottleneck preset">
+            <button class="preset-chip preset-chip--featured" type="button" data-preset-id="grammar">
+              <span class="preset-chip-label">They pass the grammar test, but can't use it in writing</span>
+              <span class="preset-chip-badge">No API key needed · Full Cross-Origin Demo</span>
+            </button>
+            <button class="preset-chip" type="button" data-preset-id="speaking">
+              <span class="preset-chip-label">My students won't speak in pair work</span>
+            </button>
+            <button class="preset-chip" type="button" data-preset-id="feedback">
+              <span class="preset-chip-label">My feedback changes nothing</span>
+            </button>
           </div>
         </div>
-        <figure class="hero-photo">
-          <img id="hero-image" width="960" height="640" alt="A teacher reflecting at a wooden table with open notebooks in a sunlit library, colleagues studying softly out of focus behind her" fetchpriority="high" decoding="async">
-        </figure>
+        <div id="learning-map-app" aria-live="polite"></div>
+        <div id="trust-inspector-app"></div>
       </div>
-    </div>
+    </section>
 
-    <section class="section" id="start" aria-labelledby="start-heading">
+    <section class="section explainer-section" id="how-it-works" aria-labelledby="explainer-heading">
       <div class="wrap">
         <hr class="rule">
-        <h2 id="start-heading">Choose your starting point <span lang="zh-Hant">選擇你的起點</span></h2>
-        <p class="measure">Four purposes, one workspace. Start from what you came to do today — you can move between them at any time.</p>
-        <div class="purpose-grid">
-          <article class="purpose-card">
-            <h3>Solve a teaching problem <span lang="zh-Hant">解決教學問題</span></h3>
-            <p>Start from a classroom moment that is not working, and work it through with evidence.</p>
-            <button class="btn btn-primary" type="button" id="solve-toggle" aria-expanded="false" aria-controls="solve-panel">Start from my classroom</button>
-            <p class="purpose-links"><a href="#pathways">Pathways</a> · <a href="#assessment">Assessment</a> · <a href="#assistant">AI Assistant</a></p>
+        <h2 id="explainer-heading">Two open origins, one teacher-owned workflow</h2>
+        <p class="measure">Open Educator Web separates your private teaching workspace from replaceable open peer nodes across the Open Agentic Web.</p>
+        <div class="grid-2 explainer-grid">
+          <article class="panel explainer-card">
+            <p class="origin-badge">Origin A · Teacher Workspace &amp; Privacy Guard</p>
+            <h3>Your browser stays in control</h3>
+            <p>Your classroom notes, working hypotheses, and optional BYOK keys stay in your browser session. A local Privacy Guard inspects and blocks emails, API keys, and identifying fields before any cross-origin request can fire.</p>
+            <p class="small muted">open-educator-web.pages.dev · Local drafts, Studio, Portfolio, and Privacy Guard</p>
           </article>
-          <article class="purpose-card">
-            <h3>Deepen professional knowledge <span lang="zh-Hant">深化教育專業</span></h3>
-            <p>Study the disciplines and concepts behind good language teaching, at your own pace.</p>
-            <a class="btn" href="#academy">Browse the Academy</a>
-            <p class="purpose-links"><a href="#knowledge">Knowledge</a> · <a href="#library">Library</a> · <a href="#find">Find a course</a> · <a href="#diagnostic">Two-minute check</a></p>
-          </article>
-          <article class="purpose-card">
-            <h3>Design better courses <span lang="zh-Hant">設計更好的課程</span></h3>
-            <p>Turn goals, evidence, and activities into a course that holds together.</p>
-            <a class="btn" href="#studio">Open the Studio</a>
-            <p class="purpose-links"><a href="#course=backward-design-for-language-teachers">Backward Design course</a></p>
-          </article>
-          <article class="purpose-card">
-            <h3>Reflect and keep growing <span lang="zh-Hant">持續反思與成長</span></h3>
-            <p>Keep your evidence, decisions, and progress in one place — and hear another viewpoint.</p>
-            <a class="btn" href="#portfolio">Open your Portfolio</a>
-            <p class="purpose-links"><a href="#community">Community</a></p>
+          <article class="panel explainer-card">
+            <p class="origin-badge">Origin B · Replaceable Open Peer Node</p>
+            <h3>Open peer catalog &amp; second viewpoint</h3>
+            <p>After your explicit one-time consent, your browser pulls public micro-module metadata (14 creator-approved micro-modules) and one alternative teaching viewpoint from an independent peer origin—or any compatible peer URL you choose.</p>
+            <p class="small muted">open-educator-peer.pages.dev · Public read-only catalog &amp; alternative viewpoint protocol</p>
           </article>
         </div>
-        <div id="solve-panel" hidden>
-          <h3>Start from what you recognise</h3>
-          <p class="measure">Pick the sentence closest to your classroom. Each one leads to a course, a short check, or a growth cycle — no need to know the theory names first.</p>
-          <div id="needs-entry"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="featured" aria-labelledby="featured-heading">
-      <div class="wrap">
-        <hr class="rule">
-        <h2 id="featured-heading">Featured learning <span lang="zh-Hant">精選課程</span></h2>
-        <p class="measure">Four starting points across the Academy. Each one ends in something you can try in your next lesson.</p>
-        <div class="featured-grid">
-          <article class="featured-course featured-course--lead">
-            <p class="course-meta"><span>課程設計 Curriculum Design</span><span>About 40 min</span></p>
-            <p class="course-topic">Course design</p>
-            <h3>Backward Design for Language Teachers</h3>
-            <p>Design a unit whose goals, evidence, and activities align — then test it in a real lesson.</p>
-            <a href="#course=backward-design-for-language-teachers">Open course</a>
-          </article>
-          <article class="featured-course">
-            <p class="course-meta"><span>英語語言學 English Linguistics</span><span>About 30 min</span></p>
-            <p class="course-topic">Grammar teaching</p>
-            <h3>Grammar as a Choice, Not a Rule List: Teaching Form, Meaning, and Use Together</h3>
-            <p>Help learners choose a form for a meaning, not only repeat a rule.</p>
-            <a href="#course=micro-language-expertise-jazzing-up-grammar">Open course</a>
-          </article>
-          <article class="featured-course">
-            <p class="course-meta"><span>教育評量 Educational Assessment</span><span>About 30 min</span></p>
-            <p class="course-topic">Feedback</p>
-            <h3>Feedback Learners Can Act On</h3>
-            <p>Turn marked work into a next step learners actually take.</p>
-            <a href="#course=micro-assessment-evidence-feedback-that-works">Open course</a>
-          </article>
-          <article class="featured-course">
-            <p class="course-meta"><span>差異化與融合教育 Differentiation and Inclusive Education</span><span>About 30 min</span></p>
-            <p class="course-topic">Mixed-ability classes</p>
-            <h3>One Lesson, Many Entry Points: Planning for Mixed-Ability Language Classes</h3>
-            <p>Plan one lesson that learners at different levels can all enter.</p>
-            <a href="#course=micro-learner-context-mixed-ability-needs-analysis">Open course</a>
-          </article>
-        </div>
-        <p class="featured-more"><a class="btn" href="#find">Explore all courses in the Academy</a> <a href="#diagnostic">Not sure? Take the two-minute check</a></p>
-      </div>
-    </section>
-
-    <section class="section cycle-section" id="growth-cycle" aria-labelledby="growth-cycle-heading">
-      <div class="wrap">
-        <p class="cycle-eyebrow">The Growth Cycle <span lang="zh-Hant">成長循環</span></p>
-        <div class="cycle-grid">
-          <div class="cycle-copy">
-            <h2 id="growth-cycle-heading">Professional growth is a cycle, not a checklist.</h2>
-            <p class="cycle-lede" lang="zh-Hant">專業成長不是完成一系列課程，而是持續以證據改善教學。</p>
-            <p>Each round starts from evidence in your classroom, not from a course catalogue. You diagnose, learn what the diagnosis points to, try a small change, and look at new evidence — then the next round begins from what you found.</p>
-            <div class="cycle-cta">
-              <a class="btn btn-lg cycle-btn-primary" href="#example-case">Try the example case</a>
-              <a class="btn btn-lg cycle-btn-secondary" href="#assistant">Start with your own evidence</a>
-            </div>
-            <p class="cycle-note">The example case uses illustrative aggregate data and needs no API key.</p>
-          </div>
-          <figure class="cycle-figure">
-            <svg class="cycle-diagram" viewBox="0 0 400 400" role="img" aria-labelledby="cycle-svg-title cycle-svg-desc">
-              <title id="cycle-svg-title">The eight-stage professional growth cycle</title>
-              <desc id="cycle-svg-desc">A circular diagram of eight stages in order: Diagnose, Explore, Understand, Practice, Apply, Assess, Reflect, and Share. After Share, the cycle returns to Diagnose with new classroom evidence. Each stage is described in the list below the diagram.</desc>
-              <defs>
-                <marker id="cycle-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                  <path d="M0 0L10 5L0 10z" class="cycle-arrowhead"></path>
-                </marker>
-              </defs>
-              <g class="cycle-arcs" fill="none" stroke-width="2">
-                <path d="M218 51A150 150 0 0 1 292 82" marker-end="url(#cycle-arrow)"></path>
-                <path d="M318 108A150 150 0 0 1 349 182" marker-end="url(#cycle-arrow)"></path>
-                <path d="M349 218A150 150 0 0 1 318 292" marker-end="url(#cycle-arrow)"></path>
-                <path d="M292 318A150 150 0 0 1 218 349" marker-end="url(#cycle-arrow)"></path>
-                <path d="M182 349A150 150 0 0 1 108 318" marker-end="url(#cycle-arrow)"></path>
-                <path d="M82 292A150 150 0 0 1 51 218" marker-end="url(#cycle-arrow)"></path>
-                <path d="M51 182A150 150 0 0 1 82 108" marker-end="url(#cycle-arrow)"></path>
-                <path d="M108 82A150 150 0 0 1 182 51" marker-end="url(#cycle-arrow)"></path>
-              </g>
-              <text class="cycle-center" x="200" y="192" text-anchor="middle">Evidence</text>
-              <text class="cycle-center-sub" x="200" y="216" text-anchor="middle">at the centre</text>
-              <g class="cycle-nodes">
-                <g><circle cx="200" cy="50" r="27" class="cycle-node cycle-node--start"></circle><text x="200" y="46" text-anchor="middle" class="cycle-num">1</text><text x="200" y="62" text-anchor="middle" class="cycle-label">Diagnose</text></g>
-                <g><circle cx="306" cy="94" r="27" class="cycle-node"></circle><text x="306" y="90" text-anchor="middle" class="cycle-num">2</text><text x="306" y="106" text-anchor="middle" class="cycle-label">Explore</text></g>
-                <g><circle cx="350" cy="200" r="27" class="cycle-node"></circle><text x="350" y="196" text-anchor="middle" class="cycle-num">3</text><text x="350" y="212" text-anchor="middle" class="cycle-label">Understand</text></g>
-                <g><circle cx="306" cy="306" r="27" class="cycle-node"></circle><text x="306" y="302" text-anchor="middle" class="cycle-num">4</text><text x="306" y="318" text-anchor="middle" class="cycle-label">Practice</text></g>
-                <g><circle cx="200" cy="350" r="27" class="cycle-node"></circle><text x="200" y="346" text-anchor="middle" class="cycle-num">5</text><text x="200" y="362" text-anchor="middle" class="cycle-label">Apply</text></g>
-                <g><circle cx="94" cy="306" r="27" class="cycle-node"></circle><text x="94" y="302" text-anchor="middle" class="cycle-num">6</text><text x="94" y="318" text-anchor="middle" class="cycle-label">Assess</text></g>
-                <g><circle cx="50" cy="200" r="27" class="cycle-node"></circle><text x="50" y="196" text-anchor="middle" class="cycle-num">7</text><text x="50" y="212" text-anchor="middle" class="cycle-label">Reflect</text></g>
-                <g><circle cx="94" cy="94" r="27" class="cycle-node"></circle><text x="94" y="90" text-anchor="middle" class="cycle-num">8</text><text x="94" y="106" text-anchor="middle" class="cycle-label">Share</text></g>
-              </g>
-            </svg>
-          </figure>
-        </div>
-        <ol class="cycle-stages">
-          <li><h3>Diagnose <span lang="zh-Hant">診斷</span></h3><p>Look at classroom evidence and name the problem worth working on.</p></li>
-          <li><h3>Explore <span lang="zh-Hant">探究</span></h3><p>Find the concepts and research that speak to that problem.</p></li>
-          <li><h3>Understand <span lang="zh-Hant">理解</span></h3><p>Build a clear picture of why it happens and what could change it.</p></li>
-          <li><h3>Practice <span lang="zh-Hant">練習</span></h3><p>Rehearse the new move on cases and guided tasks first.</p></li>
-          <li><h3>Apply <span lang="zh-Hant">應用</span></h3><p>Try one small change in a real lesson.</p></li>
-          <li><h3>Assess <span lang="zh-Hant">評量</span></h3><p>Collect the same kind of evidence again and compare honestly.</p></li>
-          <li><h3>Reflect <span lang="zh-Hant">反思</span></h3><p>Decide what to keep, adjust, or stop — and what to try next.</p></li>
-          <li><h3>Share <span lang="zh-Hant">分享</span></h3><p>Pass what you learned to other teachers, then begin again.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section case-section" id="case-of-week" aria-labelledby="case-of-week-heading">
-      <div class="wrap">
-        <div id="case-of-week-app"></div>
-        <noscript><p><a href="#example-case">Work through the example case</a> — learners who answer grammar questions correctly but cannot yet use the grammar in free writing.</p></noscript>
-      </div>
-    </section>
-
-    <section class="section journey-section" id="continue" aria-labelledby="continue-heading" hidden>
-      <div class="wrap">
-        <hr class="rule">
-        <p class="journey-kicker">Continue your journey <span lang="zh-Hant">繼續我的專業成長</span></p>
-        <h2 id="continue-heading">Welcome back, educator.</h2>
-        <p class="measure">Pick up where you left off. Everything below comes from records on this device only.</p>
-        <div id="continue-journey-app"></div>
       </div>
     </section>
 
@@ -259,6 +137,11 @@
           <li><div><h3><span lang="zh-Hant">自主探究學習</span> Self-directed inquiry</h3><p>Pick a concept and trace how it connects across disciplines.</p></div><a href="#inquiry">Start without AI · 自主探究</a></li>
           <li><div><h3><span lang="zh-Hant">協作學習</span> Collaborative</h3><p>Get another viewpoint on your challenge before you decide.</p></div><a href="#community">Ask for a peer viewpoint</a></li>
         </ul>
+        <details class="advanced-check" id="solve-panel">
+          <summary>Start from what you recognise</summary>
+          <p class="measure">Pick the sentence closest to your classroom. Each one leads to a course, a short check, or a growth cycle — no need to know the theory names first. See <a href="#assessment">Assessment</a> or <a href="#diagnostic">the two-minute check</a>.</p>
+          <div id="needs-entry"></div>
+        </details>
         <section id="inquiry" aria-labelledby="inquiry-title">
           <h3 id="inquiry-title">自主探究 · My classroom, without AI</h3>
           <p>只填去識別化的整體觀察，請勿輸入姓名、學校、原始作品或金鑰。資料留在本機。<br>Use anonymous group observations only. No messages are sent to an AI or peer.</p>
@@ -415,5 +298,5 @@
       <p class="muted small">Public reading, no registration. Your records stay on your device until you export them.</p>
     </div>
   </footer>
-<script src="hero-image.js"></script><script>document.getElementById("hero-image").src=window.__OEW_HERO_IMAGE;</script></body>
+</body>
 </html>

@@ -4,11 +4,18 @@ import test from "node:test";
 
 const read = (p) => readFile(new URL(`../${p}`, import.meta.url), "utf8");
 
-test("homepage is seven sections; workspaces separated into workspace view", async () => {
+test("homepage is focused 60-second learning map; workspaces separated into workspace view", async () => {
   const page = await read("index.html");
   const home = page.slice(page.indexOf('id="home-view"'), page.indexOf('id="workspace-view"'));
-  const order = ['class="hero"', 'id="start"', 'id="featured"', 'id="growth-cycle"',
-    'id="case-of-week"', 'id="continue"', 'id="about"'];
+  const order = [
+    'class="hero"',
+    'id="bottleneck-input"',
+    'id="build-map-btn"',
+    'id="learning-map-app"',
+    'id="trust-inspector-app"',
+    'id="how-it-works"',
+    'id="about"',
+  ];
   let last = -1;
   for (const needle of order) {
     const at = home.indexOf(needle);
@@ -18,25 +25,21 @@ test("homepage is seven sections; workspaces separated into workspace view", asy
   for (const banned of ['id="course-finder"', 'id="diagnostic-quiz"', 'id="example-case-app"',
     'id="knowledge-graph-explorer"', 'id="studio-app"', 'id="agent-app"', "教育學基礎"])
     assert.ok(!home.includes(banned), `${banned} not stacked on homepage`);
+  assert.doesNotMatch(home, /[\u4e00-\u9fff]/, "home-view contains no Chinese text");
   const workspace = page.slice(page.indexOf('id="workspace-view"'));
   for (const id of ["pathways", "example-case", "academy", "find", "diagnostic",
     "course-reader", "knowledge", "studio", "portfolio", "assistant"])
     assert.ok(workspace.includes(`id="${id}"`), `${id} reachable in workspace`);
   assert.match(workspace, /href="#top">← Home/);
   const { routeForHash } = await import("../views.js");
-  for (const hash of ["", "#top", "#start", "#featured", "#growth-cycle", "#case-of-week", "#continue", "#about"])
+  for (const hash of ["", "#top", "#how-it-works", "#about"])
     assert.equal(routeForHash(hash), "home", hash);
   for (const hash of ["#academy", "#find", "#diagnostic", "#example-case", "#library",
     "#assessment", "#community", "#studio", "#assistant", "#course=backward-design-for-language-teachers"])
     assert.equal(routeForHash(hash), "workspace", hash);
 });
 
-test("06 continue your journey: real local records only, hidden for new visitors", async () => {
-  const page = await read("index.html");
-  const section = page.slice(page.indexOf('id="continue"'), page.indexOf('id="about"'));
-  assert.match(section, /hidden>/);
-  assert.match(section, /Welcome back, educator\./);
-  assert.match(section, /繼續我的專業成長/);
+test("continue-journey module builds cards from real local records only", async () => {
   const { buildContinueJourney } = await import("../continue-journey.js");
   assert.deepEqual(buildContinueJourney({}), [], "new visitor sees no workbench");
   const cards = buildContinueJourney({
