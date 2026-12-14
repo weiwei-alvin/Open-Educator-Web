@@ -2440,7 +2440,8 @@
       "referencedByDisciplineIds": [
         "DISC-11",
         "DISC-15",
-        "DISC-04"
+        "DISC-04",
+        "DISC-19"
       ],
       "competencyDomainCodes": [
         "D14",
@@ -2460,7 +2461,8 @@
             "disciplines": [
               "DISC-11",
               "DISC-15",
-              "DISC-04"
+              "DISC-04",
+              "DISC-19"
             ],
             "competencyDomainCodes": [
               "D14",
@@ -2480,7 +2482,8 @@
           "referencedByDisciplineIds": [
             "DISC-11",
             "DISC-15",
-            "DISC-04"
+            "DISC-04",
+            "DISC-19"
           ],
           "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
         },
@@ -2592,7 +2595,8 @@
       "referencedByDisciplineIds": [
         "DISC-12",
         "DISC-15",
-        "DISC-09"
+        "DISC-09",
+        "DISC-18"
       ],
       "competencyDomainCodes": [
         "D10",
@@ -2612,7 +2616,8 @@
             "disciplines": [
               "DISC-12",
               "DISC-15",
-              "DISC-09"
+              "DISC-09",
+              "DISC-18"
             ],
             "competencyDomainCodes": [
               "D10",
@@ -2636,7 +2641,8 @@
           "referencedByDisciplineIds": [
             "DISC-12",
             "DISC-15",
-            "DISC-09"
+            "DISC-09",
+            "DISC-18"
           ],
           "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
         },

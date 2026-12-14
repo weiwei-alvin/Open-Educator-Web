@@ -10,10 +10,10 @@
  /                                    首頁（patterns/homepage.md）
  │
  ├─ EXPLORE 探索
- │   ├─ /academy/                     Academy 區首頁：4 領域 × 16 學科地圖
- │   │   └─ /academy/{discipline}/    學科頁 ×16（有課／籌備中兩態）
+ │   ├─ /academy/                     Academy 區首頁：5 領域 × 21 學科地圖
+ │   │   └─ /academy/{discipline}/    學科頁 ×21（有課／籌備中／待審）
  │   ├─ /knowledge/                   Knowledge 區首頁：搜尋／篩選／節點清單
- │   │   └─ /knowledge/{node}/        節點詳情 ×48（定義、關係、直達課程）
+ │   │   └─ /knowledge/{node}/        節點詳情 ×63（定義、關係、直達課程）
  │   └─ /library/                     Library 區首頁：可讀課程清單（學科分組＋篩選）
  │       └─ /library/{course}/        課程閱讀頁 ×15（14 微模組＋Backward Design pilot）
  │
@@ -46,9 +46,9 @@
 | URL | 頁面 | Pattern | 資料來源 | 狀態 |
 |---|---|---|---|---|
 | `/` | 首頁 | homepage | 進行中循環（本機）、範例入口、八區入口 | 目標新版（現為長捲動單頁） |
-| `/academy/` | 學科地圖 | academy | `core-disciplines.json`（16） | partial：總覽已實作，獨立頁未建 |
+| `/academy/` | 學科地圖 | academy | `core-disciplines.json`（21） | partial：總覽已實作，獨立頁未建 |
 | `/academy/{discipline}/` | 學科頁 | academy | 學科＋對應課程/節點 | planned（DISC-01/04 無模組，籌備態） |
-| `/knowledge/` | 節點索引 | knowledge | `knowledge-graph.json`（48/42） | partial：搜尋/篩選已實作 |
+| `/knowledge/` | 節點索引 | knowledge | `knowledge-graph.json`（63/57） | partial：搜尋/篩選已實作 |
 | `/knowledge/{node}/` | 節點詳情 | knowledge | 節點＋typed relations＋課程連結 | partial：詳情已實作，課程直達未建（P1-3） |
 | `/library/` | 課程清單 | library | `micro-modules.json`（14，approved）＋pilot | partial：閱讀已實作，清單清理未建（P1-1） |
 | `/library/{course}/` | 課程閱讀 | library | 微模組全文 | partial：全文已實作，目錄/出口未建 |

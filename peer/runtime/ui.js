@@ -8,7 +8,6 @@
 
 import { ChatMessageType } from "./kernel.js";
 import {
-  canUseByokCookie,
   deleteByokProfile,
   getSelectedByokProfile,
   guessByokProfileName,
@@ -346,8 +345,8 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const canConnectOtari = OtariConnect.isAvailable();
   const connectNames = [canConnectOtari && "Connect with Otari", canConnect && "Connect with OpenRouter"].filter(Boolean).join(" or ");
   const setupMessage = connectNames
-    ? `To start, connect an AI provider. In ⚙ ${AI_MODEL_SETTINGS_LABEL}, select ${connectNames}. Or choose a provider, create a key on its site, paste it into the API key field and select Save and start. Your key is saved in this browser.`
-    : `To start, add an AI provider key. In ⚙ ${AI_MODEL_SETTINGS_LABEL}, choose a provider, create a key on its site, and paste it into the API key field. Then select Save and start. Your key is saved in this browser.`;
+    ? `To start, connect an AI provider. In ⚙ ${AI_MODEL_SETTINGS_LABEL}, select ${connectNames}. Or choose a provider, create a key on its site, paste it into the API key field and select Save and start. Your key is saved for this tab session.`
+    : `To start, add an AI provider key. In ⚙ ${AI_MODEL_SETTINGS_LABEL}, choose a provider, create a key on its site, and paste it into the API key field. Then select Save and start. Your key is saved for this tab session.`;
   const chatSlot = root.querySelector('[data-ns-slot="chat"]');
   const agentsSlot = root.querySelector('[data-ns-slot="agents"]');
   const activitySlot = root.querySelector('[data-ns-slot="activity"]');
@@ -367,7 +366,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const settingsBodyHtml = `
     <div class="ns-settings-body">
       <div class="ns-in-use" id="ns-in-use"></div>
-      <label>Saved setup <select id="ns-profile"></select></label>
+      <label>Tab session setup <select id="ns-profile"></select></label>
       <div class="ns-key-help"${needsByok ? "" : " hidden"}>
         <strong>Don't have an API key?</strong>
         <p>An API key is a private code from an AI provider. It lets this page use that provider for you; it is not your password.</p>
@@ -1161,10 +1160,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   OtariConnect.refreshKeyLink(keyEl, otariKeyEl);
   profileNameEl.value = selectedProfile?.name || "";
 
-  const profileStorageText = canUseByokCookie()
-    ? "Saved setups are kept in this browser and mirrored to a local cookie, so they follow nsDeploy across localhost ports."
-    : "Saved setups are kept in this browser for this site.";
-
+  const profileStorageText = "This setup is kept in this tab’s session. Remove it before leaving a shared device.";
   const profileLabel = (p) => `${p.name || guessByokProfileName(p)}${p.model ? ` (${p.model})` : ""}`;
   const refreshProfileOptions = (selectedId = profileStore.selectedId) => {
     profileEl.innerHTML = trustedHtml(`<option value="">Custom / unsaved</option>` +
@@ -1458,7 +1454,15 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     const id = profileEl.value;
     if (!id) return;
     const oldName = profileStore.profiles.find((p) => p.id === id)?.name || "setup";
+    const active = profileStore.profiles.find(p => p.id === id)?.key === engine.byokKey;
+    if (active && !window.confirm("Removing this active setup reloads the page. Unsaved edits will be lost. Continue?")) return;
     profileStore = deleteByokProfile(id);
+    if (active) {
+      saveTabByokSetup(null);
+      selectByokProfile("");
+      location.reload();
+      return;
+    }
     selectedProfile = getSelectedByokProfile(profileStore);
     refreshProfileOptions(profileStore.selectedId);
     setProfileHint(`Deleted setup "${oldName}".`);

@@ -10,6 +10,7 @@
 // identically regardless of which loop drives it. The engine selects via ctx.useLangGraph.
 
 import { ChatMessageType, filterSlyData, allowedDownstreamSly, parseExternalAgent } from "./kernel.js";
+import { permitted } from "./oew-policy.js";
 import { actionContext, proposalRefs } from "./actions.js";
 import { parseAgentResponse, agentPresentationContext, normalizePresentation, consolidateIntakePresentations } from "./cruse.js";
 import { applyPendingSteering, runInterruptibleModelCall } from "./turn-control.js";
@@ -234,10 +235,10 @@ export async function buildToolTable(ctx, spec, chain, parentSpan) {
   // Publisher opt-in: expose selected website actions as model tools. websiteToolRefusal
   // says which ones this network may call.
   for (const action of ctx.actions?.catalog({ base: ctx.baseOrigin, network: network.name }) || []) {
-    if (websiteToolRefusal(ctx, action)) continue;
+    if (!permitted(network.name, spec.name, action) || websiteToolRefusal(ctx, action)) continue;
     const name = `website_${action.name}`;
     if (toolByName.has(name)) throw new Error(`Duplicate website tool: ${name}`);
-    toolByName.set(name, { kind: "website", ref: action.ref, parallelSafe: false });
+    toolByName.set(name, { kind: "website", owner: spec.name, ref: action.ref, parallelSafe: false });
     toolSchemas.push(schemaFor(name, { description: action.description, parameters: action.inputSchema }));
   }
   if (network.config?.cruse) {
@@ -393,6 +394,8 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
     const registered = ctx.actions.entries.get(entry.ref);
     // The same check that offered the tool, run again when the model calls it.
     if (!registered || registered.base !== ctx.baseOrigin || registered.network !== ctx.network.name
+      || (ctx.oewAgent && ctx.oewAgent !== entry.owner)
+      || !permitted(ctx.network.name, entry.owner, registered)
       || websiteToolRefusal(ctx, registered)) {
       throw new Error("Website action is not callable by this agent.");
     }
@@ -544,7 +547,8 @@ export async function runAgent(ctx, agentName, userText, parentSpan, chain) {
   }
   // Scope prompt context to this invocation. Never mutate a shared agent spec or
   // ctx: siblings and remote networks can be running concurrently.
-  const catalog = ctx.actions?.catalog({ base: ctx.baseOrigin, network: ctx.network.name }) || [];
+  const catalog = (ctx.actions?.catalog({ base: ctx.baseOrigin, network: ctx.network.name }) || [])
+    .filter(action => permitted(ctx.network.name, agentName, action));
   const presentationContext = agentPresentationContext(ctx, agentName);
   // An action that is not a tool here is offered as a proposal instead.
   const proposalCatalog = catalog.filter(action => websiteToolRefusal(ctx, action));
@@ -560,7 +564,7 @@ export async function runAgent(ctx, agentName, userText, parentSpan, chain) {
     const spec = ctx.network.getAgentSpec(name);
     return name === agentName && spec && context ? { ...spec, instructions: `${spec.instructions || ""}\n\n${context}` } : spec;
   };
-  const local = { ...ctx, network, invocation: source.invocation,
+  const local = { ...ctx, network, oewAgent: agentName, invocation: source.invocation,
     presentationOutput: { presentation: null, children: [] }, allowedActionRefs: new Set(catalog.map(a => a.ref)) };
   const raw = ctx.externalRunner
     ? await ctx.externalRunner(local, agentName, userText, parentSpan, chain, {

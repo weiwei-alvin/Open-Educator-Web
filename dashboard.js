@@ -4,15 +4,17 @@
 // ranking or a single total score.
 import { CATALOG } from "./course-finder.js";
 import { CHECKLIST, courseCompletion } from "./course-reader.js";
-import { LOCAL_KEYS, downloadText, el, readLocal, removeLocal } from "./local-store.js";
+import { App } from "./script.js";
+import { LOCAL_KEYS, downloadText, el, readLocal } from "./local-store.js";
 
 export function readLocalRecords(storage) {
   const envelope = readLocal(storage, LOCAL_KEYS.cycles, { cycles: [] });
   const cycles = Array.isArray(envelope) ? envelope : envelope?.cycles || [];
+  const inquiries = readLocal(storage, LOCAL_KEYS.inquiries, {})?.cycles;
   const courseProgress = readLocal(storage, LOCAL_KEYS.courseProgress, {});
   const studioDrafts = readLocal(storage, LOCAL_KEYS.studioDrafts, []);
   return {
-    cycles: Array.isArray(cycles) ? cycles : [],
+    cycles: [...(Array.isArray(cycles) ? cycles : []), ...(Array.isArray(inquiries) ? inquiries : [])],
     courseProgress: courseProgress && typeof courseProgress === "object" ? courseProgress : {},
     studioDrafts: Array.isArray(studioDrafts) ? studioDrafts : [],
   };
@@ -23,9 +25,9 @@ export function buildDashboard({ cycles = [], courseProgress = {}, studioDrafts 
   for (const cycle of cycles) {
     timeline.push({
       at: cycle.savedAt || "",
-      kind: "Growth cycle",
+      kind: cycle.draft ? "Inquiry draft" : "Growth cycle",
       title: cycle.challenge ? String(cycle.challenge).slice(0, 120) : "Saved growth cycle",
-      detail: cycle.confirmedHypothesis ? `Confirmed hypothesis: ${cycle.confirmedHypothesis}` : "Diagnosis in progress",
+      detail: cycle.mode === "self-directed" ? (cycle.teacherDecision || "Inquiry in progress") : cycle.confirmedHypothesis ? `Confirmed hypothesis: ${cycle.confirmedHypothesis}` : "Diagnosis in progress",
     });
   }
   for (const [courseId, entry] of Object.entries(courseProgress)) {
@@ -105,7 +107,7 @@ export function dashboardMarkdown(records) {
 }
 
 export function deleteAllLocalRecords(storage) {
-  for (const key of Object.values(LOCAL_KEYS)) removeLocal(storage, key);
+  return App.page.deleteAllLocalData({ confirmed: true, storage });
 }
 
 export function mountDashboard(root, {
@@ -171,17 +173,26 @@ export function mountDashboard(root, {
       const b = el("button", "", label); b.type = "button";
       b.addEventListener("click", fn); return b;
     };
+    function exportRecords(format) {
+      const records = readLocalRecords(storage);
+      if (buildDashboard(records).empty) {
+        status.textContent = "No saved learning records to export.";
+        return;
+      }
+      if (format === "json") download("my-growth-record.json", JSON.stringify({ exportedAt: new Date().toISOString(), ...records }, null, 2) + "\n", "application/json");
+      else download("my-growth-record.md", dashboardMarkdown(records), "text/markdown");
+    }
     controls.append(
       mk("Refresh dashboard", () => render("Dashboard refreshed from this device's records.")),
-      mk("Export my record (Markdown)", () => download("my-growth-record.md", dashboardMarkdown(readLocalRecords(storage)), "text/markdown")),
-      mk("Export my record (JSON)", () => download("my-growth-record.json", `${JSON.stringify({ exportedAt: new Date().toISOString(), ...readLocalRecords(storage) }, null, 2)}\n`, "application/json")),
+      mk("Export my record (Markdown)", () => exportRecords("markdown")),
+      mk("Export my record (JSON)", () => exportRecords("json")),
       mk("Delete everything on this device", () => {
-        if (!confirm("Delete all Open Educator Web records stored in this browser — growth cycles, course progress, and Studio drafts?")) {
+        if (!confirm("Delete all learning records, inquiries, drafts, progress and current chat from this browser? AI provider settings are separate.")) {
           render("Delete cancelled; your records were kept.");
           return;
         }
-        deleteAllLocalRecords(storage);
-        render("All local records deleted from this browser.");
+        const result = deleteAllLocalRecords(storage);
+        render(result.ok ? "All local learning records deleted from this browser." : result.reason);
       }),
     );
     root.append(controls, status);
@@ -191,5 +202,7 @@ export function mountDashboard(root, {
 }
 
 if (typeof window !== "undefined") {
-  mountDashboard(document.querySelector("#portfolio-dashboard"));
+  const dashboard = mountDashboard(document.querySelector("#portfolio-dashboard"));
+  window.addEventListener("oew:records-deleted", () => dashboard?.refresh());
+  window.addEventListener("oew:inquiry-saved", () => dashboard?.refresh());
 }

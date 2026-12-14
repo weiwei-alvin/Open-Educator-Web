@@ -1,6 +1,7 @@
 // Shared browser-local records. Everything here stays on the teacher's
 // device; nothing is sent anywhere. Keys are namespaced under "oew-".
 export const LOCAL_KEYS = {
+  inquiries: "oew-local-inquiries",
   cycles: "oew-growth-cycles",
   legacyCycle: "oew-growth-cycle",
   courseProgress: "oew-course-progress",

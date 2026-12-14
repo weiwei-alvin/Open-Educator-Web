@@ -64,7 +64,7 @@ class SiteActions {
     });
     actions.register({
       name: "get_core_disciplines",
-      description: "Read 21 disciplines in 5 areas, D01-D15 mapping.",
+      description: "Read 21 core disciplines (L2) under 5 knowledge areas (L1), D01-D15 mapping. DISC-17–21 outlines pending review.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => App.page.getCoreDisciplines(),

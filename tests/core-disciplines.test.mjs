@@ -128,3 +128,23 @@ test("site action data and curriculum-map cross-reference", async () => {
   const manifest = await readJson("agent-manifest.json");
   assert.ok(manifest.actions.agentTools.includes("get_core_disciplines"));
 });
+
+test("DISC-17–DISC-21 content remains review-pending and has graph references", async () => {
+  const disciplines = await readJson("core-disciplines.json");
+  const graph = await readJson("knowledge-graph.json");
+  const status = "structure-adopted-content-pending-review";
+  const byNode = new Map(graph.nodes.map((node) => [node.id, node]));
+  for (const id of ["DISC-17", "DISC-18", "DISC-19", "DISC-20", "DISC-21"]) {
+    const discipline = disciplines.disciplines.find((item) => item.id === id);
+    assert.equal(discipline.status, status, id);
+    assert.ok(discipline.definition && discipline.coreQuestions.length >= 3, id);
+    assert.ok(discipline.keyConcepts.length >= 4 && discipline.observableOutcomes.length >= 3, id);
+    for (const nodeId of discipline.knowledgeNodeIds) {
+      const node = byNode.get(nodeId);
+      assert.ok(node, `${id} missing ${nodeId}`);
+      assert.ok(node.referencedByDisciplineIds.includes(id), `${id} not referenced by ${nodeId}`);
+      assert.ok(node.presentationLevels["L1-quick-understanding"].knowledgeCard.disciplines.includes(id),
+        `${id} presentation card missing ${nodeId}`);
+    }
+  }
+});

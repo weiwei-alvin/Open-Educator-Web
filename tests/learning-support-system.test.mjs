@@ -118,3 +118,22 @@ test("doctrine and guardrails hold OEW理念", () => {
   assert.ok(data.sequencing.mvp.length >= 2);
   assert.ok(data.sequencing.postMvp.length >= 2);
 });
+
+test("System 04 navigation, evidence, consent, privacy, and fallback are explicit", () => {
+  const contract = data.navigationAndEvidenceContract;
+  assert.ok(contract, "operational System 04 contract exists");
+  assert.ok(contract.navigation.sharedNonAiCapabilities.length >= 4);
+  assert.ok(contract.navigation.aiStepRequirements.length >= 4);
+  assert.match(contract.navigation.fallback, /preserve the draft/i);
+  assert.match(contract.navigation.pendingResourcePolicy, /never formal recommendations/i);
+  assert.equal(contract.diagnosis.maxHypotheses, 3);
+  assert.ok(contract.diagnosis.requiredPerHypothesis.includes("falsifiable test method"));
+  assert.ok(contract.diagnosis.limits.some((rule) => /No causal conclusion/.test(rule)));
+  assert.match(contract.feedback.aiAssessment, /human-scored samples/i);
+  assert.match(contract.feedback.peerResponse, /teacher chooses/i);
+  assert.match(contract.privacyAndPermissions.peerCall, /fresh consent bound to that exact payload/i);
+  assert.ok(contract.privacyAndPermissions.peerPayloadDenylist.includes("API keys"));
+  assert.match(contract.privacyAndPermissions.cancellation, /no transmission and no automatic retry/i);
+  assert.match(contract.privacyAndPermissions.cancellation, /After dispatch.*delivery uncertain.*fresh consent/i);
+  assert.ok(contract.acceptance.length >= 6);
+});

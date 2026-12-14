@@ -2,21 +2,33 @@
 /* OEW Phase 4 prototype — vanilla hash views. Real names/titles from
    core-disciplines.json, micro-modules.json, knowledge-graph.json,
    learning-system.json, demo-growth-cycle.json (illustrative example). */
-const AREAS=[["Foundations of Education","教育基礎"],["Foundations of Language Teaching","語言教學基礎"],["Curriculum and Instruction","課程與教學"],["Classroom and Professional Growth","課室與專業發展"]];
-const DISCIPLINES=[
-["DISC-01","Foundations of Education","教育學基礎",0],["DISC-02","Educational Psychology","教育心理學",0],
-["DISC-03","Learning Sciences","學習科學",0],["DISC-04","Philosophy and Ethics of Education","教育哲學與倫理",0],
-["DISC-05","English Linguistics","英語語言學",1],["DISC-06","Second Language Acquisition","第二語言習得",1],
-["DISC-07","Language Teaching Methodology","語言教學法",1],["DISC-08","English Subject Pedagogy","英語學科教學專業",1],
-["DISC-09","Curriculum Design","課程設計",2],["DISC-10","Instructional Design","教學設計",2],
-["DISC-11","Materials Design and Educational Technology","教材設計與教育科技",2],
-["DISC-12","Educational Assessment and Language Testing","教育評量與語言測驗",2],
+const AREAS=[["Foundations of Education","教育基礎"],
+["Language Education Specialization","語言教育專精"],
+["Curriculum and Instruction","課程與教學"],
+["Classroom and Educational Practice","課室與教育實踐"],
+["Teacher Professionalism and Educational Governance","教師專業與教育治理"]];
+const DISCIPLINES=[["DISC-01","Foundations of Education","教育學基礎",0],
+["DISC-02","Educational Psychology","教育心理學",0],
+["DISC-03","Learning Sciences","學習科學",0],
+["DISC-04","Philosophy and Ethics of Education","教育哲學與倫理",0],
+["DISC-05","English Linguistics","英語語言學",1],
+["DISC-06","Second Language Acquisition","第二語言習得",1],
+["DISC-07","Language Teaching Methodology","語言教學法",1],
+["DISC-08","English Subject Pedagogy","英語學科教學專業",1],
+["DISC-17","Teacher Language Proficiency and Classroom Language","教師語言能力與課堂語言",1],
+["DISC-18","Language Testing and Assessment","語言測驗與評量",1],
+["DISC-09","Curriculum Design","課程設計",2],
+["DISC-10","Instructional Design","教學設計",2],
+["DISC-11","Materials Design and Resource Development","教材設計與資源發展",2],
+["DISC-12","Educational Assessment","教育評量",2],
+["DISC-19","Digital Education and Artificial Intelligence","數位教育與人工智慧",2],
 ["DISC-13","Classroom Management and Interaction","班級經營與課室互動",3],
 ["DISC-14","Differentiation and Inclusive Education","差異化與融合教育",3],
-["DISC-15","Educational Research Methods","教育研究方法",3],
-["DISC-16","Teaching Practicum and Reflective Practice","教學實習與反思實踐",3]];
-/* DISC-01 / DISC-04 have no course yet — shown honestly as in preparation. */
-const NO_COURSE=new Set(["DISC-01","DISC-04"]);
+["DISC-16","Teaching Practicum and Reflective Practice","教學實習與反思實踐",3],
+["DISC-15","Educational Research Methods","教育研究方法",4],
+["DISC-20","Educational Policy, Law, and Student Rights","教育政策、法規與學生權益",4],
+["DISC-21","Professional Relationships, Career, and Teacher Wellbeing","教師專業關係、職涯與福祉",4]];
+const NO_COURSE=new Set(["DISC-01","DISC-04","DISC-17","DISC-18","DISC-11","DISC-19","DISC-20","DISC-21"]);
 const MODULES=[
 ["One Lesson, Many Entry Points: Planning for Mixed-Ability Language Classes",30],
 ["Seeing the Learner Behind the Silence: How Language Learning Actually Progresses",25],
@@ -84,7 +96,7 @@ home(){return `
  ${cycleHtml()}</div></section>
 <section class="section" style="padding-top:0"><div class="wrap grid-3">
  <div><h2>Explore</h2><ul class="rows">
-  <li><div><h3><a href="#academy">Academy</a></h3><p>Sixteen disciplines, one map of what a language teacher can learn.</p></div></li>
+  <li><div><h3><a href="#academy">Academy</a></h3><p>Twenty-one disciplines, one map of what a language teacher can learn.</p></div></li>
   <li><div><h3><a href="#knowledge">Knowledge</a></h3><p>Core concepts and how they connect, each leading to a course.</p></div></li>
   <li><div><h3><a href="#library">Library</a></h3><p>Short courses you can read now, each ending in a practice task.</p></div></li></ul></div>
  <div><h2>Develop</h2><ul class="rows">
@@ -100,9 +112,9 @@ academy(){const groups=AREAS.map((a,i)=>`
  <div class="area-head"><h2>${a[0]}</h2><span class="zh muted" lang="zh-Hant">${a[1]}</span></div>
  <ul class="rows">${DISCIPLINES.filter(d=>d[3]===i).map(d=>`<li>
    <div><span class="id">${d[0]}</span><h3>${d[1]} <span class="zh muted" lang="zh-Hant">${d[2]}</span></h3></div>
-   ${NO_COURSE.has(d[0])?`<span class="meta">Courses in preparation · <a href="#knowledge">read its concepts first</a></span>`
+   ${NO_COURSE.has(d[0])?`<span class="meta">In preparation or under review · <a href="#knowledge">read its concepts first</a></span>`
      :`<span class="meta"><a href="#library">See its courses →</a></span>`}</li>`).join("")}</ul>`).join("");
- return head("Explore › Academy","Academy","Sixteen core disciplines in four areas — a knowledge skeleton, not a fixed order. Enter where your evidence points.")
+ return head("Explore › Academy","Academy","Twenty-one core disciplines in five areas — a knowledge skeleton, not a fixed order. Enter where your evidence points.")
  +`<div class="wrap section-tight"><div class="notice"><strong>Start here:</strong> <a href="#library">Backward Design for Language Teachers</a> <span class="zh" lang="zh-Hant">逆向設計</span> — the complete example course: desired results, acceptable evidence, then the learning plan.</div>${groups}
  <p style="margin-top:2rem">Not sure where to begin? <a href="#pathways">Work the example case</a> or start from your own classroom evidence.</p></div>`;},
 

@@ -50,3 +50,7 @@ MOD-F01 -> MOD-C01 -> MOD-C02 -> MOD-C03
 Diagnosis shortfall (grammar selected-response vs free-writing gap) -> Backward Design micro-module (MOD-C01) -> authentic practice task -> feedback/reflection -> dimension-level progress view. No teacher ranking.
 
 Machine-readable source: `curriculum-map.json`. Pilot module: `backward-design-module.json`.
+
+## L3 module index for 21 core disciplines
+
+`curriculum-module-index.json` provides one stable L3 outline record per L2 discipline. Entries link existing knowledge nodes, discipline prerequisites, D01–D15 mappings and related existing L4 courses. They represent a planning index only: pending outlines are not eligible for recommendation, and course production remains on hold pending the pilot expansion gate. `schemas/curriculum-module-index.schema.json` defines the record shape; run `node scripts/validate-curriculum-module-index.mjs` to validate links against the current discipline, graph and course data.

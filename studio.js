@@ -170,6 +170,11 @@ export function mountStudio(root, { storage = globalThis.localStorage, download 
     );
   }
   render();
+  globalThis.window?.addEventListener("oew:records-deleted", () => {
+    draft = emptyDraft();
+    inputs.clear();
+    render();
+  });
   return { getDraft: () => structuredClone(draft) };
 }
 

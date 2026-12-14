@@ -211,7 +211,7 @@ export class OpenRouterConnect {
     OpenRouterConnect.saveKey(key);
     return {
       status: "connected",
-      message: "Connected to OpenRouter. Your new key is saved in this browser for this site. "
+      message: "Connected to OpenRouter. Your new key is saved for this tab session. "
         + `It uses the free model ${OpenRouterConnect.MODEL}, which allows a limited number of `
         + "requests a day. To see or revoke the key, use Manage this key on OpenRouter in "
         + "⚙ AI model settings.",

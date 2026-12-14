@@ -3,6 +3,7 @@
 // practice, reflection, a local progress checklist, previous/next course,
 // and related concepts. Progress stays in this browser.
 import { CATALOG } from "./course-finder.js";
+import { approvedCourse } from "./approved-course-catalog.js";
 import { LOCAL_KEYS, el, readLocal, textList, writeLocal } from "./local-store.js";
 
 export const COURSE_ORDER = CATALOG.map((c) => c.id);
@@ -31,6 +32,14 @@ export function formatReference(ref) {
 export function normaliseCourse(raw) {
   if (!raw) return null;
   if (raw.id === "MOD-C01" || raw.authenticTeachingTask) {
+    const entry = raw.diagnosticEntry;
+    const prior = raw.priorKnowledgeCheck;
+    const feedback = raw.feedbackLoop;
+    const transfer = raw.transferTask;
+    const transferItems = [...new Set([
+      ...(raw.stage1DesiredResults?.transferGoals || []),
+      transfer?.description, transfer?.distinctFromAuthenticTask, transfer?.evidence,
+    ].filter(Boolean))];
     return {
       id: "backward-design-for-language-teachers",
       title: raw.title,
@@ -38,22 +47,46 @@ export function normaliseCourse(raw) {
       essentialQuestions: raw.essentialQuestions || [],
       outcomes: raw.learningOutcomes || [],
       sections: [
-        { heading: "Why backward design", body: raw.theory || "" },
+        {
+          heading: "Start here: check your prior knowledge",
+          body: entry?.prompt,
+          items: [
+            ...(raw.prerequisiteKnowledge || []), ...(entry?.prompts || []),
+            entry?.evidenceToBring, ...(prior?.questions || []), prior?.routing, entry?.routing,
+          ].filter(Boolean),
+        },
+        { heading: "Theory: backward design", body: raw.theory || "" },
         ...(raw.keyConcepts?.length
           ? [{ heading: "Key concepts", items: raw.keyConcepts }]
           : []),
         {
           heading: "Teaching case",
-          body: [raw.teachingCase?.context, raw.teachingCase?.baseline].filter(Boolean).join(" "),
+          body: [raw.teachingCase?.context, raw.teachingCase?.baseline, raw.teachingCase?.diagnosisShortfall, raw.teachingCase?.designMove].filter(Boolean).join(" "),
         },
         { heading: "Guided practice", items: raw.guidedPractice || [] },
         { heading: "Independent practice", items: raw.independentPractice || [] },
+        ...(raw.assessmentRubric?.dimensions?.length
+          ? [{ heading: "Formative rubric", body: raw.assessmentRubric.notice, rubric: raw.assessmentRubric.dimensions }]
+          : []),
+        ...(raw.improvementPlan
+          ? [{
+              heading: "Use feedback and revise",
+              body: raw.improvementPlan,
+              items: [feedback?.source, feedback?.revisionOpportunity, feedback?.notice].filter(Boolean),
+            }]
+          : []),
+        ...(transferItems.length
+          ? [{ heading: "Transfer: try an unfamiliar skill or context", items: transferItems }]
+          : []),
       ],
       practiceTask: raw.authenticTeachingTask?.instructions || "",
       successEvidence: raw.authenticTeachingTask?.successEvidence || [],
       reflectionQuestions: raw.reflectionQuestions || [],
       knowledgeNodeIds: raw.knowledgeNodeIds || [],
       references: raw.references || raw.furtherReading || [],
+      courseStatus: raw.status || "status not supplied",
+      courseVersion: raw.version || "version not supplied",
+      licensing: raw.licensing || "Licensing information not supplied",
     };
   }
   return {
@@ -120,10 +153,16 @@ export async function loadCourses({ load = fetchJson } = {}) {
   ]);
   const courses = new Map();
   const bd = normaliseCourse(backward);
-  if (bd) courses.set(bd.id, bd);
+  if (bd && backward.id === "MOD-C01" && backward.status === "approved" &&
+      backward.approvalStatus === "approved" && backward.approvedBy === "creator" &&
+      approvedCourse(backward.id)?.id === bd.id)
+    courses.set(bd.id, bd);
   for (const mod of micro.modules || []) {
+    if (micro.approvalStatus !== "approved" || micro.status !== "approved" ||
+        mod.status !== "approved" || mod.approvedBy !== "creator" ||
+        !approvedCourse(mod.id) || !COURSE_ORDER.includes(approvedCourse(mod.id).id)) continue;
     const course = normaliseCourse(mod);
-    if (course) courses.set(course.id, course);
+    if (course && course.id === approvedCourse(mod.id).id) courses.set(course.id, course);
   }
   const nodeTitles = new Map((graph.nodes || []).map((n) => [n.id, `${n.titleEn} ${n.titleZh}`.trim()]));
   return { courses, nodeTitles };
@@ -143,6 +182,7 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
     root.replaceChildren(el("p", "muted", "Opening the course…"));
     try {
       const { courses, nodeTitles } = await ensureData();
+      courseId = approvedCourse(courseId)?.id || courseId;
       const course = courses.get(courseId);
       if (!course) {
         root.replaceChildren(el("p", "blocked-note", "That course could not be found. Choose one from the Academy or Library."));
@@ -170,10 +210,16 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
     }
     article.append(el("h4", "", "What you will be able to do"), textList(course.outcomes));
     for (const section of course.sections) {
-      if (!section.body && !section.items?.length) continue;
+      if (!section.body && !section.items?.length && !section.rubric?.length) continue;
       article.append(el("h4", "", section.heading));
       if (section.body) article.append(el("p", "", section.body));
       if (section.items?.length) article.append(textList(section.items));
+      if (section.rubric?.length) {
+        for (const dimension of section.rubric) {
+          article.append(el("h5", "", dimension.name || dimension.id));
+          if (dimension.levels?.length) article.append(textList(dimension.levels));
+        }
+      }
     }
     article.append(el("h4", "", "Practice task for your next lesson"), el("p", "", course.practiceTask));
     if (course.successEvidence.length) {
@@ -222,6 +268,11 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
     checklist.append(progressLine);
     article.append(checklist);
 
+    if (course.courseStatus) {
+      article.append(el("h4", "", "Course information"), el("p", "muted", `Status: ${course.courseStatus} · Version: ${course.courseVersion}`));
+    }
+    if (course.licensing) article.append(el("p", "muted small", course.licensing));
+
     if (course.references.length) {
       article.append(el("h4", "", "Further reading"));
       const refs = el("ul");
@@ -237,6 +288,10 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
           item.append(link);
         } else {
           item.textContent = label;
+        }
+        if (ref && typeof ref === "object") {
+          const notes = [ref.approvalStatus, ref.use, ref.license].filter(Boolean);
+          if (notes.length) item.append(el("p", "muted small", notes.join(" · ")));
         }
         refs.append(item);
       }
@@ -263,9 +318,16 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
 
   function openFromHash() {
     const match = /^#course=(.+)$/.exec(globalThis.location?.hash || "");
-    if (match) open(decodeURIComponent(match[1]));
+    if (!match) return;
+    let id;
+    try { id = decodeURIComponent(match[1]); }
+    catch { return; }
+    open(id);
   }
   if (typeof window !== "undefined") {
+    window.addEventListener("oew:records-deleted", () => {
+      if (data?.courses.has(currentId)) render(data.courses.get(currentId), data.nodeTitles);
+    });
     window.addEventListener("hashchange", openFromHash);
     window.addEventListener("oew:open-course", (event) => open(event.detail?.courseId));
     openFromHash();

@@ -473,5 +473,53 @@
     "growthCycleMapping": "Observe→Diagnose 對應 Diagnose；Learn 對應 Explore+Understand；Decide 對應 Practice 的實驗決策；Act 對應 Apply；Evaluate 對應 Assess+Reflect；Share 延伸成長循環至社群貢獻。",
     "microModuleMapping": "微模組 essential question=Explore，core concepts=Understand，teaching case 與 practice=Practice，authentic task=Apply，assessment indicators=Assess，reflection questions=Reflect；Diagnose 由成長循環提供，Share 由 peer／社群提供。"
   },
-  "licensing": "Original OEW doctrine and data; external resources reference-only."
+  "licensing": "Original OEW doctrine and data; external resources reference-only.",
+  "pathwayContract": {
+    "version": "1.0",
+    "steps": [
+      "teacher-selects-or-declines-recommendation",
+      "confirm-goal-and-mode",
+      "diagnose-prerequisites",
+      "choose-node-or-short-remediation",
+      "produce-evidence",
+      "teacher-decides-next-step"
+    ],
+    "recommendationPolicy": "Recommendations explain their signals; teacher may accept, modify, decline, or switch modes at any time.",
+    "prerequisitePolicy": {
+      "types": [
+        "required",
+        "recommended"
+      ],
+      "requiredMissing": [
+        "offer-shortest-remediation",
+        "accept-teacher-confirmed-equivalent-evidence",
+        "allow-defer"
+      ],
+      "rule": "Never require a full prerequisite course by default; show time, outcome and alternatives for every node."
+    },
+    "switchPolicy": "Retain completed nodes, artifacts and consented aggregate evidence; recompute only unfinished steps. Switching is not failure.",
+    "longitudinalEvidence": {
+      "minimum": [
+        "method",
+        "baseline",
+        "followUpSameMethod",
+        "timepoint",
+        "confounders",
+        "teacherDecision"
+      ],
+      "decisions": [
+        "keep",
+        "adjust",
+        "stop",
+        "revise-hypothesis"
+      ],
+      "privacy": "De-identified aggregates only; sharing is optional; a single pre/post difference is not causal evidence."
+    },
+    "acceptanceCases": [
+      "structured-with-prior-competence",
+      "grammar-recognition-production-gap",
+      "self-directed-inquiry-source-quality",
+      "just-in-time-to-collaborative-with-consent"
+    ]
+  }
 }

@@ -2,7 +2,7 @@
 // Real catalog only: 14 micro-modules (MICRO_MODULE_INDEX), the Backward
 // Design course, and the 21 disciplines. Quiz answers stay in memory on
 // this page — nothing is saved or sent anywhere.
-import { MICRO_MODULE_INDEX } from "./micro-modules-index.js";
+import { APPROVED_COURSES } from "./approved-course-catalog.js";
 
 export const SKILLS = {
   "d01-linguistic-knowledge": "Grammar and language knowledge 文法與語言知識",
@@ -55,25 +55,9 @@ export const DISCIPLINES = [
   "教師專業關係、職涯與福祉 Professional Relationships, Career, and Teacher Wellbeing",
 ];
 
-export const CATALOG = [
-  {
-    id: "backward-design-for-language-teachers",
-    title: "Backward Design for Language Teachers",
-    estimatedMinutes: 40,
-    domainId: "d05-curriculum-design",
-    href: "#course=backward-design-for-language-teachers",
-    kind: "Featured course",
-  },
-  ...MICRO_MODULE_INDEX.map((m) => ({
-    id: m.id,
-    title: m.title,
-    estimatedMinutes: m.estimatedMinutes,
-    domainId: m.domainId,
-    href: `#course=${m.id}`,
-    kind: "Short course",
-  })),
-].map((c) => ({
+export const CATALOG = APPROVED_COURSES.map((c) => ({
   ...c,
+  href: `#course=${c.id}`,
   skill: SKILLS[c.domainId],
   discipline: SKILL_DISCIPLINE[c.domainId],
 }));
@@ -88,7 +72,7 @@ export const FEATURED_COURSES = [
     outcome: "Turn marked work into a next step learners actually take." },
   { id: "micro-learner-context-mixed-ability-needs-analysis", topic: "Mixed-ability classes",
     outcome: "Plan one lesson that learners at different levels can all enter." },
-].map((f) => ({ ...CATALOG.find((c) => c.id === f.id), ...f }));
+].filter(f => CATALOG.some(c => c.id === f.id)).map((f) => ({ ...CATALOG.find((c) => c.id === f.id), ...f }));
 
 export function filterCourses({ query = "", discipline = "", skill = "", maxMinutes = 0 } = {}) {
   const q = query.trim().toLowerCase();

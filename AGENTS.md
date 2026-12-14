@@ -2,7 +2,7 @@
 
 ### Issue tracker
 
-Issues and specs are tracked in GitHub Issues for `weiwei-alvin/Open-Agentic-Web`. See `docs/agents/issue-tracker.md`.
+Issues and specs are tracked in GitHub Issues for `weiwei-alvin/Open-Educator-Web`. See `docs/agents/issue-tracker.md`.
 
 ### Domain docs
 

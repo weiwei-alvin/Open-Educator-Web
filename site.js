@@ -6,6 +6,17 @@
 // keeps the page object. Delete the import if reviewDetails() does not need it, as in
 // live URL mode.
 import { App } from "./script.js";
+import { buildPeerPayloadPreview } from "./peer-consent.js";
+import { PEER } from "./peer-transport.js";
+
+export function reviewablePeerRequest(info) {
+  if (info?.kind !== "network" || info.peerOrigin !== new URL(PEER).host) return false;
+  try {
+    const summary = JSON.parse(info.requestText);
+    const preview = buildPeerPayloadPreview({ destination: PEER, summary });
+    return Object.keys(summary).length === 4 && JSON.stringify(preview.payload.summary) === info.requestText;
+  } catch { return false; }
+}
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -141,42 +152,53 @@ export class AssistantMount {
    * Focus the card while it waits, then put focus back in the chat.
    *
    * :param info: What the card shows, such as the partner's label and host and the request.
-   * :return: The card's answer, unchanged: "allow", "always" or "decline". The runtime
-   *   allows the call when this returns nothing.
+   * :return: Only an explicit one-time approval permits a reviewed peer summary.
    */
   static async consent(info) {
     // defaultConsent() adds the card at once. The card has no role, and the stylesheet
     // hides the status line while it waits, so name the card and focus its title.
     const answer = AssistantMount.defaultConsent(info);
-    AssistantMount.focusConsentCard();
+    const previewed = AssistantMount.focusConsentCard(info);
     const decision = await answer;
     // Answering the card removes its buttons, so focus may fall to the page body.
     AssistantMount.keepFocusInChat();
-    return decision;
+    return decision === "allow" && previewed && reviewablePeerRequest(info) ? "allow" : "decline";
   }
 
   /**
    * Name the newest consent card after its title, for screen readers. Move focus to that
    * title when focus is in the chat or on the page body, not from the page's own form.
    */
-  static focusConsentCard() {
+  static focusConsentCard(info) {
     const cards = document.querySelectorAll("#ns-msgs .ns-consent");
     const card = cards[cards.length - 1];
     const title = card ? card.querySelector(".ns-consent-title") : null;
     if (!title) {
       return;
     }
+    card.querySelector('[data-d="always"]')?.remove();
+    const preview = card.querySelector(".ns-consent-req");
+    const valid = reviewablePeerRequest(info);
+    if (!valid || !preview) card.querySelector('[data-d="allow"]')?.remove();
+    if (preview) {
+      preview.style.whiteSpace = "pre-wrap";
+      preview.style.overflowWrap = "anywhere";
+      preview.textContent = valid
+        ? "One alternative teaching perspective. Check for identifiers before sharing once.\n" + info.requestText
+        : "Sharing blocked. Only a de-identified OEW peer summary is supported. Decline to continue locally.";
+    }
     card.setAttribute("role", "group");
     card.setAttribute("aria-label", title.textContent);
     // A visitor typing in the page's own form keeps focus, and their keystrokes.
     const active = document.activeElement;
     if (active && active !== document.body && !active.closest("#agent-app")) {
-      return;
+      return Boolean(preview && valid);
     }
     // tabIndex -1 lets the title take focus. Enter cannot activate a title, so a stray
     // Enter answers nothing.
     title.tabIndex = -1;
     title.focus();
+    return Boolean(preview && valid);
   }
 
   /**
@@ -307,5 +329,19 @@ export class AssistantMount {
 
 // Boot only in a browser. Node tests import this file to check the dialog's words.
 if (typeof window !== "undefined") {
+  window.addEventListener("oew:records-deleted", () => {
+    const engine = AssistantMount.engine;
+    document.querySelector("#ns-newchat")?.click();
+    engine?.resetHistory();
+    if (engine?.trace) {
+      engine.trace.events.length = 0;
+      engine.trace.spans.clear();
+    }
+    const input = document.querySelector("#ns-input");
+    if (input) input.value = "";
+    document.querySelector("#ns-rows")?.replaceChildren();
+    const count = document.querySelector("#ns-count");
+    if (count) count.textContent = "0 events";
+  });
   await AssistantMount.start();
 }
