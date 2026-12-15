@@ -15,6 +15,7 @@
   <script type="module" src="i18n.js"></script>
   <script type="module" src="nav.js"></script>
   <script type="module" src="site.js"></script>
+  <script type="module" src="ai-settings-guide.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -44,6 +45,68 @@
         <p class="measure">Bring a real teaching challenge and de-identified classroom evidence. The assistant uses your own API key, so your cycle stays yours; it is separate from the example case above.</p>
         <p class="assistant-note measure">Your messages and this page's data go to the LLM provider you choose in Assistant settings. Do not enter student names or other identifying information. You confirm saving a growth cycle before it happens.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div class="ai-guide" id="ai-guide">
+          <h3>Connect your AI in three steps</h3>
+          <p class="muted measure">You do not need an account on this site. Bring a key from an AI service below, and the assistant runs on your own key. Your key is stored only in this browser tab's sessionStorage and is cleared when you close the tab.</p>
+          <div class="ai-guide-status" id="ai-guide-status" hidden></div>
+          <ol class="ai-steps">
+            <li>
+              <fieldset class="ai-step">
+                <legend>Step 1 · Choose an AI service</legend>
+                <div class="ai-service-grid">
+                  <div class="ai-service-card">
+                    <label><input type="radio" name="ai-service" value="otari" checked> <strong>Otari</strong> <span class="preset-chip-badge">Recommended</span></label>
+                    <p>The default service for this site. Sign in, create a key, and paste it in Step 2.</p>
+                    <a href="https://otari.ai/dashboard#/keys" target="_blank" rel="noopener noreferrer">Get an Otari key</a>
+                  </div>
+                  <div class="ai-service-card">
+                    <label><input type="radio" name="ai-service" value="openrouter"> <strong>OpenRouter</strong></label>
+                    <p>One key for many models, with a free model option. Create a key, then paste it in Step 2.</p>
+                    <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">Get an OpenRouter key</a>
+                  </div>
+                  <div class="ai-service-card">
+                    <label><input type="radio" name="ai-service" value="custom"> <strong>Custom service</strong></label>
+                    <p>Any OpenAI-compatible service you already use. You will enter its address below.</p>
+                  </div>
+                </div>
+                <p class="ai-custom-router" id="ai-custom-router-row" hidden>
+                  <label for="ai-custom-router">Service address</label>
+                  <input type="text" id="ai-custom-router" placeholder="https://example.com/v1" autocomplete="off">
+                </p>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="ai-step">
+                <legend>Step 2 · Paste your API key</legend>
+                <label for="ai-key">API key</label>
+                <div class="ai-key-row">
+                  <input type="password" id="ai-key" class="ai-key-input" placeholder="Paste your API key here" autocomplete="off">
+                  <button type="button" class="btn" id="ai-key-toggle">Show</button>
+                  <button type="button" class="btn" id="ai-test">Test connection</button>
+                </div>
+                <p class="ai-test-result" id="ai-test-result" role="status"></p>
+                <p class="muted small">The key goes only to the service you chose, never to this site's server. Testing sends one small request to that service.</p>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="ai-step">
+                <legend>Step 3 · Choose a model</legend>
+                <p class="ai-model-row" id="ai-model-recommended-row">
+                  <label><input type="radio" name="ai-model-mode" value="recommended" checked> <span id="ai-model-recommended-label">alibaba/qwen3.8-flash</span> <span class="preset-chip-badge">Recommended</span></label>
+                  <input type="hidden" id="ai-model-recommended" value="alibaba/qwen3.8-flash">
+                </p>
+                <p class="ai-model-row">
+                  <label><input type="radio" name="ai-model-mode" value="custom"> Another model</label>
+                  <input type="text" id="ai-model-custom" placeholder="Type a model name" autocomplete="off">
+                </p>
+                <p class="ai-save-row">
+                  <button type="button" class="btn btn-primary btn-lg" id="ai-save">Save and start using AI</button>
+                </p>
+                <p class="muted small">Saving stores the key, service, and model in this tab's sessionStorage only. Close the tab and they are gone; use Clear saved key above to remove them now.</p>
+              </fieldset>
+            </li>
+          </ol>
+        </div>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
           <div class="assistant-panels">

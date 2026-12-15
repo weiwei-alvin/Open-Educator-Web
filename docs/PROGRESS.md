@@ -1,5 +1,10 @@
 # Engineering progress
 
+## 2026-12-15 — AI Settings guided three-step setup
+
+- `settings.html` now leads with a guided setup (`ai-settings-guide.js`) above the assistant panel: Step 1 service cards (Otari recommended/default, OpenRouter, custom OpenAI-compatible address) with get-a-key links; Step 2 large key input with show/hide and a Test connection button that makes one authenticated `GET /models` call to the chosen service and reports the result without echoing the key; Step 3 model choice with the recommended model marked, or a custom model name. Saving writes the same tab-session setup the runtime reads (`runtime/byok.js`); the completion state shows service, model, and Connected (only when the connection test passed for that setup) or Saved in this tab, with one-click Clear saved key. The page states the key lives only in sessionStorage and is cleared with the tab. Otari EU keys route to the EU gateway, matching the runtime. All strings follow the EN / 繁中 toggle (dictionary + patterns in `i18n.js`); Modern Academic styling unchanged; `research/` untouched.
+- Verification: `node --test "tests/*.test.mjs"` (208 passed, 0 skipped, including new `tests/ai-settings-guide.test.mjs`); pinned `c664b0f` build-networks main and peer PASS 0 errors. No live key was used; the connection test is covered with synthetic responses.
+
 ## 2026-12-15 — English / 繁體中文 language toggle
 
 - Every page carries an EN / 繁中 toggle in the primary nav (`i18n.js`). English is the default and the review path is unchanged; the choice persists in `localStorage` (`oew-lang`) across pages, and switching reloads so each module renders in the chosen language.
