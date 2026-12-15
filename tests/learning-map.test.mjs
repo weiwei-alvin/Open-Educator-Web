@@ -320,3 +320,51 @@ test("homepage home-view contains zero Chinese characters and presets match home
     assert.ok(home.includes(preset.chipLabel), `chip missing: ${preset.chipLabel}`);
   }
 });
+
+test("third card opens the keyless experiment designer from a typed challenge and exports current teacher text", async () => {
+  const peerManifest = await readJson("peer/agent-manifest.json");
+  const peerCatalog = await readJson("peer/public-catalog.json");
+  const { fetchImpl, calls } = makeFakeFetch({ peerManifest, peerCatalog });
+  const doc = new StubDocument();
+  globalThis.document = doc;
+  try {
+    const root = new StubElement("div");
+    const input = new StubElement("textarea");
+    input.value = "My students do not speak in pairs despite time to prepare.";
+    const submit = new StubElement("button");
+    const downloads = [];
+    mountLearningMap(root, { doc, textarea: input, submitBtn: submit, presetButtons: [], fetchImpl,
+      storage: { getItem: () => null }, download: (...args) => downloads.push(args) });
+    const click = (label) => {
+      const b = root.querySelectorAll("button").find(e => e.textContent.includes(label));
+      assert.ok(b, label);
+      b.dispatch("click");
+    };
+    submit.dispatch("click");
+    const hypotheses = root.querySelectorAll("input").filter(e => e.name === "lm-primary-hypothesis");
+    assert.ok(hypotheses.length > 1);
+    hypotheses[1].dispatch("change");
+    const edited = root.querySelectorAll("textarea")[0];
+    edited.value = "Pairs need more time to rehearse";
+    edited.dispatch("input");
+    click("Continue to Peer Consent");
+    click("Approve & Build");
+    await new Promise(resolve => setTimeout(resolve, 10));
+    click("Open experiment designer");
+    const fields = root.querySelectorAll("textarea");
+    assert.equal(fields.length, 5);
+    assert.match(fields[0].value, /Pairs need more time to rehearse/);
+    assert.ok(fields.filter((_, i) => i !== 3).every(field => field.value.trim()));
+    assert.equal(fields[3].value, "", "The app must not prefill a classroom outcome");
+    assert.match(collectText(root), /Rule-based prefill/);
+    fields[2].value = "Count turns without a teacher prompt";
+    fields[2].dispatch("input");
+    click("Download experiment Markdown");
+    assert.equal(downloads[0][2], "text/markdown");
+    assert.match(downloads[0][1], /Count turns without a teacher prompt/);
+    assert.equal(calls.length, 2);
+    click("Back to learning map");
+    click("Open experiment designer");
+    assert.equal(root.querySelectorAll("textarea")[2].value, "Count turns without a teacher prompt");
+  } finally { delete globalThis.document; }
+});
