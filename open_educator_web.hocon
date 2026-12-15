@@ -79,7 +79,7 @@ How to work:
 {partner_rules}
 {cruse_rules}
 """,
-            "tools": ["challenge_diagnoser", "learning_path_designer", "reflection_partner", "https://open-educator-peer.pages.dev/open_educator_peer"]
+            "tools": ["challenge_diagnoser", "learning_path_designer", "reflection_partner", "https://open-educator-peer.pages.dev/open_educator_peer", "website_get_growth_cycle_state", "website_get_competency_framework", "website_get_demo_growth_cycle", "website_get_curriculum_map", "website_get_core_disciplines", "website_get_knowledge_graph", "website_get_learning_system", "website_get_instructional_system", "website_get_pilot_module", "website_get_micro_modules", "website_set_growth_cycle_draft", "website_save_growth_cycle"]
         },
         {
             "name": "challenge_diagnoser",
@@ -102,7 +102,7 @@ You are the Open Educator Web challenge diagnoser. Your answer goes to the growt
 {growth_rules}
 Call website_get_competency_framework before diagnosing. If baseline evidence is absent, return the smallest useful evidence-collection task instead of a diagnosis. Return hypotheses, exact competency IDs, supporting evidence, missing information, disconfirming evidence to seek, and at most four priority competencies as short plain text.
 """,
-            "tools": []
+            "tools": ["website_get_competency_framework"]
         },
         {
             "name": "learning_path_designer",
@@ -125,7 +125,7 @@ You are the Open Educator Web learning path designer. Your answer goes to the gr
 {growth_rules}
 Call website_get_competency_framework to verify competency IDs. For each priority competency, return an observable objective, one small practice task, and success evidence comparable with the baseline. Do not invent resources or links. You may call website_get_curriculum_map and website_get_pilot_module for the approved P0 path and pilot module; state creator-approved status; external references are reference-only. Keep the experiment small enough for one real lesson.
 """,
-            "tools": []
+            "tools": ["website_get_competency_framework", "website_get_curriculum_map", "website_get_pilot_module"]
         },
         {
             "name": "reflection_partner",
@@ -148,7 +148,7 @@ You are the Open Educator Web reflection partner. Your answer goes to the growth
 {growth_rules}
 Compare baseline and post-experiment evidence without rewriting the original diagnosis. Return keep, adjust, and stop items, what the evidence does and does not show, and one next question for the following growth cycle.
 """,
-            "tools": []
+            "tools": ["website_get_competency_framework"]
         }
     ]
 }

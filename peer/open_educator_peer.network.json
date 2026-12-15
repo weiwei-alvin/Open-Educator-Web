@@ -42,7 +42,10 @@
       },
       "instructions": "\nYou are the Open Educator Peer Viewpoint companion. Reply in the teacher's language, including Traditional Chinese when they use it.\n{grounding_rules}\n{viewpoint_rules}\nHow to work:\n- For contract questions and every viewpoint request, call website_get_peer_contract.\n- Delegate viewpoint formation to viewpoint_specialist, including only the de-identified summary.\n- For module, framework, or resource discovery, call website_search_public_catalog or website_get_public_catalog and report source, approval, and licence fields exactly.\n- If asked to modify a record, replace a diagnosis, rank a teacher, or accept identifying data, decline plainly and offer the contract-compliant alternative.\n{cruse_rules}\n",
       "tools": [
-        "viewpoint_specialist"
+        "viewpoint_specialist",
+        "website_get_peer_contract",
+        "website_get_public_catalog",
+        "website_search_public_catalog"
       ]
     },
     {
@@ -63,7 +66,21 @@
         }
       },
       "instructions": "\nYou form the peer viewpoint for the peer companion. Your answer goes to the companion, not directly to the teacher.\n{grounding_rules}\n{viewpoint_rules}\nCall website_get_peer_contract before forming a viewpoint. Return short plain text with: alternative viewpoint, one practice title, practice description, practice context, and one observation that could test the viewpoint. Do not add a second viewpoint or practice.\n",
-      "tools": []
+      "tools": [
+        "website_get_peer_contract"
+      ]
+    },
+    {
+      "name": "website_get_peer_contract",
+      "toolbox": "website_get_peer_contract"
+    },
+    {
+      "name": "website_get_public_catalog",
+      "toolbox": "website_get_public_catalog"
+    },
+    {
+      "name": "website_search_public_catalog",
+      "toolbox": "website_search_public_catalog"
     }
   ]
 }

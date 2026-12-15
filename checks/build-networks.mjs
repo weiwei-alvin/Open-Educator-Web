@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 
-const pinned = "ddbb57adcf576c3ab1563766ee2adc59b8a990a3";
+const pinned = "c664b0f2a7b8bb9a7d2a82468dfe474c4725001a";
 const [checkout, mode] = process.argv.slice(2);
 if (!checkout || (mode && mode !== "--candidate")) {
   throw Error("Usage: node checks/build-networks.mjs <agentic-web checkout> [--candidate]");

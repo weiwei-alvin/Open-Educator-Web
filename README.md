@@ -53,11 +53,11 @@ This branch stores new profiles in sessionStorage only. Older releases may have 
 
 ## Verify
 
-Run from this directory with Node 24 and Python 3 plus jsonschema. Use [agentic-web ddbb57a](https://github.com/cognizant-ai-labs/agentic-web/tree/ddbb57adcf576c3ab1563766ee2adc59b8a990a3) for both networks. Upstream c664b0f changed website tool declarations and fails on this bundled runtime contract. Upgrade generator, browser runtime and both agent tool lists together in a separate reviewed migration.
+Run from this directory with Node 24 and Python 3 plus jsonschema. Use [agentic-web c664b0f](https://github.com/cognizant-ai-labs/agentic-web/tree/c664b0f2a7b8bb9a7d2a82468dfe474c4725001a) for both networks. Each agent lists the website_* tools it may call in its tools, per the upstream declaration contract.
 
 ```shell
 git clone https://github.com/cognizant-ai-labs/agentic-web.git /tmp/oew-tools
-git -C /tmp/oew-tools checkout --detach ddbb57adcf576c3ab1563766ee2adc59b8a990a3
+git -C /tmp/oew-tools checkout --detach c664b0f2a7b8bb9a7d2a82468dfe474c4725001a
 node checks/build-networks.mjs /tmp/oew-tools
 node --test tests/*.test.mjs
 python3 checks/schemas.py

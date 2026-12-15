@@ -63,7 +63,7 @@ How to work:
 - If asked to modify a record, replace a diagnosis, rank a teacher, or accept identifying data, decline plainly and offer the contract-compliant alternative.
 {cruse_rules}
 """,
-            "tools": ["viewpoint_specialist"]
+            "tools": ["viewpoint_specialist", "website_get_peer_contract", "website_get_public_catalog", "website_search_public_catalog"]
         },
         {
             "name": "viewpoint_specialist",
@@ -86,7 +86,7 @@ You form the peer viewpoint for the peer companion. Your answer goes to the comp
 {viewpoint_rules}
 Call website_get_peer_contract before forming a viewpoint. Return short plain text with: alternative viewpoint, one practice title, practice description, practice context, and one observation that could test the viewpoint. Do not add a second viewpoint or practice.
 """,
-            "tools": []
+            "tools": ["website_get_peer_contract"]
         }
     ]
 }
