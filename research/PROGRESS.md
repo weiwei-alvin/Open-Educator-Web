@@ -241,3 +241,6 @@ Ollama Cloud deepseek-v4.1-flash:1214 實測 JSON 及 A/B/C 平行前測 3/3 成
 
 ### 2026-12-15 · LIC-003-04
 盲測：Ollama deepseek-v4.1-flash:1214 三路平行。第一輪 13/15 未過（特定用途許可兩錯）；修正判準後以全新 15 案複試 14/15 通過，15/15 有紀錄、引文皆可回指，無誤判開放或跨版；唯一錯為受阻判未知，正式批次由程式強制無證據即 BLOCKED。另一處 JSON 外框由程式處理。參考答案由不參與分類的審查者建立。通過不代表可公開，全批 HOLD。下一步 05–07 正式批次。
+
+### 2026-12-15 · LIC-003-05
+A 學術組（Ollama deepseek-v4.1-flash:1214）：原 216 未知中 118 列。BLOCKED 82、UNKNOWN_AFTER_VERIFICATION 35、VERIFIED_RESTRICTED 1。程式核引文，10 筆不符降級，僅有書目元資料者維持 BLOCKED。全 HOLD；下一步補原出版頁。
