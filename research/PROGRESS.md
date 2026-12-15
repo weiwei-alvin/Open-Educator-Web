@@ -250,3 +250,6 @@ B 機構組（同模型）：原 216 中 27 列。BLOCKED 11、UNKNOWN_AFTER_VER
 
 ### 2026-12-15 · LIC-003-07
 C 書籍組（同模型）：原 216 中 71 列。BLOCKED 31、UNKNOWN_AFTER_VERIFICATION 40、確認 0。未以查無結果推定保留權利。全 HOLD；下一步查版權頁。
+
+### 2026-12-15 · LIC-003-08
+前輪 41 列由獨立審查者重取（實際模型 GPT-6.3-Astra，非 Opus、非分類 Worker）：OPEN 10、LIMITED 11、RESTRICTED 1、BLOCKED 19。發現一筆更正啟事被當原文證據、一筆版號未證、四筆 CEFR 樣章非指定檔。全 HOLD；條款未改寫。
