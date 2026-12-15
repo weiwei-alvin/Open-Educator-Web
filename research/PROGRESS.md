@@ -259,3 +259,6 @@ C 書籍組（同模型）：原 216 中 71 列。BLOCKED 31、UNKNOWN_AFTER_VER
 
 ### 2026-12-15 · LIC-003-11
 相容矩陣（Ollama deepseek-v4.1-flash:1214 三組，依 Python 重取的官方條款片段）：12 情境×13 用途＝156 格。HUMAN_REVIEW_REQUIRED 75、CONDITIONAL 64、NOT_ALLOWED 8、ALLOWED 9（僅書目/原創摘要）。程式降級：引文不符 11、無引文 49；署名類改 CONDITIONAL；AI/RAG 一律人工判斷；OECD 條款頁 403。先前非指定模型草稿已隔離不採用。非法律意見。
+
+### 2026-12-15 · LIC-003-11-更正
+更正上一筆 LIC-003-11 數字：實際為 CONDITIONAL 70、HUMAN_REVIEW_REQUIRED 65、ALLOWED 13（僅引用書目與原創摘要）、NOT_ALLOWED 8，合計 156。前筆在程式計算前撰寫，以此為準。
