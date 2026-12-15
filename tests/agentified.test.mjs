@@ -385,7 +385,7 @@ class AgentifiedSiteTest {
     assert.ok(instructions.includes("does not rank teachers"));
     assert.ok(instructions.includes("Never ask for passwords"));
     assert.ok(instructions.includes("offer an evidence-based growth cycle instead"));
-    assert.ok(instructions.includes("Do not ask the visitor to confirm an irreversible action"));
+    assert.ok(instructions.includes("Do not ask the visitor to confirm a write or irreversible action"));
     // A partner network gets the reads its site's bridge shares, so the old peer rules,
     // which told it that it had no tools, are gone.
     assert.ok(!instructions.includes("When you have no website_* tools"), "Delete {peer_rules}: the template no longer has it.");
@@ -580,12 +580,12 @@ class AgentifiedSiteTest {
     const registry = await AgentifiedSiteTest.registry();
     const irreversible = new Set();
     for (const entry of registry.catalog(AgentifiedSiteTest.scope())) {
-      if (entry.effect === "irreversible") {
+      if (entry.effect !== "read") {
         irreversible.add(entry.name);
       }
     }
     for (const name of Object.keys(AssistantMount.DIALOGS)) {
-      assert.ok(irreversible.has(name), `DIALOGS in site.js names ${name}, which is not an irreversible action.`);
+      assert.ok(irreversible.has(name), `DIALOGS in site.js names ${name}, which is not a mutating action.`);
     }
     for (const name of irreversible) {
       const words = AssistantMount.DIALOGS[name];
@@ -927,6 +927,31 @@ test("agentTools are local-only page actions or shared bridge actions, with no T
 test("a shared write lists exact callers, never \"*\"", AgentifiedSiteTest.testSharedWritesListExactCallers);
 test("front agent reads page state through a website tool", AgentifiedSiteTest.testReadActionRunsAsTool);
 test("the write tool changes the state and refuses an unknown ID", AgentifiedSiteTest.testWriteActionChangesState);
+test("declining a real OEW draft leaves state unchanged and records the decision", async () => {
+  const loaded = await AgentifiedSiteTest.load();
+  const registry = await AgentifiedSiteTest.registry();
+  const seen = [];
+  const ctx = AgentifiedSiteTest.context(loaded, registry, new ScriptedModel([]), async preview => {
+    seen.push(...preview);
+    return false;
+  });
+  const entry = await AgentifiedSiteTest.tool(loaded, ctx, WRITE_ACTION);
+  const before = await AgentifiedSiteTest.readState(registry);
+  const args = {
+    challenge: "A de-identified draft that must not be applied.",
+    evidenceSummary: "Synthetic classroom evidence.",
+    priorityCompetencyIds: ["d08-language-skills-pedagogy.writing-pedagogy"],
+  };
+  const receipt = await dispatchToolCall(ctx, entry, args, null, []);
+  assert.equal(receipt.status, "cancelled");
+  assert.equal(seen.length, 1);
+  assert.deepEqual(seen[0].arguments, args);
+  assert.equal(seen[0].origin, BASE);
+  assert.ok(seen[0].requestId);
+  assert.deepEqual(await AgentifiedSiteTest.readState(registry), before);
+  assert.equal(ctx.trace.events.at(-1).status, "declined");
+});
+
 test("irreversible action needs confirmation and a decline changes nothing", AgentifiedSiteTest.testIrreversibleActionNeedsConfirmation);
 test("each irreversible action has its own dialog words", AgentifiedSiteTest.testDialogWordsAreFilledIn);
 test("the page has no template text left", AgentifiedSiteTest.testAssistantSectionIsFilledIn);

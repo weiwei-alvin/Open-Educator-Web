@@ -162,7 +162,7 @@ A Netlify-compatible `_headers` file is included. Do not send `X-Frame-Options` 
 ## Limits
 
 - Static hosting only, with the skill's patched copy of the nsdeploy browser runtime.
-- `set_growth_cycle_draft` is a reversible write and runs without a confirmation dialog. Saving requires confirmation because it is marked irreversible.
+- `set_growth_cycle_draft` is a reversible write and requires explicit confirmation before a draft changes. Saving also requires confirmation. Read-only tools do not need a write confirmation.
 - Both bundled runners restrict website actions by agent at discovery, presentation and dispatch. See [ENG-001](docs/eng-001.md). An external caller running its own software is constrained by the public bridge, not by our local role filter.
 - Open issue #9 describes two public reads. The existing deployed bridge also shares seven public curriculum reads. Reconcile scope before signing off.
 - The LLM provider must allow browser CORS requests.

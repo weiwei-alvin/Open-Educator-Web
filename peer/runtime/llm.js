@@ -61,6 +61,7 @@ export class LlmClient {
     // never receives the visitor's.
     this.publisherFunded = !!publisherFunded;
     this.apiKey = this.publisherFunded ? "" : apiKey || "";
+    this.trace?.protectSecret?.(this.apiKey);
   }
 
   // messages: [{role, content, tool_calls?, tool_call_id?, name?}]
@@ -126,6 +127,7 @@ export class LlmClient {
       }
       const resp = await fetch(`${this.baseUrl}/chat/completions`, {
         method: "POST",
+        redirect: "error", credentials: "omit",
         headers,
         body: JSON.stringify(body),
         signal,

@@ -5,6 +5,8 @@
 // bus powers the live graph, the chronological log, and the JSON export
 // ("HAR for agents"). It is platform glue (an intrinsic), not kernel logic.
 
+import { safeTraceEvent } from "./activity.js";
+
 let SEQ = 0;
 
 export class TraceBus extends EventTarget {
@@ -12,13 +14,18 @@ export class TraceBus extends EventTarget {
     super();
     this.events = [];
     this.spans = new Map();
+    this.secrets = new Set();
   }
+
+  protectSecret(value) { if (typeof value === "string" && value) this.secrets.add(value); }
+
+  publicEvent(ev) { return safeTraceEvent(ev, this.secrets); }
 
   _emit(ev) {
     ev.seq = SEQ++;
     ev.t = performance.now();
     ev.wall = Date.now();
-    this.events.push(ev);
+    this.events.push(this.publicEvent(ev));
     this.dispatchEvent(new CustomEvent("event", { detail: ev }));
   }
 
@@ -47,6 +54,7 @@ export class TraceBus extends EventTarget {
     Object.assign(span, fields, { status: fields.status || "ok" });
     span.durationMs = performance.now() - (span.startedAt ?? performance.now());
     this._emit({ phase: "end", ...span });
+    this.spans.delete(id);
   }
 
   fail(id, error) {
@@ -62,7 +70,7 @@ export class TraceBus extends EventTarget {
     return {
       version: 1,
       generatedAt: new Date().toISOString(),
-      events: this.events,
+      events: this.events.map(ev => this.publicEvent(ev)),
     };
   }
 }

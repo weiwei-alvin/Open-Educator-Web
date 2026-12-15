@@ -1,3 +1,4 @@
+import { activityText, renderActivity } from "./activity.js";
 // ui.js — the themeable chat + execution-trace inspector.
 // Changed by agentic-web. See README.md in this folder for what changed.
 //
@@ -179,7 +180,13 @@ const BASE_CSS = PRESENTATION_CSS + `
 .ns-consent{background:#fffbeb;border:1px solid #f59e0b;max-width:95%}
 .ns-consent-title{font-size:14px;margin-bottom:2px}
 .ns-consent-sub{font-size:12px;color:var(--ns-muted,#92704a);font-family:ui-monospace,monospace;margin-bottom:6px}
-.ns-consent-req{font-size:12px;font-style:italic;color:#555;margin-bottom:8px}
+.ns-consent-req{font-size:12px;color:#555;margin-bottom:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ns-activity{flex:none;border-top:1px solid var(--ns-border,#ddd);padding:8px 12px;font-size:12px;min-width:0}
+.ns-activity summary{cursor:pointer;font-weight:600}
+.ns-activity-rows{max-height:128px;overflow:auto;overflow-wrap:anywhere;line-height:1.45;margin-top:6px}
+.ns-activity-rows div{padding:3px 0;border-bottom:1px solid var(--ns-border,#ddd)}
+.ns-activity-rows div[data-status="declined"],.ns-activity-rows div[data-status="unknown"],.ns-activity-rows div[data-status="error"]{font-weight:600}
+.ns-activity button{font:inherit;margin-top:6px;cursor:pointer}
 .ns-consent-actions{display:flex;gap:8px}
 .ns-consent-actions button{padding:6px 14px;border:0;border-radius:8px;background:var(--ns-primary,#2563eb);color:#fff;font-weight:600;cursor:pointer;font-size:13px}
 .ns-consent-actions button.ghost{background:transparent;color:#b45309;border:1px solid #f59e0b}
@@ -436,6 +443,11 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       <div class="ns-msgs" id="ns-msgs">
         <div class="ns-msg bot">${escapeHtml(title)}\n\n${escapeHtml(needsByok ? setupMessage : "Ask me anything to see the web of agents in action.")}</div>
       </div>
+      <details class="ns-activity" open>
+        <summary>Agent activity &amp; approvals</summary>
+        <div class="ns-activity-rows" id="ns-activity-rows" role="log" aria-live="polite" aria-label="Agent execution activity" tabindex="0"></div>
+        <button type="button" id="ns-activity-export">Export activity log</button>
+      </details>
       ${settingsSlot ? "" : settingsHtml}
       <div class="ns-inputbar" data-turn-active="false">
         <input id="ns-input" class="ns-input" placeholder="Type a request…" />
@@ -524,13 +536,16 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
 
   renderNodes(nodesEl, net, new Set());
 
+  const activityRows = root.querySelector("#ns-activity-rows");
+  for (const event of trace.events) renderActivity(activityRows, event);
   // --- trace rendering -------------------------------------------------------
   const activeOrigins = new Set();
   const activeAgents = new Set();
   let routingViolation = false;
   let count = 0;
   trace.addEventListener("event", (e) => {
-    const ev = e.detail;
+    const ev = trace.publicEvent(e.detail);
+    renderActivity(activityRows, ev);
     count++;
     countEl.textContent = `${count} events`;
 
@@ -548,7 +563,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
           if (ev.status === "error") {
             badge.className = "ns-llmbadge error";
             badge.textContent = "LLM ERROR — not verified";
-            badge.title = ev.error || "The configured LLM request failed.";
+            badge.title = "The configured LLM request failed.";
           } else if (ev.mock) {
             if (!engine.mockLLM) {
               routingViolation = true;
@@ -709,6 +724,11 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   });
   newChatBtn.addEventListener("click", () => {
     engine.resetHistory();
+    activityRows.replaceChildren();
+    trace.events.length = 0;
+    rows.replaceChildren();
+    count = 0;
+    countEl.textContent = "0 events";
     currentBot = null;
     [...msgs.children].forEach((el) => { if (el !== msgs.firstElementChild && el.dataset.welcome !== "true") el.remove(); });
     const welcome = msgs.querySelector('[data-welcome="true"]');
@@ -973,11 +993,10 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     el.className = "ns-msg bot ns-consent";
     el.innerHTML = trustedHtml(
       `<div class="ns-consent-title">🔗 Contact <b>${escapeHtml(info.peerLabel)}</b> on your behalf?</div>` +
-      `<div class="ns-consent-sub">${escapeHtml(info.peerOrigin)}${tokens ? " · est. " + escapeHtml(tokens) + escapeHtml(cost) : ""}</div>` +
-      (info.requestText ? `<div class="ns-consent-req">“${escapeHtml(info.requestText.slice(0, 140))}”</div>` : "") +
+      `<div class="ns-consent-sub">${escapeHtml((info.destination || info.peerOrigin))}${tokens ? " · est. " + escapeHtml(tokens) + escapeHtml(cost) : ""}</div>` +
+      (info.requestText ? `<div class="ns-consent-req">${escapeHtml(info.kind === "mcp" ? "MCP " + info.phase + ": " : "Peer delegation: ")}${escapeHtml(info.requestText)}</div>` : "") +
       `<div class="ns-consent-actions">` +
-        `<button data-d="allow">Allow</button>` +
-        `<button data-d="always">Always allow</button>` +
+        `<button data-d="allow">Allow once</button>` +
         `<button data-d="decline" class="ghost">Decline</button>` +
       `</div>`);
     msgs.appendChild(el);
@@ -1049,19 +1068,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const closeModal = () => { modal.hidden = true; };
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
 
-  function friendlyActivity(ev) {
-    switch (ev.kind) {
-      case "remote_call": return ev.phase === "start"
-        ? `→ Asked: “${(ev.requestPayload?.user_message?.text || "").slice(0, 120)}”`
-        : `← Replied: ${(ev.responsePreview || "").slice(0, 140)}`;
-      case "mcp_call": return ev.phase === "end" ? `MCP ${ev.method}` : null;
-      case "tool_call": return ev.phase === "end" ? `Ran tool: ${ev.tool}` : null;
-      case "rest_call": return ev.phase === "end" ? `Backend call: ${ev.url}` : null;
-      case "model_call": return ev.phase === "end" ? `LLM call (${ev.model || "?"})${ev.mock ? " [mock]" : ""}` : null;
-      case "agent": return ev.phase === "start" ? `Agent “${ev.agent}” started` : null;
-      default: return null;
-    }
-  }
+  function friendlyActivity(ev) { return activityText(ev); }
 
   function openInspector(host) {
     const meta = nodeMeta.get(host);
@@ -1506,13 +1513,16 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     if (saved) setProfileHint(`Saved setup "${saved.name}". Reloading...`);
     location.reload();
   });
-  root.querySelector("#ns-export").addEventListener("click", () => {
+  const exportActivity = () => {
     const blob = new Blob([JSON.stringify(trace.export(), null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "agent-trace.json";
     a.click();
-  });
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  root.querySelector("#ns-export").addEventListener("click", exportActivity);
+  root.querySelector("#ns-activity-export").addEventListener("click", exportActivity);
 
   // Optional landing form: if this site's manifest declares a `welcome` widget,
   // render it on load (with an intro line) so the site doesn't open as a bare
@@ -1842,11 +1852,7 @@ function rowLabel(ev) {
 }
 
 function detailJson(ev) {
-  const keep = {};
-  for (const k of ["fetchedUrls", "requestPayload", "args", "result", "presentation", "issues", "invocation", "headers", "toolNames", "usage", "responsePreview", "preview", "errors", "warnings", "peers", "error", "httpStatus", "responseText", "url", "method", "endpoint", "routerHost", "mock"]) {
-    if (ev[k] !== undefined) keep[k] = ev[k];
-  }
-  return Object.keys(keep).length ? JSON.stringify(keep, null, 2) : "";
+  return JSON.stringify(ev, null, 2);
 }
 
 function addRow(rows, ev, marker) {

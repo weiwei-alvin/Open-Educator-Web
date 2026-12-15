@@ -24,7 +24,7 @@ export class ToolSandbox {
     if (!url) throw new Error("coded tool requested but no bundle URL is configured");
     const cacheKey = integrity ? `${url}#${integrity}` : url;
     if (this.bundles.has(cacheKey)) return this.bundles.get(cacheKey);
-    const resp = await fetch(url);
+    const resp = await fetch(url, { redirect: "error", credentials: "omit" });
     if (!resp.ok) throw new Error(`failed to fetch coded-tool bundle ${url}: ${resp.status}`);
     const code = await resp.text();
     assertNoExternalImports(code, url);

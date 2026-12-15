@@ -146,11 +146,11 @@ export function createTurnEventStream(trace, runTurn, streamToken) {
         visibility: "user",
       }));
     } else if (ev.phase === "end" && ev.kind === "tool") {
-      queue.push(base(ev.status === "error" ? "tool.failed" : "tool.completed", ev, {
+      queue.push(base(ev.status === "ok" ? "tool.completed" : "tool.failed", ev, {
         source,
         tool: { name: ev.tool, callId: ev.callId, kind: ev.toolKind },
         resultPreview: preview(ev.resultPreview || ev.error || ""),
-        error: ev.status === "error" ? ev.error : undefined,
+        error: ev.status !== "ok" ? (ev.error || ev.status) : undefined,
         visibility: "user",
       }));
     } else if (ev.phase === "note" && ev.kind === "agent_result") {
