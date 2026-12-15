@@ -95,9 +95,9 @@ test("preset routing maps grammar to GUIDED_DEMO (86% vs 32%), speaking, feedbac
   assert.equal(freeFeedback.routingMode, "keyword-routed");
 
   const fallback = routeBottleneck("Something completely unrelated about seating charts.");
-  assert.equal(fallback.presetId, "grammar");
-  assert.equal(fallback.routingMode, "keyword-routed");
-  assert.match(fallback.routingLabel, /No exact keyword match/i);
+  assert.equal(fallback.presetId, null, "unmatched input must not fall into the grammar tree");
+  assert.equal(fallback.routingMode, "unmatched");
+  assert.match(fallback.routingLabel, /No keyword match/i);
 });
 
 test("consent preview uses buildPeerPayloadPreview with default peer URL, 14 micro-modules purpose, and de-identified summary", () => {

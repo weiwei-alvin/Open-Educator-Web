@@ -26,6 +26,10 @@ const OBSERVABLE = {
   grammar: "Tally how many learners attempt the target form, and how many attempts are accurate.",
   speaking: "Count independent target-language turns during the same time window.",
   feedback: "Count how many learners identify and revise the marked pattern without additional prompting.",
+  "lesson-prep": "Time your preparation and count how many learners produce the planned exit evidence.",
+  "level-gap": "Count how many learners at each level start the core task within one minute and finish it.",
+  "classroom-management": "Time how long the class takes to settle after the signal, and count disruptions.",
+  motivation: "Count voluntary attempts and completed tasks compared with the previous lesson.",
 };
 const PLAN_KEYS = Object.keys(EXPERIMENT_FIELDS).filter(key => key !== "report");
 const short = text => String(text || "").trim().slice(0, MAX);
