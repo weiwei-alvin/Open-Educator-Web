@@ -50,11 +50,11 @@ export function experimentPrefill(state) {
   };
 }
 
-const printableText = value => short(value).replace(/\s+/g, " ") || "（待填）";
+const printableText = value => short(value).replace(/\s+/g, " ") || "(To be filled in)";
 const mdText = value => short(value).replace(/[\r\n]+/g, " ").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 export function experimentMarkdown(fields) {
-  return ["# 下一堂課一小步｜實驗設計", "", ...Object.entries(EXPERIMENT_FIELDS)
-    .flatMap(([key, label]) => [`## ${label}`, "", mdText(fields[key]) || "（待填）", ""])].join("\n");
+  return ["# One Small Step Next Lesson | Experiment Design", "", ...Object.entries(EXPERIMENT_FIELDS)
+    .flatMap(([key, label]) => [`## ${label}`, "", mdText(fields[key]) || "(To be filled in)", ""])].join("\n");
 }
 
 export function validateExperimentSuggestion(content) {
@@ -101,10 +101,10 @@ export async function requestExperimentSuggestion(engine, input, signal) {
 
 export function renderExperimentDesigner(draft, { back, download, byok, makeSuggestion }) {
   const section = el("section", "workspace-card lm-step-card oew-experiment-page");
-  const heading = el("h2", "", "下一堂課一小步｜實驗設計");
+  const heading = el("h2", "", "One Small Step Next Lesson | Experiment Design");
   heading.tabIndex = -1;
   heading.setAttribute("data-experiment-heading", "");
-  const badge = el("p", "small muted oew-exp-controls", "Rule-based prefill · 預寫建議，非即時 AI。");
+  const badge = el("p", "small muted oew-exp-controls", "Rule-based prefill · Prewritten suggestions, not live AI.");
   const status = el("p", "small oew-exp-controls");
   status.setAttribute("role", "status");
   const sheet = el("div", "oew-experiment-sheet");
@@ -120,7 +120,7 @@ export function renderExperimentDesigner(draft, { back, download, byok, makeSugg
     area.rows = 3;
     area.maxLength = MAX;
     area.value = draft.values[key];
-    if (key === "report") area.placeholder = "上完課再填：記下看到的結果或反例。";
+    if (key === "report") area.placeholder = "Fill in after class: note what you observed, including counterexamples.";
     const printable = el("p", "oew-experiment-print-value", printableText(draft.values[key]));
     area.addEventListener("input", () => {
       draft.values[key] = area.value;
@@ -148,21 +148,21 @@ export function renderExperimentDesigner(draft, { back, download, byok, makeSugg
   button("Download experiment Markdown", () => {
     download("oew-lesson-experiment.md", experimentMarkdown(draft.values), "text/markdown");
   });
-  button("列印／儲存 PDF", () => globalThis.window?.print());
+  button("Print / Save PDF", () => globalThis.window?.print());
   if (byok) {
-    section.append(el("p", "small muted oew-exp-controls", "選擇使用 AI 時，只有下方顯示的瓶頸與假設會傳給你設定的模型服務，不會送到同儕站。請勿填姓名、學校或其他可識別資訊。"));
+    section.append(el("p", "small muted oew-exp-controls", "If you use AI, only the bottleneck and hypothesis shown below are sent to your configured model service, never to the peer site. Do not enter names, schools, or other identifying information."));
     const preview = el("p", "small muted oew-exp-controls");
-    const refresh = () => { preview.textContent = `送出內容：${short(draft.challenge)} ／ ${short(draft.values.hypothesis)}`; };
+    const refresh = () => { preview.textContent = `Will send: ${short(draft.challenge)} / ${short(draft.values.hypothesis)}`; };
     refresh();
     areas.hypothesis.addEventListener("input", refresh);
     section.append(preview);
-    const ai = button("使用我的 AI 產生建議", async () => {
+    const ai = button("Generate suggestions with my AI", async () => {
       if (draft.request) return;
       const controller = new AbortController();
       const input = { bottleneck: short(draft.challenge), hypothesis: short(draft.values.hypothesis) };
       draft.request = controller;
       ai.disabled = true;
-      status.textContent = "正在等候你設定的模型回覆；欄位仍可編輯。";
+      status.textContent = "Waiting for your configured model to reply; fields remain editable.";
       const timeout = setTimeout(() => controller.abort("timeout"), 20000);
       try {
         const suggestion = await makeSuggestion(input, controller.signal);
@@ -175,10 +175,10 @@ export function renderExperimentDesigner(draft, { back, download, byok, makeSugg
         draft.aiApplied = true;
         badge.textContent = "BYOK live suggestion · Model suggestion received; your edits and after-class report are kept.";
         refresh();
-        status.textContent = "請確認建議符合你的課堂。";
+        status.textContent = "Please check the suggestions fit your classroom.";
       } catch {
         if (!controller.signal.aborted || controller.signal.reason === "timeout") {
-          status.textContent = "無法取得可用的即時 AI 建議；目前欄位與已填答案不變，可直接完成或匯出。";
+          status.textContent = "No usable live AI suggestion was available; your fields and answers are unchanged, and you can finish or export as is.";
         }
       } finally {
         clearTimeout(timeout);

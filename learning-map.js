@@ -1051,7 +1051,7 @@ export function mountLearningMap(root, {
       el("p", "lm-transfer-check", `No-AI Transfer Check: ${experiment.noAiTransferCheck}`),
     );
 
-    const openExperiment = el("button", "btn btn-primary", "Open experiment designer · 設計下一堂課");
+    const openExperiment = el("button", "btn btn-primary", "Open experiment designer");
     openExperiment.type = "button";
     openExperiment.addEventListener("click", () => {
       experimentDraft ||= { values: experimentPrefill(state), challenge: state.bottleneck, edited: new Set() };

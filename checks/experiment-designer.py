@@ -65,7 +65,7 @@ with ExitStack() as stack:
             expect(page.get_by_role("textbox", name="My Hypothesis")).to_have_value("Pairs need more time to rehearse")
             expect(page.get_by_role("textbox", name="After-Class Report")).to_have_value("")
             page.get_by_role("textbox", name="What I'll Observe").fill("Count turns without a teacher prompt.")
-            expect(page.get_by_role("button", name="使用我的 AI 產生建議")).to_have_count(0)
+            expect(page.get_by_role("button", name="Generate suggestions with my AI")).to_have_count(0)
             with page.expect_download() as event:
                 page.get_by_role("button", name="Download experiment Markdown").click()
             export = Path(work) / "experiment.md"

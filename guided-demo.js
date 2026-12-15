@@ -410,7 +410,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
 
     const caseCard = element("article", "workspace-card");
     caseCard.append(
-      element("p", "workspace-eyebrow", "Example case 案例"),
+      element("p", "workspace-eyebrow", "Example case"),
       element("h3", "", GUIDED_DEMO.title),
       element("p", "", GUIDED_DEMO.context),
       element("p", "example-data-status", GUIDED_DEMO.dataStatus),

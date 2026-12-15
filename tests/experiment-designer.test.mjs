@@ -22,14 +22,14 @@ test("a BYOK failure retains the deterministic prefill, report and edits made du
     const [h, , , report] = section.querySelectorAll("textarea");
     h.value = "edited hypothesis";
     h.dispatch("input");
-    section.querySelectorAll("button").find(b => b.textContent.includes("使用我的 AI")).dispatch("click");
+    section.querySelectorAll("button").find(b => b.textContent.includes("Generate suggestions with my AI")).dispatch("click");
     assert.deepEqual(sent, { bottleneck: "Speaking stalls", hypothesis: "edited hypothesis" });
     report.value = "my actual report";
     report.dispatch("input");
     reject(new Error("provider unavailable"));
     await settle();
     assert.deepEqual(draft.values, { ...original, hypothesis: h.value, report: report.value });
-    assert.match(section.querySelectorAll("p").map(n => n.textContent).join(" "), /欄位與已填答案不變/);
+    assert.match(section.querySelectorAll("p").map(n => n.textContent).join(" "), /fields and answers are unchanged/);
   } finally { delete globalThis.document; }
 });
 
@@ -43,7 +43,7 @@ test("valid real suggestions fill only untouched planning fields, never classroo
     const change = section.querySelectorAll("textarea")[1];
     change.value = "teacher change";
     change.dispatch("input");
-    section.querySelectorAll("button").find(b => b.textContent.includes("使用我的 AI")).dispatch("click");
+    section.querySelectorAll("button").find(b => b.textContent.includes("Generate suggestions with my AI")).dispatch("click");
     await settle();
     assert.deepEqual(draft.values, { ...suggestion, change: "teacher change", report: "" });
   } finally { delete globalThis.document; }
@@ -78,4 +78,12 @@ test("configured BYOK makes exactly one tool-free request and rejects a mock rou
     await assert.rejects(requestExperimentSuggestion(engine, input), /live model/);
     await assert.rejects(requestExperimentSuggestion({ ...engine, byokKey: "demo" }, input), /not ready/);
   } finally { globalThis.fetch = originalFetch; }
+});
+
+test("main flow sources contain no Chinese text", async () => {
+  const { readFile } = await import("node:fs/promises");
+  for (const file of ["experiment-designer.js", "learning-map.js", "guided-demo.js"]) {
+    const source = await readFile(new URL(`../${file}`, import.meta.url), "utf8");
+    assert.doesNotMatch(source, /[\u4e00-\u9fff]/, `${file} must contain no Chinese characters`);
+  }
 });
