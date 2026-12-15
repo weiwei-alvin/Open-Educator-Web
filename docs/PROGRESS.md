@@ -1,5 +1,11 @@
 # Engineering progress
 
+## 2026-12-15 — Course quality tier labels (Verified / Peer-tested / Community)
+
+- Open co-creation governance written into the site: three tiers defined in `course-tiers.js` — Verified (editor-reviewed for accuracy, sources, license), Peer-tested (classroom evidence reported by other teachers), Community (contributed or drafted, not yet reviewed). Academy featured cards, finder and quiz results, and the course player show a bilingual tier badge; Academy carries a "How to read the course labels" legend; About gains an "Open co-creation, honest labels" section (contribution template with required goals/sources/license, report-and-takedown, version history, promotion only through review or evidence).
+- Honest current state: none of the fifteen courses has had expert review or a teacher pilot, so none is labeled Verified or Peer-tested; Backward Design is labeled "Community · Draft pilot · not yet expert-reviewed", the fourteen short courses "Community · Not yet expert-reviewed". Unknown/future courses default to Community.
+- Verification: `node --test "tests/*.test.mjs"` (222 passed, 0 skipped, including new `tests/course-tiers.test.mjs`); pinned `c664b0f` build-networks main and peer PASS 0 errors. `research/` untouched.
+
 ## 2026-12-15 — Homepage bottleneck: keyword-first routing, free AI for unmatched input
 
 - Root cause fixed: the keyless flow had only three prewritten trees with English-only keywords, so Chinese input always fell into the grammar tree; the typed bottleneck was not quoted in later steps; a configured BYOK key only changed a badge without calling the agent.

@@ -7,6 +7,7 @@
 // data, and completion feeds the My Growth record via the checklist keys.
 import { CATALOG } from "./course-finder.js";
 import { approvedCourse } from "./approved-course-catalog.js";
+import { tierBadgeText, tierForCourse } from "./course-tiers.js";
 import { LOCAL_KEYS, el, readLocal, textList, writeLocal } from "./local-store.js";
 
 export const COURSE_ORDER = CATALOG.map((c) => c.id);
@@ -356,6 +357,8 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
     article.append(
       el("p", "workspace-eyebrow", meta ? `${meta.kind} · about ${course.estimatedMinutes} min · ${meta.discipline}` : `About ${course.estimatedMinutes} min`),
       el("h3", "", course.title),
+      el("p", "tier-badge", tierBadgeText(course.id)),
+      el("p", "muted small", tierForCourse(course.id).description),
     );
 
     // Progress bar

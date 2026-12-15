@@ -3,6 +3,7 @@
 // Design course, and the 21 disciplines. Quiz answers stay in memory on
 // this page — nothing is saved or sent anywhere.
 import { APPROVED_COURSES } from "./approved-course-catalog.js";
+import { tierBadgeText } from "./course-tiers.js";
 
 export const SKILLS = {
   "d01-linguistic-knowledge": "Grammar and language knowledge 文法與語言知識",
@@ -251,6 +252,7 @@ export function mountCourseFinder(root) {
       const li = el("li");
       const div = el("div");
       div.append(el("h3", "", c.title),
+        el("p", "tier-badge", tierBadgeText(c.id)),
         el("p", "", `${c.kind} · about ${c.estimatedMinutes} min · ${c.discipline} · ${c.skill}`));
       const link = el("a", "", "Open course");
       link.href = c.href;
@@ -312,6 +314,7 @@ export function mountDiagnosticQuiz(root) {
         const li = el("li");
         const div = el("div");
         div.append(el("h3", "", c.title),
+          el("p", "tier-badge", tierBadgeText(c.id)),
           el("p", "", `About ${c.estimatedMinutes} min · ${c.discipline}. Why this one: ${c.rationale}.`));
         const link = el("a", "", "Open course");
         link.href = c.href;

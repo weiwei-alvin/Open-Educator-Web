@@ -53,6 +53,8 @@ p{margin:0 0 var(--oew-space-4)}
 .explainer-grid{margin-top:var(--oew-space-5)}
 .explainer-card{border-top:3px solid var(--oew-action)}
 .origin-badge{display:inline-block;font-size:var(--oew-text-caption);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--oew-link);background:var(--oew-surface-quiet);padding:.2rem .65rem;border-radius:var(--oew-radius-pill);margin-bottom:var(--oew-space-3)}
+.tier-badge{display:inline-block;font-size:var(--oew-text-caption);font-weight:700;letter-spacing:.04em;color:var(--oew-link);background:var(--oew-surface-quiet);padding:.2rem .65rem;border-radius:var(--oew-radius-pill);margin:.35rem 0 0}
+.tier-legend{margin:var(--oew-space-5) 0}
 .hero-photo{margin:0}
 .hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:72% center;border-radius:var(--oew-radius-md)}
 /* choose your starting point — four purposes */
