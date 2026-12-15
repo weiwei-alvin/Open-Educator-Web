@@ -394,6 +394,23 @@ export const ZH = {
     "找不到那門課程。請從學院或圖書館選一門。",
   "The course could not be loaded. Please reload the page.": "課程無法載入。請重新整理頁面。",
   "Course navigation": "課程導覽", "← Previous course": "← 上一門課", "Next course →": "下一門課 →",
+  "Course contents": "課程目錄", "Course progress": "課程進度",
+  "Outcomes and essential question": "學習成果與核心問題",
+  "Enduring understandings": "持久理解", "Worked example": "範例示範",
+  "How the example works, step by step": "範例如何運作，一步一步看",
+  "Check yourself: recall before you look": "自我檢核：先回想，再對照",
+  "Your answer from memory": "憑記憶寫下的答案",
+  "Write from memory before you check…": "先憑記憶寫，再對照……",
+  "Check against the course": "與課程內容對照", "Hide the check": "收起對照",
+  "This is a self-check against the course text, not a score. Note what you missed, then revisit that unit.":
+    "這是與課程文字對照的自我檢核，不是分數。記下漏掉的部分，再回去看那個單元。",
+  "Reflection": "反思", "Your reflection (saved on this device)": "你的反思（存在這台裝置上）",
+  "What will you try in your next lesson, and what evidence will you collect?":
+    "下一堂課你想試什麼？你會收集什麼證據？",
+  "Reflection saved on this device.": "反思已存在這台裝置上。",
+  "Mark this unit complete": "標記這個單元完成",
+  "Unit navigation": "單元導覽", "← Previous unit": "← 上一個單元", "Next unit →": "下一個單元 →",
+  "See it in My Growth": "在「我的成長」查看", "Course complete.": "課程完成。",
   "Start here: check your prior knowledge": "從這裡開始：檢查你的先備知識",
   "Learning outcomes": "學習成果", "What you will be able to do": "你將能夠做到的事",
   "Key concepts": "關鍵概念", "Core concepts": "核心概念", "Teaching case": "教學案例",
@@ -920,6 +937,10 @@ export const ZH_PATTERNS = [
   [/^The service answered HTTP (\d+)\. The key may still work; you can save and try\.$/,
     "服務回應 HTTP $1。金鑰可能仍可使用；你可以先儲存再試。"],
   [/^Service: (.+) · Model: (.+)$/, (m) => `服務：${translateText(m[1])} · 模型：${m[2]}`],
+  [/^Unit (\d+) of (\d+)$/, "第 $1／$2 單元"],
+  [/^(\d+) of (\d+) units done\.$/, "已完成 $1／$2 個單元。"],
+  [/^← Previous unit: (.+)$/, (m) => `← 上一個單元：${translateText(m[1])}`],
+  [/^Next unit: (.+) →$/, (m) => `下一個單元：${translateText(m[1])} →`],
 ];
 
 export function translateText(text) {
