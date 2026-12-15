@@ -77,3 +77,27 @@ test("translateTree rewrites text, placeholders, and prefilled values only", () 
   assert.equal(input.value, "teacher typed this");
   assert.equal(search.placeholder, "搜尋課程");
 });
+
+test("no bilingual side-by-side titles: pages are English source, dictionary gives one zh title", async () => {
+  for (const page of PAGES)
+    assert.doesNotMatch(await read(page), /[\u4e00-\u9fff]/, `${page} has no hard-coded Chinese`);
+  const knowledge = await read("knowledge.html");
+  assert.ok(!knowledge.includes('class="area-head"><h3>Foundations of Education</h3><p'),
+    "area head has no duplicate subtitle");
+  for (const en of ["Foundations of Education", "Educational Foundations", "Structured",
+    "Competency-based", "Just-in-time", "Project-based", "Self-directed inquiry", "Collaborative"])
+    assert.ok(ZH[en], `dictionary covers ${en}`);
+  assert.notEqual(ZH["Foundations of Education"], ZH["Educational Foundations"],
+    "area and discipline zh titles differ, no repeated Chinese");
+  const kg = await read("knowledge-graph-ui.js");
+  assert.ok(!kg.includes("titleZh} · ${esc(n.titleEn"), "graph list shows one language");
+});
+
+test("nav current-page underline survives clean URLs", async () => {
+  const nav = await read("nav.js");
+  const norm = new Function(`${nav.match(/const norm = [^;]+;/)[0]} return norm;`)();
+  assert.equal(norm("/academy"), norm("academy.html"));
+  assert.equal(norm("/"), norm("index.html"));
+  assert.equal(norm("/index.html"), norm("index.html"));
+  assert.notEqual(norm("/growth"), norm("academy.html"));
+});

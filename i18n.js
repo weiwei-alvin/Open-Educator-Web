@@ -87,7 +87,7 @@ export const ZH = {
   "The professional knowledge behind the courses, grouped in five areas. Explore a discipline's concepts in the knowledge graph, or open its short courses in the Academy.":
     "課程背後的專業知識，分為五大領域。在知識圖譜中探索某學科的概念，或到學院開啟它的短課程。",
   "Explore related concepts": "探索相關概念", "See related short courses": "看相關短課程",
-  "Foundations of Education": "教育基礎", "Language Education Specialization": "語言教育專精",
+  "Foundations of Education": "教育基礎", "Educational Foundations": "教育學基礎", "Language Education Specialization": "語言教育專精",
   "Curriculum and Instruction": "課程與教學", "Classroom and Educational Practice": "課室與教育實踐",
   "Teacher Professionalism and Educational Governance": "教師專業與教育治理",
   "Educational Psychology": "教育心理學", "Learning Sciences": "學習科學",
@@ -126,14 +126,14 @@ export const ZH = {
   "Design a unit, material, or assessment and learn by making it.": "設計一個單元、教材或評量，在實作中學習。",
   "Open the Studio task": "開啟設計工作室任務",
   "Pick a concept and trace how it connects across disciplines.": "挑一個概念，追蹤它如何跨學科相連。",
-  "Start without AI · 自主探究": "不用 AI 開始 · 自主探究",
+  "Start without AI": "不用 AI 開始",
   "Get another viewpoint on your challenge before you decide.": "在做決定前，先取得另一個觀點看你的挑戰。",
   "Ask for a peer viewpoint": "請求同儕觀點",
   "Start from what you recognise": "從你認得出的情境開始",
   "Pick the sentence closest to your classroom. Each one leads to a course, a short check, or a growth cycle — no need to know the theory names first. See":
     "挑最接近你課堂的那句話。每一句都會通往一門課程、一個短檢測或一個成長循環——不需要先知道理論名稱。見",
   "Assessment": "評量", "the two-minute check": "兩分鐘自我檢測",
-  "自主探究 · My classroom, without AI": "自主探究 · 我的課堂，不用 AI",
+  "My classroom, without AI": "我的課堂，不用 AI",
   "Use anonymous group observations only. No messages are sent to an AI or peer.":
     "只使用去識別化的整體觀察。不會傳送任何訊息給 AI 或同儕。",
   "Try an example case": "試試範例個案", "— no API key required": "— 免 API 金鑰",

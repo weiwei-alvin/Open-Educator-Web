@@ -15,8 +15,11 @@ if (menuBtn && siteNav) {
     }
   });
 }
-const page = location.pathname.split("/").pop() || "index.html";
+// Cloudflare Pages serves clean URLs (/academy) while hrefs keep .html;
+// normalize both sides so the current-page underline survives either form.
+const norm = (p) => (p.split("/").pop() || "index").replace(/\.html$/, "") || "index";
+const page = norm(location.pathname);
 for (const a of document.querySelectorAll("#siteNav a")) {
-  if (a.getAttribute("href") === page) a.setAttribute("aria-current", "page");
+  if (norm(a.getAttribute("href") || "") === page) a.setAttribute("aria-current", "page");
   else a.removeAttribute("aria-current");
 }
