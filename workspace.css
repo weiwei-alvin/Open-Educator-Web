@@ -88,3 +88,21 @@
 .trust-guard-pass{border-left:3px solid var(--oew-success);background:var(--oew-success-fill);padding:.65rem .9rem;border-radius:var(--oew-radius-sm);margin-top:var(--oew-space-3)}
 .trust-guard-fail{border-left:3px solid var(--oew-error);background:var(--oew-error-fill);padding:.65rem .9rem;border-radius:var(--oew-radius-sm);margin-top:var(--oew-space-3)}
 @media(max-width:760px){.trust-origin-grid{grid-template-columns:1fr}}
+
+.oew-experiment-field { margin-block: 0.85rem; }
+.oew-experiment-field textarea { display: block; width: 100%; box-sizing: border-box; }
+.oew-experiment-print-value { display: none; }
+@media print {
+  body:has(.oew-experiment-page) *:not(.oew-experiment-page, .oew-experiment-page *):not(:has(.oew-experiment-page)),
+  .oew-experiment-page .oew-exp-controls,
+  .oew-experiment-page textarea { display: none !important; }
+  body:has(.oew-experiment-page) *:has(.oew-experiment-page) {
+    position: static !important; display: block !important; width: auto !important;
+    margin: 0 !important; padding: 0 !important; overflow: visible !important;
+  }
+  .oew-experiment-page { color: black !important; background: white !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  .oew-experiment-page h2 { font-size: 17pt; margin: 0 0 12pt; }
+  .oew-experiment-page .oew-experiment-field { break-inside: avoid; margin: 0 0 8pt; }
+  .oew-experiment-page .lm-field-label { color: black !important; font-size: 11pt; font-weight: 700; }
+  .oew-experiment-print-value { display: block; color: black; white-space: pre-wrap; overflow-wrap: anywhere; margin: 2pt 0 0; font-size: 10pt; line-height: 1.35; }
+}

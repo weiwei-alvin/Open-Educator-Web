@@ -6,6 +6,7 @@ import { buildPeerPayloadPreview, validatePeerResponse } from "./peer-consent.js
 import { PEER } from "./peer-transport.js";
 import { createPeerViewpoint } from "./peer/peer.js";
 import { downloadText, el } from "./local-store.js";
+import { experimentPrefill, renderExperimentDesigner, requestExperimentSuggestion } from "./experiment-designer.js";
 
 export const DEFAULT_PEER_URL = PEER;
 export const PEER_PURPOSE_TEXT =
@@ -744,6 +745,10 @@ export function mountLearningMap(root, {
   submitBtn = null,
   presetButtons = null,
   inspectorRoot = null,
+  makeExperimentSuggestion = async (input, signal) => {
+    const { AssistantMount } = await import("./site.js");
+    return requestExperimentSuggestion(AssistantMount.engine, input, signal);
+  },
 } = {}) {
   if (!root) return null;
 
@@ -754,6 +759,9 @@ export function mountLearningMap(root, {
 
   let state = null;
   let busy = false;
+  let experimentDraft = null;
+  let experimentOpen = false;
+  let experimentEntry = null;
 
   const flowContainer = el("div", "learning-map-flow");
   root.replaceChildren(flowContainer);
@@ -767,6 +775,9 @@ export function mountLearningMap(root, {
     : null;
 
   function startFlow(rawText, presetId = null) {
+    experimentDraft?.request?.abort();
+    experimentOpen = false;
+    experimentDraft = null;
     state = createLearningMapState(rawText, presetId);
     if (inputEl && !String(inputEl.value || "").trim()) {
       inputEl.value = state.bottleneck;
@@ -975,6 +986,8 @@ export function mountLearningMap(root, {
           fetchImpl,
         });
         state.result = result;
+        experimentDraft?.request?.abort();
+        experimentDraft = null;
         state.step = 3;
       } catch (err) {
         state.error = err instanceof Error ? err.message : String(err);
@@ -1038,6 +1051,16 @@ export function mountLearningMap(root, {
       el("p", "lm-transfer-check", `No-AI Transfer Check: ${experiment.noAiTransferCheck}`),
     );
 
+    const openExperiment = el("button", "btn btn-primary", "Open experiment designer · 設計下一堂課");
+    openExperiment.type = "button";
+    openExperiment.addEventListener("click", () => {
+      experimentDraft ||= { values: experimentPrefill(state), challenge: state.bottleneck, edited: new Set() };
+      experimentOpen = true;
+      render();
+    });
+    card3.append(openExperiment);
+    experimentEntry = openExperiment;
+
     grid.append(card1, card2, card3);
     section.append(grid);
 
@@ -1069,6 +1092,21 @@ export function mountLearningMap(root, {
   function render() {
     flowContainer.replaceChildren();
     if (!state) return;
+    if (experimentOpen && experimentDraft) {
+      const view = renderExperimentDesigner(experimentDraft, {
+        download,
+        byok: detectByokKey(storage),
+        makeSuggestion: makeExperimentSuggestion,
+        back: () => {
+          experimentOpen = false;
+          render();
+          experimentEntry?.focus?.();
+        },
+      });
+      flowContainer.append(view.section);
+      view.heading.focus?.();
+      return;
+    }
     flowContainer.append(renderStepBar());
     if (state.step === 1) flowContainer.append(renderStep1());
     else if (state.step === 2) flowContainer.append(renderStep2());
