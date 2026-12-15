@@ -256,3 +256,6 @@ C 書籍組（同模型）：原 216 中 71 列。BLOCKED 31、UNKNOWN_AFTER_VER
 
 ### 2026-12-15 · LIC-003-09
 原 177 列分組檢查（同 Ollama 模型）：BLOCKED 100、UNKNOWN_AFTER_VERIFICATION 72、PUBLIC_DOMAIN_VERIFIED 2（限美國）、LIMITED 1、OPEN 1、RESTRICTED 1。既有欄位未覆蓋。全 HOLD；下一步 14 抽樣複驗。
+
+### 2026-12-15 · LIC-003-11
+相容矩陣（Ollama deepseek-v4.1-flash:1214 三組，依 Python 重取的官方條款片段）：12 情境×13 用途＝156 格。HUMAN_REVIEW_REQUIRED 75、CONDITIONAL 64、NOT_ALLOWED 8、ALLOWED 9（僅書目/原創摘要）。程式降級：引文不符 11、無引文 49；署名類改 CONDITIONAL；AI/RAG 一律人工判斷；OECD 條款頁 403。先前非指定模型草稿已隔離不採用。非法律意見。
