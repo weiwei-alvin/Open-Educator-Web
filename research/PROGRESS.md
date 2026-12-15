@@ -253,3 +253,6 @@ C 書籍組（同模型）：原 216 中 71 列。BLOCKED 31、UNKNOWN_AFTER_VER
 
 ### 2026-12-15 · LIC-003-08
 前輪 41 列由獨立審查者重取（實際模型 GPT-6.3-Astra，非 Opus、非分類 Worker）：OPEN 10、LIMITED 11、RESTRICTED 1、BLOCKED 19。發現一筆更正啟事被當原文證據、一筆版號未證、四筆 CEFR 樣章非指定檔。全 HOLD；條款未改寫。
+
+### 2026-12-15 · LIC-003-09
+原 177 列分組檢查（同 Ollama 模型）：BLOCKED 100、UNKNOWN_AFTER_VERIFICATION 72、PUBLIC_DOMAIN_VERIFIED 2（限美國）、LIMITED 1、OPEN 1、RESTRICTED 1。既有欄位未覆蓋。全 HOLD；下一步 14 抽樣複驗。
