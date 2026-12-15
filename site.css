@@ -230,3 +230,7 @@ input[type="search"],input[type="text"],select,textarea{width:100%;font:inherit;
 .ai-model-row input[type="radio"]{width:20px;height:20px;accent-color:var(--oew-action);vertical-align:-4px}
 .ai-save-row{margin:var(--oew-space-4) 0 var(--oew-space-2)}
 @media(max-width:900px){.ai-service-grid{grid-template-columns:1fr}}
+
+.lm-spinner{width:2rem;height:2rem;margin:var(--oew-space-4) 0 var(--oew-space-2);border-radius:50%;border:3px solid var(--oew-surface-quiet);border-top-color:var(--oew-link);animation:lm-spin .9s linear infinite}
+@keyframes lm-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lm-spinner{animation:none}}

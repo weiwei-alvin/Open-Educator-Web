@@ -36,6 +36,9 @@ test("Chinese keyword routing hits distinct trees, never the grammar default", (
   const cases = [
     ["學生不開口，口說練習全班沉默", "speaking"],
     ["文法考試很好但寫作寫不出句子", "grammar"],
+    ["我的學生背不起來單字", "grammar"],
+    ["學生詞彙記不住，背誦完就忘記單字", "grammar"],
+    ["My students cannot memorize vocabulary", "grammar"],
     ["我批改作業寫很多評語，學生只看分數不訂正", "feedback"],
     ["備課花太多時間，教案教材一直重做", "lesson-prep"],
     ["班上程度落差大，有人跟不上有人覺得太簡單", "level-gap"],
@@ -51,7 +54,7 @@ test("Chinese keyword routing hits distinct trees, never the grammar default", (
     assert.match(routed.routingLabel, /no AI called/i);
     seen.add(routed.preset.hypotheses[0].id);
   }
-  assert.equal(seen.size, cases.length, "different inputs give different diagnoses");
+  assert.equal(seen.size, new Set(cases.map((c) => c[1])).size, "different trees give different diagnoses");
   const unmatched = routeBottleneck("家長每天傳訊息問進度，我回覆花很多時間");
   assert.equal(unmatched.presetId, null);
   assert.equal(unmatched.routingMode, "unmatched");

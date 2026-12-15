@@ -1,5 +1,13 @@
 # Engineering progress
 
+## 2026-12-15 — Vocabulary keywords, AI wait indicator, preset i18n completion
+
+- User test: "我的學生背不起來單字" missed every keyword tree and waited on free AI. Vocabulary/memorization keywords (單字/詞彙/背誦/記不住 and English equivalents) now route locally to the grammar tree — instant, no AI called.
+- Unmatched input now shows a spinner plus a live progress line ("Thinking… usually about 10 seconds. (Ns)", bilingual) instead of a static card.
+- Free-AI latency: output caps shortened (max_tokens 700, tighter character ranges); measured live diagnosis 9.2s. A faster-MoE-first model order was tried and reverted — it returned schema-invalid output and the fallback chain cost ~34s; Mistral stays first with the reason recorded in `workers/oew-free-ai/worker.js`, redeployed.
+- Preset-case i18n: all 101 display strings from the seven prewritten trees plus the generic tree, and the step labels (Teacher Diagnosis / Consent Card / 60-Second Learning Map), entered the zh dictionary — verified zero missing display strings, so each language shows one language only.
+- Verification: `node --test "tests/*.test.mjs"` (222 passed, 0 skipped); pinned `c664b0f` build-networks main and peer PASS 0 errors. `research/` untouched.
+
 ## 2026-12-15 — Course quality tier labels (Verified / Peer-tested / Community)
 
 - Open co-creation governance written into the site: three tiers defined in `course-tiers.js` — Verified (editor-reviewed for accuracy, sources, license), Peer-tested (classroom evidence reported by other teachers), Community (contributed or drafted, not yet reviewed). Academy featured cards, finder and quiz results, and the course player show a bilingual tier badge; Academy carries a "How to read the course labels" legend; About gains an "Open co-creation, honest labels" section (contribution template with required goals/sources/license, report-and-takedown, version history, promotion only through review or evidence).

@@ -67,6 +67,8 @@ export const PRESETS = {
       "tense", "verb", "sentence", "transfer", "accuracy",
       "\u6587\u6cd5", "\u5beb\u4f5c", "\u4f5c\u6587", "\u5beb\u4e0d\u51fa",
       "\u53e5\u5b50", "\u6642\u614b", "\u9078\u64c7\u984c",
+      "vocabulary", "vocab", "memorize", "memorise", "forget words", "word retention",
+      "\u55ae\u5b57", "\u8a5e\u5f59", "\u5b57\u5f59", "\u751f\u5b57", "\u80cc\u55ae\u5b57", "\u80cc\u4e0d\u8d77\u4f86", "\u80cc\u8aa6", "\u8a18\u4e0d\u4f4f", "\u5fd8\u8a18\u55ae\u5b57", "\u55ae\u5b57\u91cf",
     ],
     experiment: {
       title: "Guided sentence-combining with a removable writing frame",
@@ -1174,14 +1176,28 @@ export function mountLearningMap(root, {
     const controller = new AbortController();
     diagnosisRequest = controller;
     const loading = el("section", "workspace-card lm-step-card");
+    const spinner = el("div", "lm-spinner");
+    spinner.setAttribute("role", "status");
+    spinner.setAttribute("aria-label", "Thinking");
+    const progressLine = el("p", "small muted lm-progress-line",
+      "Thinking… usually about 10 seconds. (0s)");
     loading.append(
       el("p", "workspace-eyebrow", "Diagnosing your bottleneck"),
       el("h2", "", "No prewritten pattern matched — generating a diagnosis for your exact input…"),
       el("p", "lm-bottleneck-box", `"${routed.bottleneck}"`),
+      spinner,
+      progressLine,
       el("p", "small muted", detectByokKey(storage)
         ? "Asking your configured AI first; the free AI is the fallback."
         : "Asking the free AI (Cloudflare Workers AI). Only this bottleneck text is sent; no names or keys."),
     );
+    const startedAt = Date.now();
+    const progressTimer = setInterval(() => {
+      const secs = Math.round((Date.now() - startedAt) / 1000);
+      progressLine.textContent = secs < 10
+        ? `Thinking… usually about 10 seconds. (${secs}s)`
+        : `Still thinking… (${secs}s)`;
+    }, 1000);
     flowContainer.replaceChildren(loading);
     flowContainer.scrollIntoView?.({ behavior: "smooth", block: "start" });
     const timeout = setTimeout(() => controller.abort("timeout"), 45000);
@@ -1190,6 +1206,7 @@ export function mountLearningMap(root, {
         fetchImpl, storage, freeAiUrl, byokDiagnose, signal: controller.signal,
       });
     } finally {
+      clearInterval(progressTimer);
       clearTimeout(timeout);
       if (diagnosisRequest === controller) diagnosisRequest = null;
     }

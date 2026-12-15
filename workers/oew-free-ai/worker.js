@@ -5,6 +5,9 @@
 // IP, caps input size, rejects identifier-like text, and asks Workers AI for
 // a bounded JSON diagnosis. No input is stored or logged here.
 export const ALLOWED_ORIGIN = "https://open-educator-web.pages.dev";
+// Mistral first: measured live 2026-12-15, the MoE model returned
+// schema-invalid output and the fallback chain cost ~34s total, while
+// Mistral alone answers in ~11s. Keep output tokens capped for latency.
 export const MODELS = [
   "@cf/mistralai/mistral-small-3.1-24b-instruct",
   "@cf/google/gemma-4-26b-a4b-it",
@@ -34,7 +37,7 @@ const SYSTEM_PROMPT = [
   "Each hypothesis is a testable possible cause of THIS bottleneck, quoting or naming its specifics.",
   "testMethod is one small observation the teacher can make next lesson.",
   "The experiment is one small change for the next lesson; noAiTransferCheck verifies transfer later without AI.",
-  "Never invent student names, scores, schools, or outcomes. Write full sentences: each statement 40-140 characters, each testMethod and step 25-120 characters, alternativeViewpoint and practice.description 60-220 characters. Short fragments are rejected.",
+  "Never invent student names, scores, schools, or outcomes. Write full sentences: each statement 40-90 characters, each testMethod and step 25-70 characters, alternativeViewpoint and practice.description 50-120 characters. Short fragments are rejected.",
 ].join(" ");
 
 function corsHeaders(origin) {
@@ -183,7 +186,7 @@ export async function handleRequest(request, env) {
           { role: "system", content: SYSTEM_PROMPT },
           { role: "user", content: JSON.stringify({ bottleneck }) },
         ],
-        max_tokens: 1600,
+        max_tokens: 700,
         temperature: 0.4,
       });
       const diagnosis = parseDiagnosis(result);
