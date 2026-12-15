@@ -247,3 +247,6 @@ A 學術組（Ollama deepseek-v4.1-flash:1214）：原 216 未知中 118 列。B
 
 ### 2026-12-15 · LIC-003-06
 B 機構組（同模型）：原 216 中 27 列。BLOCKED 11、UNKNOWN_AFTER_VERIFICATION 16、確認 0。網站政策未當作文件授權。全 HOLD；下一步取文件版權頁。
+
+### 2026-12-15 · LIC-003-07
+C 書籍組（同模型）：原 216 中 71 列。BLOCKED 31、UNKNOWN_AFTER_VERIFICATION 40、確認 0。未以查無結果推定保留權利。全 HOLD；下一步查版權頁。
