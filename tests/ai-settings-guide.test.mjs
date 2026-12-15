@@ -12,8 +12,8 @@ test("settings page carries the guided three-step setup", async () => {
   const page = await read("settings.html");
   for (const marker of [
     'id="ai-guide"', "Step 1 · Choose an AI service", "Step 2 · Paste your API key",
-    "Step 3 · Choose a model", 'value="otari"', 'value="openrouter"', 'value="custom"',
-    "https://otari.ai/dashboard#/keys", "https://openrouter.ai/settings/keys",
+    "Step 3 · Choose a model", 'value="otari"', 'value="openrouter"', 'value="ollama"', 'value="custom"',
+    "https://otari.ai/dashboard#/keys", "https://openrouter.ai/settings/keys", "https://ollama.com/settings/keys",
     'id="ai-key"', 'id="ai-key-toggle"', 'id="ai-test"', 'id="ai-save"',
     "sessionStorage", 'src="ai-settings-guide.js"',
   ]) assert.ok(page.includes(marker), `settings.html has ${marker}`);
@@ -27,9 +27,12 @@ test("service routing: defaults, EU key, custom address", () => {
   assert.equal(routerFor("otari", "otk_abc"), "https://api.otari.ai/api/v1");
   assert.equal(routerFor("otari", "otk_v1_eu_abc"), "https://eu.api.otari.ai/api/v1");
   assert.equal(routerFor("openrouter", "sk-or-abc"), "https://openrouter.ai/api/v1");
+  assert.equal(routerFor("ollama", "k"), "https://oew-ollama-proxy.alvinthisis.workers.dev/v1");
+  assert.equal(SERVICES.find((x) => x.id === "ollama").model, "gpt-oss:120b");
   assert.equal(routerFor("custom", "k", "https://example.com/v1/"), "https://example.com/v1");
   assert.equal(serviceForRouter("https://eu.api.otari.ai/api/v1").id, "otari");
   assert.equal(serviceForRouter("https://openrouter.ai/api/v1").id, "openrouter");
+  assert.equal(serviceForRouter("https://oew-ollama-proxy.alvinthisis.workers.dev/v1").id, "ollama");
   assert.equal(serviceForRouter("https://example.com/v1").id, "custom");
   assert.ok(isUsableRouter("https://api.otari.ai/api/v1"));
   assert.ok(isUsableRouter("http://localhost:11434/v1"));

@@ -28,6 +28,13 @@ export const SERVICES = [
     model: "google/gemma-4-31b-it:free",
     keyUrl: "https://openrouter.ai/settings/keys",
   },
+  {
+    id: "ollama",
+    name: "Ollama Cloud",
+    router: "https://oew-ollama-proxy.alvinthisis.workers.dev/v1",
+    model: "gpt-oss:120b",
+    keyUrl: "https://ollama.com/settings/keys",
+  },
   { id: "custom", name: "Custom service", router: "", model: "", keyUrl: "" },
 ];
 
