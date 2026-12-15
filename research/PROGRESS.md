@@ -226,3 +226,6 @@ node "$S/check_partner.mjs" https://open-educator-peer.pages.dev/open_educator_p
 
 ### 2026-12-15 · LIC-003-01
 對帳完成，基底 96ef6ad。21 科 434 列／393 canonical ID／428 暫定版本指紋（非確定版次），缺漏 257＝29＋12 線索及 216 未知，另 177 待核。R2 內部 18 科與主表逐 ID 對齊；第 12 科 3 列有日期／核查層級或網址差異，保留雙方。內部 inventory、diff、subjects、hashes；下一步確認模型，全批 HOLD。
+
+### 2026-12-15 · LIC-003-02
+Ollama Cloud deepseek-v4.1-flash:1214 實測 JSON 及 A/B/C 平行前測 3/3 成功（首輪發生截斷後縮短輸出重測）。內部 probe 與 preflight 留有供應商回覆。非正式來源判定。下一步建置擷取工具與獨立盲測，未放行。
