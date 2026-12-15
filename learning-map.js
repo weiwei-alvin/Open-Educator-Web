@@ -1550,7 +1550,7 @@ export function mountLearningMap(root, {
         ["Purpose", "Read public course information; prepare an example suggestion locally."],
         ["Your problem", summary.challenge], ["Classroom observation", summary.aggregateEvidence],
         ["Your possible cause", summary.confirmedHypothesis], ["Teaching setting", summary.teachingSetting],
-        ["Learner context", summary.learnerContext], ["Focus skills", summary.priorityCompetencyIds?.join(", ")]
+        ["Learner context", summary.learnerContext], ["Focus skills", summary.priorityCompetencyIds?.map(tr).join(lang === "zh-Hant" ? "、" : ", ")]
       ]) if (value) { const row = el("li"); row.append(el("strong", "", label), el("span", "", ": " + tr(value))); list.append(row); }
       const details = el("details", "advanced-check");
       details.append(el("summary", "", "Technical JSON (optional)"), el("pre", "peer-preview", preview.previewText));

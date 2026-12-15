@@ -110,5 +110,9 @@ test("browser locale and all 56 short-course core headings have Traditional Chin
   for (const h of headings) assert.ok(ZH[h] && /[\u4e00-\u9fff]/.test(translateText(h)), h);
   assert.equal(translateText("Example only — not your classroom data."),"示範數據，不是你的班級。");
   assert.equal(translateText("Privacy check: passed. Your data has not been sent."),"隱私檢查：通過，你的資料沒有送出");
+  assert.equal(translateText("Continue →"), "繼續 →");
+  assert.equal(translateText("group"), "團體課堂");
+  assert.match(translateText("Focus skills: d03-learning-sciences.memory-retrieval"), /^重點教學能力：[^a-z]+$/);
+  assert.match(translateText(data.modules[1].title), /看見沉默背後的學習者/);
   assert.match(translateText("Next unit: Evidence before activities →"), /下一單元：先想證據/);
 });
