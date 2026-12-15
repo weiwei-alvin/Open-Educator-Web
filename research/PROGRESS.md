@@ -235,3 +235,6 @@ Ollama Cloud deepseek-v4.1-flash:1214 實測 JSON 及 A/B/C 平行前測 3/3 成
 
 ### 2026-12-15 · LIC-003-10
 追溯初查（NEEDS REVIEW）：809 檔，12,241 組檔案／來源關聯線索。434 列皆有主張，331 連概念、325 連能力、291 同時連到課程；間接關聯非重製證明。私有 trace、usage、assets，無原件比對者 UNKNOWN_USAGE。下一步逐件核用途。
+
+### 2026-12-15 · LIC-003-12
+暴露盤點：主站研究 CSV 與基底 SHA256 一致；peer 同路徑實為首頁。GitHub Pages 未啟用，Release、Actions 產物列舉均 0。809 檔保守隔離 448、內部 361、候選 0；非法律裁決。私有 policies、assets、空白名單；歷史與外部副本未全驗。下一步見 HANDOFF，未改部署。
