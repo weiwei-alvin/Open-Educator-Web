@@ -197,3 +197,8 @@ input[type="search"],input[type="text"],select,textarea{width:100%;font:inherit;
 body[data-view="workspace"] .site-header{border-bottom:2px solid var(--oew-accent)}
 .advanced-check,.assistant-settings{margin-top:var(--oew-space-5);border:1px solid var(--oew-border);border-radius:var(--oew-radius-md);padding:var(--oew-space-4) var(--oew-space-5);background:var(--oew-surface)}
 .advanced-check summary,.assistant-settings summary{cursor:pointer;font-weight:700;color:var(--oew-link);min-height:var(--oew-target-min);display:flex;align-items:center}
+
+.academy-disciplines{margin-top:var(--oew-space-6)}
+.academy-disciplines>summary{cursor:pointer;font-weight:600;padding:var(--oew-space-3) 0}
+.finder-results:empty{display:none}
+

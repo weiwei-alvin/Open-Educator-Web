@@ -197,6 +197,12 @@ function el(tag, className, text) {
   return node;
 }
 
+// Academy stays short by default: featured courses only, until the
+// teacher searches, filters, or explicitly browses the full catalog.
+export function finderShowsCatalog({ query = "", discipline = "", skill = "", maxMinutes = 0, browseAll = false } = {}) {
+  return Boolean(browseAll || query.trim() || discipline || skill || Number(maxMinutes));
+}
+
 export function mountCourseFinder(root) {
   if (!root) return;
   root.replaceChildren();
@@ -219,14 +225,28 @@ export function mountCourseFinder(root) {
   }
   const results = el("ul", "rows finder-results");
   const count = el("p", "muted small"); count.setAttribute("role", "status");
+  let browseAll = false;
+  const browse = el("button", "btn", "Browse all courses"); browse.type = "button";
+  browse.setAttribute("aria-expanded", "false");
+  browse.addEventListener("click", () => { browseAll = !browseAll; render(); });
   function render() {
+    browse.textContent = browseAll ? "Show featured only" : "Browse all courses";
+    browse.setAttribute("aria-expanded", String(browseAll));
+    if (!finderShowsCatalog({
+      query: search.value, discipline: discipline.value,
+      skill: skill.value, maxMinutes: Number(time.value), browseAll,
+    })) {
+      count.textContent = `Featured courses are shown above. Search or filter to explore all ${CATALOG.length} courses.`;
+      results.replaceChildren();
+      return;
+    }
     const found = filterCourses({
       query: search.value, discipline: discipline.value,
       skill: skill.value, maxMinutes: Number(time.value),
     });
     count.textContent = found.length
       ? `${found.length} course${found.length === 1 ? "" : "s"} found.`
-      : "No course matches yet. Try a broader search, or browse the Academy topics below.";
+      : "No course matches yet. Try a broader search or filter.";
     results.replaceChildren(...found.map((c) => {
       const li = el("li");
       const div = el("div");
@@ -242,7 +262,7 @@ export function mountCourseFinder(root) {
     control.addEventListener("input", render);
     control.addEventListener("change", render);
   }
-  root.append(form, count, results);
+  root.append(form, count, browse, results);
   render();
 }
 

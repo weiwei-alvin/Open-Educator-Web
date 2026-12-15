@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { CATALOG, DISCIPLINES, FEATURED_COURSES, QUIZ, SKILLS, filterCourses, recommend } from "../course-finder.js";
+import { CATALOG, DISCIPLINES, FEATURED_COURSES, QUIZ, SKILLS, filterCourses, finderShowsCatalog, recommend } from "../course-finder.js";
 import { APPROVED_COURSES, buildApprovedCatalog } from "../approved-course-catalog.js";
 
 test("shared approved catalog has the exact canonical ID set", async () => {
@@ -79,6 +79,15 @@ test("featured courses catalog and Academy finder/quiz separation", async () => 
   const academy = page.slice(page.indexOf('id="academy"'), page.indexOf('id="diagnostic"'));
   assert.ok(academy.includes('id="find"') && academy.includes('id="course-finder"'));
   assert.ok(!academy.includes('id="diagnostic-quiz"'), "quiz is a standalone diagnostic flow");
+  // Academy stays short: featured four by default, full catalog behind
+  // search/filter/Browse all, 21 disciplines collapsed in a details.
+  for (const c of FEATURED_COURSES) assert.ok(academy.includes(`#course=${c.id}`), c.id);
+  assert.ok(academy.includes('class="rows featured-courses"'));
+  assert.ok(academy.includes('<details class="academy-disciplines">'));
+  assert.equal(finderShowsCatalog({}), false, "catalog hidden by default");
+  assert.equal(finderShowsCatalog({ browseAll: true }), true);
+  assert.equal(finderShowsCatalog({ query: "grammar" }), true);
+  assert.equal(finderShowsCatalog({ discipline: DISCIPLINES[0] }), true);
   const diagnostic = page.slice(page.indexOf('id="diagnostic"'), page.indexOf('id="course-reader"'));
   assert.ok(diagnostic.includes('id="quiz-heading"') && diagnostic.includes('id="diagnostic-quiz"'));
   const js = await readFile(new URL("../course-finder.js", import.meta.url), "utf8");
