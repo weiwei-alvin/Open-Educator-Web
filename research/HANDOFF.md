@@ -116,3 +116,8 @@ Last updated: 2026-12-12
 - 移除公開 repo 原始日誌：research/prompts/（agy-12.txt/.log、codex-b2.txt/.log）、research/governance/QA-001-agy-raw-output.md、research/pilot/PILOT-002-agy-raw-output.md（含本機路徑）。Git 歷史未清理。
 - key= 核對：兩份 CSV 為國家圖書館 PDF 下載連結參數、Knowledge-Nodes 為 module_key 欄位、GOV-002 為報告提及；無真實 API 金鑰。下載連結 key 已去敏為 REDACTED。
 - 未完成：257 筆未授權來源精選化（範圍大，待逐批處理）；官方 c664b0f 遷移未核准（主站 28、peer 7 項錯誤）。
+
+## 2026-12-15 授權補齊完成
+
+- 257 筆授權查證已套入 Master-Source-Register（查明 245、未確認 12 視同保留權利）。未確認 12 筆僅書目引用＋連結，不得轉載原文或圖表。
+- 後續公開釋出前仍須逐檔分離原創與第三方衍生內容；CC BY-SA 素材不得以 CC BY 重新授權。

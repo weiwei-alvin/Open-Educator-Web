@@ -223,3 +223,9 @@ node "$S/check_partner.mjs" https://open-educator-peer.pages.dev/open_educator_p
 
 - 228 列（214 個來源 ID）分三組 79／76／73。子代理回報有缺口，統籌另查登錄連結與書目。內部候選表新增 12 列條款，累計 41／257 列有權利聲明或線索，216 列仍 unknown。非全文核驗，未通過獨立複審。
 - 全批 HOLD。後續取得原版權利頁或排除於公開版，分開檢查全文、圖表及不同版本。未更動公開主表、網站或 Phase gate。
+
+## 2026-12-15 授權查證補齊（257 筆）
+
+- 257 筆授權缺漏全數查證並套入 Master-Source-Register：查明 245 筆（出版社保留權利 204、CC 36、政府/國際組織條款 5），仍未確認 12 筆視同保留權利、僅書目引用＋連結。每筆授權欄位附查證日期與依據連結。
+- 修正登錄錯誤：OEW-R-05-S029 DOI 更正為 10.52547/LRR.13.6.15；OEW-R-06-S014 出版者更正為 Erlbaum/Routledge；OEW-R-05-S011 作者 Kachru 已正確。
+- CEFR 相關來源為 Council of Europe 保留權利、非 CC，公開層不得整表轉載 descriptor。
