@@ -15,7 +15,7 @@ test("default is English: homepage main flow has no Chinese, every page loads i1
     assert.ok((await read(page)).includes('src="i18n.js"'), `${page} loads i18n`);
   const storage = new Map();
   const fake = { getItem: (k) => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v) };
-  assert.equal(getLang(fake), "en", "no stored choice means English");
+  assert.equal(getLang(fake, "en-US"), "en", "English browser fallback");
 });
 
 test("language choice persists in localStorage across pages", () => {
@@ -33,14 +33,14 @@ test("zh-Hant covers nav, main flow, consent card, three cards, experiment desig
   const cases = {
     "Home": "首頁", "Academy": "學院", "Knowledge": "知識庫", "My Growth": "我的成長",
     "AI Settings": "AI 設定",
-    "Build my free learning map": "建立我的免費學習地圖",
+    "Build my free learning map": "建立我的免費教學建議",
     "Stuck in class? Get a free, evidence-based learning map in 60 seconds.":
-      "課堂卡關了？60 秒取得一份免費、以證據為本的學習地圖。",
+      "課堂卡關了？60 秒取得一份免費、以證據為本的教學建議。",
     "Step 2 of 3 · Before anything is sent": "第 2／3 步 · 送出前先確認",
     "Yes, show my next steps": "好，給我下一步",
     "No, do not send": "不要送出",
     "Card 1 · Core Concept": "卡片 1 · 核心概念",
-    "Card 2 · Alternative Peer Viewpoint": "卡片 2 · 同儕替代觀點",
+    "Card 2 · Alternative Peer Viewpoint": "卡片 2 · 合作網站的另一種教學觀點",
     "Card 3 · Next-Lesson Experiment": "卡片 3 · 下一堂課實驗",
     "One Small Step Next Lesson | Experiment Design": "下一堂課的一小步｜實驗設計",
     "My Hypothesis": "我的假設", "After-Class Report": "課後紀錄",

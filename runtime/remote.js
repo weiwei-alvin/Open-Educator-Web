@@ -7,22 +7,25 @@
 export async function fetchManifest(originUrl) {
   const base = originUrl.replace(/\/$/, "");
   const url = `${base}/agent-manifest.json`;
-  const resp = await fetch(url);
+  const resp = await fetch(url, { redirect: "error", credentials: "omit" });
   if (!resp.ok) throw new Error(`manifest fetch ${resp.status} for ${url}`);
   const manifest = await resp.json();
   return { manifest, base, url };
 }
 
 export async function fetchText(url) {
-  const resp = await fetch(url);
+  const resp = await fetch(url, { redirect: "error", credentials: "omit" });
   if (!resp.ok) throw new Error(`fetch ${resp.status} for ${url}`);
   return resp.text();
 }
 
 // Resolve a relative path against an origin base.
 export function resolveUrl(base, path) {
-  if (/^https?:\/\//i.test(path)) return path;
-  return base.replace(/\/$/, "") + (path.startsWith("/") ? path : "/" + path);
+  const url = new URL(base.replace(/\/$/, "") + "/" + path.replace(/^\//, ""));
+  const target = /^https?:\/\//i.test(path) || path.startsWith("//") ? new URL(path, base) : url;
+  if (target.origin !== new URL(base).origin) throw new Error("Cross-origin published artifact refused; separate authorization is required.");
+  if (target.username || target.password) throw new Error("URL credentials are not allowed.");
+  return target.href;
 }
 
 // Caches compiled peer sessions and enforces cycle + depth limits across hops.

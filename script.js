@@ -390,6 +390,7 @@ export class App {
     },
 
     resetLearningState() {
+      try { globalThis.sessionStorage?.removeItem("oew-learning-input-v1"); } catch {}
       this.savedCycle = null;
       this.draft = null;
       this.liveDiagnosis = createLiveDiagnosisState();

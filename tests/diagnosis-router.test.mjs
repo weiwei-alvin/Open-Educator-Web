@@ -36,9 +36,9 @@ test("Chinese keyword routing hits distinct trees, never the grammar default", (
   const cases = [
     ["學生不開口，口說練習全班沉默", "speaking"],
     ["文法考試很好但寫作寫不出句子", "grammar"],
-    ["我的學生背不起來單字", "grammar"],
-    ["學生詞彙記不住，背誦完就忘記單字", "grammar"],
-    ["My students cannot memorize vocabulary", "grammar"],
+    ["我的學生背不起來單字", "vocabulary"],
+    ["學生詞彙記不住，背誦完就忘記單字", "vocabulary"],
+    ["My students cannot memorize vocabulary", "vocabulary"],
     ["我批改作業寫很多評語，學生只看分數不訂正", "feedback"],
     ["備課花太多時間，教案教材一直重做", "lesson-prep"],
     ["班上程度落差大，有人跟不上有人覺得太簡單", "level-gap"],
@@ -136,6 +136,9 @@ test("mount: unmatched input shows loading, then AI hypotheses and type picker",
       fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ diagnosis: syntheticDiagnosis }) }),
     });
     await app.startFlow(input.value, null);
+    assert.equal(app.getState(), null, "no model call until explicit consent");
+    root.querySelectorAll("button").find(b => b.textContent.includes("Allow once")).dispatch("click");
+    await new Promise(resolve => setTimeout(resolve, 10));
     assert.equal(app.getState().routingMode, "free-ai");
     const text = collectText(root);
     assert.ok(text.includes(input.value), "step 1 quotes the typed bottleneck");

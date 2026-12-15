@@ -54,7 +54,7 @@ export async function runByokSmoke({ apiKey, router, fetchImpl = globalThis.fetc
     network, manifest, actions, baseOrigin: SITE, displayOrigin: new URL(SITE).host,
     trace, isTop: true, frontMan: network.findFrontMan(), history: [],
     llm: new LlmClient({ baseUrl: provider.toString().replace(/\/$/, ""), apiKey, trace, mock: false, publisherFunded: false }),
-    confirmWebsiteActions: async () => { safety.confirmationAttempts++; return false; },
+    confirmWebsiteActions: async (items) => { safety.confirmationAttempts++; return items.length === 1 && items[0].action === "set_growth_cycle_draft"; },
     requestConsent: async () => { safety.peerConsentAttempts++; return "decline"; },
     composition: {
       remoteCalls: 0, peerCalls: new Map(), maxRemoteCalls: 4, maxCallsPerPeer: 1,

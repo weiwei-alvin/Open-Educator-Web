@@ -435,6 +435,9 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
     ),
   );
   const peerPreviewBox = element("pre", "peer-preview", "No payload previewed yet.");
+  const peerHumanPreview = element("div", "notice");
+  const peerTechnical = element("details", "advanced-check");
+  peerTechnical.append(element("summary", "", "Technical JSON (optional)"), peerPreviewBox);
   const peerResponseBox = element("div");
   const peerEdit = element("textarea");
   peerEdit.setAttribute("aria-label", "Edited peer viewpoint");
@@ -447,12 +450,23 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
         peerResponseBox.replaceChildren();
         peerEdit.value = "";
         peerPreviewBox.textContent = `Destination: ${preview.destination}\nPurpose: ${preview.purpose}\nExact payload:\n${preview.previewText}`;
+        const list = element("ul", "lm-evidence-list");
+        for (const [label, value] of [
+          ["Partner website", "Open Educator Peer"], ["Website address", preview.destination],
+          ["Purpose", preview.purpose], ["Your problem", preview.payload.summary.challenge],
+          ["Classroom observation", preview.payload.summary.aggregateEvidence],
+          ["Teaching setting", preview.payload.summary.teachingSetting], ["Learner context", preview.payload.summary.learnerContext],
+        ]) {
+          const li = element("li"); li.append(element("strong", "", label), element("span", "", ": " + value)); list.append(li);
+        }
+        peerHumanPreview.replaceChildren(element("p", "", "Privacy check: passed. Your data has not been sent."), list);
         say("Preview ready. Nothing has been sent; consent is still required.");
       } catch (error) {
         say(`Could not prepare the preview: ${error.message}`);
       }
     }),
     button("Consent and get the viewpoint", async () => {
+      peerHumanPreview.replaceChildren(element("p", "", "Contacting the partner website after your confirmation."));
       const result = await controller.executePeerCall(getGuidedState());
       if (!result.ok) {
         say(`${result.error} Your draft is preserved; preview again for a new attempt.`);
@@ -485,13 +499,14 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
       say(result.ok ? "Peer viewpoint ignored; your diagnosis is unchanged." : result.reason);
     }),
   );
-  peerCard.append(peerPreviewBox, peerActions, peerResponseBox, peerEdit);
+  peerCard.append(peerHumanPreview, peerTechnical, peerActions, peerResponseBox, peerEdit);
   root.append(peerCard);
 
   root.append(status);
   return { renderResources, say, reset() {
     liveChallenge.value = liveEvidence.value = liveOutput.value = peerEdit.value = "";
     peerPreviewBox.textContent = "No payload previewed yet.";
+    peerHumanPreview.replaceChildren();
     peerResponseBox.replaceChildren();
     persistenceCard.querySelector("p").textContent = "No saved cycle loaded.";
     renderResources();

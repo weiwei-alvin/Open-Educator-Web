@@ -110,7 +110,7 @@ test("consent preview uses buildPeerPayloadPreview with default peer URL, 14 mic
   assert.match(preview.purpose, /alternative diagnostic viewpoint/i);
   assert.equal(preview.payload.schemaVersion, "peer-viewpoint-request.v1");
   assert.equal(preview.payload.summary.teachingSetting, "group");
-  assert.match(preview.payload.summary.aggregateEvidence, /24 of 28/);
+  assert.match(preview.payload.summary.aggregateEvidence, /example data is not the teacher.s classroom data/);
   assert.match(preview.payload.summary.aggregateEvidence, /Teacher initial note: 28 students/);
   assert.equal(preview.previewText, JSON.stringify(preview.payload, null, 2));
 

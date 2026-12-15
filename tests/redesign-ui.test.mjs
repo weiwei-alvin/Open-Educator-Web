@@ -57,7 +57,7 @@ test("existing functionality anchors preserved on their pages", async () => {
     assert.ok(settings.includes(`data-ns-slot="${slot}"`), slot);
 });
 
-test("hero: 60-second learning map prompt, CTA, 3 preset chips, and scroll padding", async () => {
+test("hero: 60-second learning map prompt, CTA, 4 preset chips, and scroll padding", async () => {
   const page = await read("index.html");
   const hero = page.slice(page.indexOf('class="hero"'), page.indexOf('class="site-footer"'));
   for (const needle of [
@@ -67,12 +67,13 @@ test("hero: 60-second learning map prompt, CTA, 3 preset chips, and scroll paddi
     "Build my free learning map",
     "They pass the grammar test, but can't use it in writing",
     "Free · no sign-up needed",
+    "My students cannot remember vocabulary",
     "My students won't speak in pair work",
     "My feedback changes nothing",
     'id="learning-map-app"',
     'id="privacy-line"',
   ]) assert.ok(hero.includes(needle), needle);
-  assert.equal((hero.match(/data-preset-id="/g) || []).length, 3, "three preset chips");
+  assert.equal((hero.match(/data-preset-id="/g) || []).length, 4, "four preset chips");
   const css = await read("site.css");
   assert.match(css, /scroll-padding-top:112px/);
   assert.match(css, /scroll-margin-top:112px/);

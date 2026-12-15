@@ -83,7 +83,7 @@ test("reconfiguration: quiz standalone, JSON advanced, AI settings collapsible",
   const diagnostic = page.slice(page.indexOf('id="diagnostic"'), page.indexOf('id="course-reader"'));
   assert.ok(diagnostic.includes('id="diagnostic-quiz"'));
   const settings = await read("settings.html");
-  assert.match(settings, /<details class="assistant-settings">\s*<summary>Assistant settings/);
+  assert.match(settings, /<details class="assistant-settings" hidden aria-hidden="true">/);
   const integration = await read("workspace-integration.js");
   assert.match(integration, /element\("details", "advanced-check"\)/);
   assert.match(integration, /Advanced — check a structured diagnosis \(technical\)/);

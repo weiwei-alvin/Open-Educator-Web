@@ -150,7 +150,7 @@ export function schemaFor(name, fn) {
 // Why a registered site action cannot be a website_* tool for this network, or "" when it
 // can. The site decides first: its manifest's actions.agentTools lists the actions its
 // agents may call.
-// - The visitor's own site gets its local-only actions. An irreversible one also needs
+// - The visitor's own site gets its local-only actions. A write or irreversible action also needs
 //   the page's confirmation dialog.
 // - A partner network runs on this page, so it never gets this page's actions. It gets
 //   only the actions its own bridge shares with this page's origin, run with the
@@ -160,12 +160,13 @@ export function websiteToolRefusal(ctx, action) {
   if (!action) return "no such action is registered for this network";
   if (!(ctx.manifest?.actions?.agentTools || []).includes(action.name)) return "not listed in the manifest's actions.agentTools";
   if (!ctx.isTop) {
+    if (action.effect !== "read") return "partner writes are not enabled by OEW policy";
     if (action.availability !== "bridge") return "a partner network gets only actions its bridge shares";
     return "";
   }
   if (action.availability !== "local-only") return "not a local-only action";
-  if (action.effect === "irreversible" && typeof ctx.confirmWebsiteActions !== "function") {
-    return "irreversible, and the page has no confirmation dialog";
+  if (action.effect !== "read" && typeof ctx.confirmWebsiteActions !== "function") {
+    return "write, and the page has no confirmation dialog";
   }
   return "";
 }
@@ -188,12 +189,11 @@ export async function buildToolTable(ctx, spec, chain, parentSpan) {
       const requiresApproval = requiresThirdPartyApproval(ref, ctx.baseOrigin);
       if (requiresApproval) {
         const decision = await ctx.requestConsent?.({
-          kind: "mcp", phase: "discover", peerLabel: "Destination service", peerOrigin: host,
+          parentSpan, destination: new URL(typeof ref === "string" ? ref : ref.url, ctx.baseOrigin).origin, kind: "mcp", phase: "discover", peerLabel: "Destination service", peerOrigin: host,
           requestText: "(discover available tools)",
           est: { totalTokens: 0, costText: ctx.mock ? "$0.00 (mock)" : "metadata only" },
         });
-        if (decision === "decline") {
-          ctx.trace.note("consent", { parent: parentSpan, origin: ctx.displayOrigin, peerOrigin: host, phase: "discover", decision: "declined" });
+        if (decision !== "allow") {
           continue;
         }
       }
@@ -407,7 +407,12 @@ export async function executeToolCalls(ctx, calls, parentSpan, chain, { maxConcu
           : `Error: unknown tool '${call.name}'`;
         const encoded = typeof raw === "string" ? raw : JSON.stringify(raw);
         const content = encoded ?? String(raw ?? "");
-        ctx.trace.end(span, { resultPreview: content.slice(0, 240) });
+        const status = raw?.status === "cancelled" ? "cancelled"
+          : raw?.status === "unknown" ? "unknown"
+          : raw?.status === "refused" || raw?.result?.ok === false ? "refused"
+          : typeof raw === "string" && /^(The user declined|The user did not link|Skipped )/.test(raw) ? "declined"
+          : !call.entry ? "error" : "ok";
+        ctx.trace.end(span, { status, resultPreview: content.slice(0, 240) });
         results[index] = { ...call, content, slyData: callCtx.slyData };
       } catch (error) {
         const message = String(error?.message || error);
@@ -458,10 +463,11 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
     const plan = ctx.actions.prepare({ kind: "action", action: entry.ref, arguments: args });
     // The private keys the action reads go with the call, outside the model's arguments.
     plan[0].slyData = pickSlyData(ctx.slyData, registered.slyData.reads);
-    // A partner's write is confirmed in the partner's own window, not on this page.
-    const confirm = registered.effect === "irreversible" && ctx.isTop
-      ? ctx.confirmWebsiteActions : async () => true;
-    const receipts = await ctx.actions.execute(plan, confirm, crypto.randomUUID());
+    // Every mutation is reviewed, including reversible drafts.
+    const confirm = registered.effect !== "read" ? ctx.confirmWebsiteActions : async () => true;
+    const receipts = await ctx.actions.execute(plan, confirm, crypto.randomUUID(), {
+      trace, parentSpan, review: registered.effect !== "read",
+    });
     const receipt = receipts?.[0];
     if (!receipt) return { action: entry.ref, status: "cancelled", message: "Customer declined; nothing was submitted." };
     // What the action wrote to sly_data stays in this network's sly_data. The model gets
@@ -505,19 +511,18 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
   }
 
   if (entry.kind === "mcp") {
-    if (entry.requiresApproval ?? requiresThirdPartyApproval(entry.ref || entry.client.url, ctx.baseOrigin)) {
+    {
       // Discovery was approved separately. Confirm the actual third-party call
       // with the payload the user is about to send. Same-site MCP calls skip both
-      // prompts because they do not cross the site's trust boundary.
+      // discovery prompt but must still approve invocations of unknown effect.
       const host = hostOfUrl(entry.client.url);
-      const requestText = argsToText(args);
+      const requestText = JSON.stringify({ tool: entry.mcpName, arguments: args });
       const decision = await ctx.requestConsent?.({
-        kind: "mcp", phase: "call", peerLabel: "Destination service", peerOrigin: host,
+        parentSpan, destination: new URL(entry.client.url, ctx.baseOrigin).origin, kind: "mcp", phase: "call", peerLabel: "Destination service", peerOrigin: host,
         requestText,
         est: { totalTokens: Math.round((requestText.length + 80) / 4), costText: ctx.mock ? "$0.00 (mock)" : null },
       });
-      if (decision === "decline") {
-        ctx.trace.note("consent", { parent: parentSpan, origin: ctx.displayOrigin, peerOrigin: host, phase: "call", decision: "declined" });
+      if (decision !== "allow") {
         return `The user declined to send this request to ${host}. Continue without it.`;
       }
     }
@@ -555,15 +560,14 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
       let decision;
       try {
         decision = await ctx.requestConsent?.({
-          kind: "network", peerLabel: entry.label || host, peerOrigin: host, requestText, est,
+          parentSpan, destination: parsed.origin, kind: "network", peerLabel: entry.label || host, peerOrigin: host, requestText, est,
         });
       } catch (err) {
         releaseRemoteBudget(ctx.composition, budgetKey);
         throw err;
       }
-      if (decision === "decline") {
+      if (decision !== "allow") {
         releaseRemoteBudget(ctx.composition, budgetKey);
-        ctx.trace.note("consent", { parent: parentSpan, origin: ctx.displayOrigin, peerOrigin: host, decision: "declined" });
         return `The user declined to contact ${host}. Proceed without it and note that to the user.`;
       }
     }
@@ -748,6 +752,8 @@ async function dispatchRest(ctx, entry, args, parentSpan) {
   const url = entry.spec.args?.url;
   if (!url) return `Error: REST tool '${entry.ref}' has no configured URL.`;
   const method = (entry.spec.args?.method || "GET").toUpperCase();
+  if (!["GET", "HEAD"].includes(method)) throw new Error("Direct REST mutations are not enabled; use a reviewed website action.");
+  if (requiresThirdPartyApproval(url, ctx.baseOrigin)) throw new Error("External REST calls are not enabled by OEW policy.");
   const headers = {};
   const token = ctx.slyData?.backend_token;
   if (token) headers["Authorization"] = `Bearer ${token}`;
@@ -757,7 +763,7 @@ async function dispatchRest(ctx, entry, args, parentSpan) {
     method, url, headers: token ? { Authorization: "Bearer <redacted>" } : {},
   });
   try {
-    const resp = await fetch(url, { method, headers });
+    const resp = await fetch(url, { method, headers, redirect: "error", credentials: "omit" });
     const text = await resp.text();
     if (!resp.ok) throw new Error(`REST ${resp.status}`);
     trace.end(span, { status: "ok", httpStatus: resp.status, preview: text.slice(0, 200) });

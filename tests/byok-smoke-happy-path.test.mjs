@@ -71,7 +71,7 @@ test("offline BYOK smoke runs blank→delegated diagnosis→validated draft, whi
   assert.equal(result.state.draft.diagnosis.hypotheses[0].statement, diagnosis.hypotheses[0].statement);
   assert.deepEqual(result.state.draft.diagnosis.hypotheses[0].competencyIds, diagnosis.hypotheses[0].competencyIds);
   assert.equal(result.state.savedCycle, null, "save call must be declined by the smoke harness");
-  assert.equal(result.safety.confirmationAttempts, 1);
+  assert.equal(result.safety.confirmationAttempts, 2);
   assert.equal(result.safety.peerConsentAttempts, 1);
   assert.ok(result.trace.events.filter((event) => event.phase === "end" && event.kind === "model_call")
     .every((event) => event.verifiedReal === true));

@@ -7,6 +7,8 @@ export const LOCAL_KEYS = {
   courseProgress: "oew-course-progress",
   studioDrafts: "oew-studio-drafts",
   wizardDraft: "oew-growth-wizard-draft",
+  diagnosisCache: "oew-diagnosis-cache-v1",
+  learningInput: "oew-learning-input-v1",
 };
 
 export function readLocal(storage, key, fallback) {

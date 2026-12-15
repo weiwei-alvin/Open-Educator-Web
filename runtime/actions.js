@@ -92,7 +92,7 @@ export function actionContext(catalog) {
 }
 
 export class ActionRegistry {
-  constructor() { this.entries = new Map(); this.sequence = 0; this.discoveryIssues = []; }
+  constructor() { this.entries = new Map(); this.sequence = 0; this.discoveryIssues = []; this.unknownWrites = new Set(); }
   register(scope, definition, execute = definition.execute) {
     const { name, description, inputSchema, outputSchema, effect = "write", availability = "local-only", callerOrigins = [], timeoutMs = 180000, confirmsInWindow = false, slyData } = cloneData(definition);
     if (!/^[A-Za-z][\w-]{0,79}$/.test(name || "") || !description || typeof execute !== "function") throw new Error("Action requires name, description and execute function.");
@@ -159,13 +159,38 @@ export class ActionRegistry {
       return { entry, args };
     });
   }
-  async execute(plan, confirm, invocationId) {
-    // Confirm the immutable complete payload before any action begins.
-    if (!await confirm(plan.map(({ entry, args }) => ({ action: entry.name, description: entry.description, origin: new URL(entry.base).origin, effect: entry.effect, arguments: cloneData(args) })))) return null;
+  async execute(plan, confirm, invocationId, { trace, parentSpan, review = true } = {}) {
+    // Bind review to a private, validated snapshot and the actual receipt request IDs.
+    plan = plan.map(({ entry, args, slyData }) => {
+      const snapshot = cloneData(args);
+      if (this.entries.get(entry.ref) !== entry) throw new Error("Action is no longer registered.");
+      validateData(entry.inputSchema, snapshot);
+      if (this.unknownWrites.has(entry.ref)) throw new Error("Previous write outcome unknown. Verify the site before another attempt.");
+      return { entry: { ...entry }, args: snapshot, slyData: cloneData(slyData || {}) };
+    });
+    const preview = plan.map(({ entry, args }, i) => ({
+      action: entry.name, description: entry.description, origin: new URL(entry.base).origin,
+      effect: entry.effect, requestId: `${invocationId}:${i}`, arguments: cloneData(args),
+    }));
+    const approvals = review ? preview.map(item => trace?.start("action_review", {
+      parent: parentSpan, action: item.action, origin: item.origin, effect: item.effect,
+      requestId: item.requestId, purpose: "Website action",
+    })) : [];
+    let accepted;
+    try { accepted = typeof confirm === "function" && await confirm(cloneData(preview)) === true; }
+    catch (error) {
+      approvals.forEach(id => trace?.fail(id, error));
+      throw error;
+    }
+    approvals.forEach(id => trace?.end(id, { status: accepted ? "approved" : "declined", decision: accepted ? "allow" : "decline" }));
+    if (!accepted) return null;
     const receipts = [];
     for (let i = 0; i < plan.length; i++) {
       const { entry, args } = plan[i];
       const requestId = `${invocationId}:${i}`;
+      if (this.unknownWrites.has(entry.ref)) throw new Error("Previous write outcome unknown. Verify the site before another attempt.");
+      const execution = trace?.start("action_execution", { parent: parentSpan, action: entry.name,
+        origin: new URL(entry.base).origin, effect: entry.effect, requestId });
       const controller = new AbortController();
       // Only the keys the action reads, which the caller put on the plan.
       const slyData = pickSlyData(plan[i].slyData, entry.slyData.reads);
@@ -183,9 +208,13 @@ export class ActionRegistry {
           written = pickSlyData(written, entry.slyData.writes);
         }
         if (entry.outputSchema) validateData(entry.outputSchema, result, "result");
-        receipts.push({ action: entry.ref, requestId, status: "succeeded", result, ...(written ? { slyData: written } : {}) });
+        const status = result?.ok === false ? "refused" : result?.businessOutcome === "unverified" ? "response_received" : "succeeded";
+        trace?.end(execution, { status, receipt: true });
+        receipts.push({ action: entry.ref, requestId, status, result, ...(written ? { slyData: written } : {}) });
       } catch (error) {
         // The server may have committed before the connection failed. Never retry.
+        if (entry.effect !== "read") this.unknownWrites.add(entry.ref);
+        trace?.end(execution, { status: "unknown", receipt: true });
         receipts.push({ action: entry.ref, requestId, status: "unknown", error: String(error.message || error) });
         for (const { entry: rest } of plan.slice(i + 1)) receipts.push({ action: rest.ref, status: "not_started" });
         break;

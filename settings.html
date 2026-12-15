@@ -43,7 +43,7 @@
         <hr class="rule">
         <h2 id="assistant-heading">AI Settings — start a growth cycle with your own classroom evidence</h2>
         <p class="measure">Bring a real teaching challenge and de-identified classroom evidence. The assistant uses your own API key, so your cycle stays yours; it is separate from the example case above.</p>
-        <p class="assistant-note measure">Your messages and this page's data go to the LLM provider you choose in Assistant settings. Do not enter student names or other identifying information. You confirm saving a growth cycle before it happens.</p>
+        <p class="assistant-note measure">Your messages and this page's data go to the LLM provider you choose in Assistant settings. Do not enter student names or other identifying information. You review and approve draft changes and saves before they happen. Agent activity and your decisions stay visible in the assistant.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
         <div class="ai-guide" id="ai-guide">
           <h3>Connect your AI in three steps</h3>
@@ -118,8 +118,8 @@
             <div data-ns-slot="chat"></div>
             <div data-ns-slot="agents"></div>
           </div>
-          <details class="assistant-settings">
-            <summary>Assistant settings — AI provider and model</summary>
+          <details class="assistant-settings" hidden aria-hidden="true">
+            <summary>Internal settings controls</summary>
             <div data-ns-slot="settings"></div>
           </details>
         </div>

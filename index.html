@@ -45,6 +45,7 @@
         <p class="lede">For teachers without a training budget: tell us where your class is stuck, and get one clear next step to try in your next lesson. Free, no sign-up.</p>
         <div class="hero-form">
           <label class="hero-input-label" for="bottleneck-input">Describe one classroom bottleneck</label>
+          <p class="small muted">Avoid names and identifying information. Your de-identified input is kept in this browser when you return.</p>
           <textarea id="bottleneck-input" rows="3" placeholder="e.g., My students pass grammar multiple-choice tests, but can't use the target grammar in free writing..."></textarea>
           <div class="hero-cta">
             <button class="btn btn-primary btn-lg" type="button" id="build-map-btn">Build my free learning map</button>
@@ -53,6 +54,9 @@
             <button class="preset-chip preset-chip--featured" type="button" data-preset-id="grammar">
               <span class="preset-chip-label">They pass the grammar test, but can't use it in writing</span>
               <span class="preset-chip-badge">Free · no sign-up needed</span>
+            </button>
+            <button class="preset-chip" type="button" data-preset-id="vocabulary">
+              <span class="preset-chip-label">My students cannot remember vocabulary</span>
             </button>
             <button class="preset-chip" type="button" data-preset-id="speaking">
               <span class="preset-chip-label">My students won't speak in pair work</span>
@@ -63,7 +67,7 @@
           </div>
         </div>
         <div id="learning-map-app" aria-live="polite"></div>
-        <p class="small muted" id="privacy-line">Privacy check: passed — your information has not been sent anywhere.</p>
+        <p class="small muted" id="privacy-line" hidden>Privacy check: passed. Your data has not been sent.</p>
       </div>
     </section>
 

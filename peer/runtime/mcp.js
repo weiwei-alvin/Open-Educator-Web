@@ -14,6 +14,7 @@ export class McpClient {
     this.url = url;
     this.trace = trace;
     this.headers = headers || {};
+    for (const value of Object.values(this.headers)) this.trace?.protectSecret?.(value);
     this.onProgress = onProgress;
     this.sessionId = null;
     this.initialized = null; // a promise, once
@@ -35,7 +36,7 @@ export class McpClient {
       };
       if (this.sessionId) headers["Mcp-Session-Id"] = this.sessionId;
 
-      const resp = await fetch(this.url, { method: "POST", headers, body: JSON.stringify(body) });
+      const resp = await fetch(this.url, { method: "POST", redirect: "error", credentials: "omit", headers, body: JSON.stringify(body) });
       const sid = resp.headers.get("Mcp-Session-Id");
       if (sid) this.sessionId = sid;
       if (notification) { this.trace?.end(span, { status: "ok", notification: true }); return null; }

@@ -41,7 +41,7 @@ function sameRouter(left, right) {
 export async function isPublishedMockRouter(router, fetchImpl = fetch) {
   try {
     const url = new URL(router);
-    const response = await fetchImpl(`${url.origin}/agent-manifest.json`, { cache: "no-store" });
+    const response = await fetchImpl(`${url.origin}/agent-manifest.json`, { cache: "no-store", redirect: "error", credentials: "omit" });
     if (!response.ok) return false;
     const manifest = await response.json();
     const declared = manifest?.llm_router || {};
@@ -114,6 +114,7 @@ export class Engine {
     this.trace = trace || new TraceBus();
     this.sandboxWorkerUrl = sandboxWorkerUrl || "/runtime/sandbox-worker.js";
     this.byokKey = byokKey || "";
+    this.trace.protectSecret?.(this.byokKey);
     this.routerOverride = routerOverride || "";
     this.modelOverride = normalizeModelName(arguments[0] && arguments[0].modelOverride);
     this.registry = new RemoteRegistry({ trace: this.trace });
@@ -124,9 +125,8 @@ export class Engine {
     // Private context kept for this chat: the keys the front agent's
     // allow.to_upstream.sly_data names. In memory only, never in history or storage.
     this.slyData = {};
-    this.consent = new Map(); // peerOrigin -> "always" (remembered approvals)
     this.consentTail = Promise.resolve(); // one visitor dialog at a time (askVisitor)
-    this.onConsent = null; // UI hook: async (info) => "allow"|"always"|"decline"
+    this.onConsent = null; // UI hook: async (info) => "allow"|"decline"
     this.onLinkRequired = null; // UI hook: async ({reference,...}) => peer URL|null
     this.runtimeAllowedPeers = new Set(); // user-entered, validated link origins
     this.streamSequence = 0;
@@ -177,15 +177,23 @@ export class Engine {
     return pending;
   }
 
-  // Ask the user to approve contacting another hosted network. Remembers
-  // "always" per origin; defaults to allow when no UI hook is attached (headless).
+  // Consent is scoped to this one attempt; missing/invalid approval fails closed.
   async requestConsent(info, composition = null) {
     return this.askVisitor(async () => {
-      if (this.consent.get(info.peerOrigin) === "always") return "allow";
-      if (typeof this.onConsent !== "function") return "allow";
-      const decision = await this.onConsent(info);
-      if (decision === "always") { this.consent.set(info.peerOrigin, "always"); return "allow"; }
-      return decision || "allow";
+      const span = this.trace.start("consent", {
+        parent: info.parentSpan, origin: hostOf(this.originUrl),
+        peerOrigin: info.peerOrigin, destination: info.destination,
+        purpose: info.kind === "mcp" ? "MCP " + info.phase : "Peer delegation",
+      });
+      try {
+        const decision = typeof this.onConsent === "function" && await this.onConsent(info) === "allow"
+          ? "allow" : "decline";
+        this.trace.end(span, { status: decision === "allow" ? "approved" : "declined", decision });
+        return decision;
+      } catch (error) {
+        this.trace.fail(span, error);
+        throw error;
+      }
     }, composition);
   }
 
@@ -294,7 +302,7 @@ export class Engine {
 
   async _loadPublishedLinks(base, networkName) {
     try {
-      const resp = await fetch(resolveUrl(base, "/links.json"), { cache: "no-store" });
+      const resp = await fetch(resolveUrl(base, "/links.json"), { cache: "no-store", redirect: "error", credentials: "omit" });
       if (!resp.ok) return {};
       const doc = await resp.json();
       return doc?.networks?.[networkName] || {};
@@ -417,7 +425,7 @@ export class Engine {
       resolveMcp: (ref, parentSpan) => self.resolveMcp(ref, parentSpan, slyData, manifest),
       resolveLink: (ref, parentSpan) => self.resolveLink(ref, network, base, parentSpan, composition),
       requestConsent: (info) => self.requestConsent(info, composition),
-      confirmWebsiteActions: (items) => self.askVisitor(() => self.onActionConfirm(items), composition),
+      confirmWebsiteActions: (items) => self.askVisitor(() => self.onActionConfirm?.(items), composition),
       // LangChain.js AgentRunner intrinsic (neuro-san-web owns the loop)
       // The bundled LangChain runner expects an HTTP OpenAI-compatible endpoint.
       // Static bundles use the dependency-free manual loop for browser://mock.
@@ -534,7 +542,7 @@ export class Engine {
     if (this.actionSubmissions.has(key)) return this.actionSubmissions.get(key);
     const plan = this.actions.prepare(component, values);
     const invocationId = randomUuid();
-    const promise = this.actions.execute(plan, this.onActionConfirm, invocationId);
+    const promise = this.actions.execute(plan, items => this.askVisitor(() => this.onActionConfirm?.(items)), invocationId, { trace: this.trace });
     this.actionSubmissions.set(key, promise);
     try {
       const receipts = await promise;

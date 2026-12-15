@@ -22,7 +22,7 @@ export function reviewablePeerRequest(info) {
  * Boots the browser runtime in the page's assistant section.
  *
  * It points the runtime at this folder, so the manifest, network and actions load from
- * the same place as the page. Before each irreversible action, it shows its own
+ * the same place as the page. Before each write or irreversible action, it shows its own
  * confirmation dialog, written for the visitor.
  */
 export class AssistantMount {
@@ -32,11 +32,17 @@ export class AssistantMount {
   static GREETING = "I can help you turn one real classroom challenge into an evidence-based growth cycle. Share de-identified evidence, and we will form testable hypotheses before choosing a small experiment.";
 
   /**
-   * The confirmation dialog's words for each irreversible action. Name each button after
-   * what it does, so that "Cancel" never has two meanings. With no irreversible action,
+   * The confirmation dialog's words for each write or irreversible action. Name each button after
+   * what it does, so that "Cancel" never has two meanings. With no mutating action,
    * leave this empty.
    */
   static DIALOGS = {
+    "set_growth_cycle_draft": {
+      title: "Update this growth cycle draft?",
+      sentence: "This changes the current draft in your browser, but does not save a growth cycle. Review all values before allowing the change.",
+      confirm: "Update draft",
+      decline: "Keep current draft",
+    },
     "save_growth_cycle": {
       title: "Save this growth cycle?",
       sentence: "This saves the challenge, de-identified evidence summary, and priority competencies in this browser's local storage.",
@@ -124,7 +130,7 @@ export class AssistantMount {
     // runs.
     if (items.length > 1) {
       for (const item of items) {
-        if (item.origin === pageOrigin && Object.hasOwn(AssistantMount.DIALOGS, item.action)) {
+        if (item.origin === pageOrigin && item.effect === "irreversible" && Object.hasOwn(AssistantMount.DIALOGS, item.action)) {
           throw new Error(`Nothing ran. "${AssistantMount.DIALOGS[item.action].confirm}" needs its own confirmation, so ask the assistant to do that on its own.`);
         }
       }
@@ -183,9 +189,36 @@ export class AssistantMount {
     if (preview) {
       preview.style.whiteSpace = "pre-wrap";
       preview.style.overflowWrap = "anywhere";
-      preview.textContent = valid
-        ? "One alternative teaching perspective. Check for identifiers before sharing once.\n" + info.requestText
-        : "Sharing blocked. Only a de-identified OEW peer summary is supported. Decline to continue locally.";
+      if (valid) {
+        const summary = JSON.parse(info.requestText);
+        title.textContent = "Contact Open Educator Peer on your behalf?";
+        preview.textContent = "";
+        const note = document.createElement("p");
+        note.textContent = "Privacy check: passed. Your data has not been sent.";
+        const list = document.createElement("ul");
+        for (const [label, value] of [
+          ["Partner website", "Open Educator Peer"],
+          ["Website address", info.destination || PEER],
+          ["Purpose", "Request one alternative teaching perspective."],
+          ["Your problem", summary.challenge],
+          ["Teaching setting", summary.teachingSetting],
+          ["Learner context", summary.learnerContext],
+          ["Classroom observation", summary.aggregateEvidence],
+        ]) {
+          const row = document.createElement("li");
+          row.textContent = `${label}: ${value}`;
+          list.append(row);
+        }
+        const details = document.createElement("details");
+        const heading = document.createElement("summary");
+        heading.textContent = "Technical JSON (optional)";
+        const exact = document.createElement("pre");
+        exact.textContent = info.requestText;
+        details.append(heading, exact);
+        preview.append(note, list, details);
+      } else {
+        preview.textContent = "Sharing blocked. Only a de-identified OEW peer summary is supported. Decline to continue locally.";
+      }
     }
     card.setAttribute("role", "group");
     card.setAttribute("aria-label", title.textContent);
@@ -222,7 +255,7 @@ export class AssistantMount {
       ...AssistantMount.DIALOGS[item.action],
       details: details,
       refusal: details.refusal,
-      exact: `${item.action} on ${item.origin} (${item.effect})\n${JSON.stringify(item.arguments, null, 2)}`,
+      exact: `${item.action} on ${item.origin} (${item.effect})\nRequest: ${item.requestId || "not assigned"}\n${JSON.stringify(item.arguments, null, 2)}`,
     };
   }
 
@@ -271,7 +304,8 @@ export class AssistantMount {
     dialog.append(heading, sentence);
     const exact = document.createElement("details");
     const exactLabel = document.createElement("summary");
-    exactLabel.textContent = "Technical details";
+    exactLabel.textContent = "Exact destination and arguments";
+    exact.open = true;
     const exactText = document.createElement("pre");
     exactText.textContent = content.exact;
     exact.append(exactLabel, exactText);
@@ -340,8 +374,9 @@ if (typeof window !== "undefined") {
     const input = document.querySelector("#ns-input");
     if (input) input.value = "";
     document.querySelector("#ns-rows")?.replaceChildren();
+    document.querySelector("#ns-activity-rows")?.replaceChildren();
     const count = document.querySelector("#ns-count");
     if (count) count.textContent = "0 events";
   });
-  await AssistantMount.start();
+  if (document.querySelector("#agent-app")) await AssistantMount.start();
 }
