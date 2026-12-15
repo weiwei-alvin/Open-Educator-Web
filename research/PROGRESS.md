@@ -229,3 +229,6 @@ node "$S/check_partner.mjs" https://open-educator-peer.pages.dev/open_educator_p
 
 ### 2026-12-15 · LIC-003-02
 Ollama Cloud deepseek-v4.1-flash:1214 實測 JSON 及 A/B/C 平行前測 3/3 成功（首輪發生截斷後縮短輸出重測）。內部 probe 與 preflight 留有供應商回覆。非正式來源判定。下一步建置擷取工具與獨立盲測，未放行。
+
+### 2026-12-15 · LIC-003-03
+工具與中斷測試通過，查證作業尚未完成。私有 Python/SQLite 管線：393 列待蒐集（216＋177），另 41 獨立重查。中斷保留 65 列後續跑；4 組測試通過，含失敗重試、證據錯配、版本、隔離。證據 runtime、tests。下一步盲測；來源實查與使用稽核分列。
