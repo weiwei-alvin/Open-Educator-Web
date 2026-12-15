@@ -1,5 +1,11 @@
 # Engineering progress
 
+## 2026-12-15 — English / 繁體中文 language toggle
+
+- Every page carries an EN / 繁中 toggle in the primary nav (`i18n.js`). English is the default and the review path is unchanged; the choice persists in `localStorage` (`oew-lang`) across pages, and switching reloads so each module renders in the chosen language.
+- zh-Hant mode translates rendered text through a dictionary (700+ entries) plus templated-string patterns, with a MutationObserver covering dynamically rendered diagnosis options, the consent card, the three learning-map cards, and the experiment designer (including prefilled field values). Teacher-entered text matches no entry and is never rewritten. Course titles keep English with a Chinese gloss; full course-body text and internal validation errors remain English.
+- Verification: `node --test "tests/*.test.mjs"` (202 passed, 0 skipped, including `tests/i18n.test.mjs`: default-English homepage has no Chinese, persistence, key-string coverage); pinned `c664b0f` build-networks main and peer PASS.
+
 ## 2026-12-15 — Multi-page site architecture
 
 - The single page split into shareable pages: Home (`index.html`, diagnosis entry, three-card learning map, experiment designer, Trust Inspector), Academy (`academy.html`, featured courses, search, diagnostic check, course reader), Knowledge (`knowledge.html`, 21 disciplines, knowledge graph), Studio (`studio.html`), My Growth (`growth.html`, renamed from Portfolio: growth record, pathways, example case, inquiry, saved-cycle tools), About (`about.html`), AI Settings (`settings.html`, BYOK assistant). Shared static header/footer nav with `aria-current="page"`; each page loads only its own scripts.

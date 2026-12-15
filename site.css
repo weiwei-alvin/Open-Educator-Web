@@ -201,3 +201,6 @@ input[type="search"],input[type="text"],select,textarea{width:100%;font:inherit;
 .academy-disciplines>summary{cursor:pointer;font-weight:600;padding:var(--oew-space-3) 0}
 .finder-results:empty{display:none}
 
+.lang-toggle{display:inline-flex;gap:.25rem;margin-left:var(--oew-space-3)}
+.lang-btn{font:inherit;font-weight:600;padding:.3rem .6rem;border:1px solid var(--oew-border-strong);border-radius:var(--oew-radius-sm);background:var(--oew-surface);color:var(--oew-text);cursor:pointer}
+.lang-btn[aria-pressed="true"]{background:var(--oew-link);color:var(--oew-bg);border-color:var(--oew-link)}

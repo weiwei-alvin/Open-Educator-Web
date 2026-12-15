@@ -1,0 +1,987 @@
+// Site language: English by default (the review path is unchanged), with a
+// Traditional Chinese mode remembered in localStorage across pages.
+// Translation is dictionary-based over rendered text: exact UI strings map
+// to zh-Hant, templated strings go through patterns, and a MutationObserver
+// covers dynamically rendered cards, consent previews, and the experiment
+// designer. Teacher-entered text is never rewritten (it matches no entry).
+export const LANG_KEY = "oew-lang";
+export const ZH = {
+  "Home": "首頁", "Academy": "學院", "Knowledge": "知識庫", "Studio": "設計工作室",
+  "My Growth": "我的成長", "About": "關於", "AI Settings": "AI 設定", "Menu": "選單",
+  "Skip to content": "跳到主要內容", "Primary": "主要導覽", "Footer": "頁尾",
+  "Open Educator Web home": "Open Educator Web 首頁",
+  "Empowering every educator to become a better educator.": "讓每一位教育者，都能成為更好的教育者。",
+  "Public reading, no registration. Your records stay on your device until you export them.":
+    "公開閱讀、免註冊。你的紀錄只存在你的裝置上，直到你主動匯出。",
+  "Stuck in class? Get a free, evidence-based learning map in 60 seconds.":
+    "課堂卡關了？60 秒取得一份免費、以證據為本的學習地圖。",
+  "Built for educators without a PD budget. Describe one classroom bottleneck, keep full ownership of your teaching decision, and pull open peer resources across the Open Agentic Web—no account or paywall.":
+    "為沒有研習預算的教育者而作。描述一個課堂瓶頸，教學決定權完全在你手上，並透過 Open Agentic Web 取用開放的同儕資源——免帳號、無付費牆。",
+  "Describe one classroom bottleneck": "描述一個課堂瓶頸",
+  "e.g., My students pass grammar multiple-choice tests, but can't use the target grammar in free writing...":
+    "例如：學生文法選擇題都答對，卻無法在自由寫作中使用目標文法……",
+  "Build my free learning map": "建立我的免費學習地圖",
+  "Try a classroom bottleneck preset": "試試預設的課堂瓶頸情境",
+  "They pass the grammar test, but can't use it in writing": "文法測驗答得對，寫作卻用不出來",
+  "No API key needed · Full Cross-Origin Demo": "免 API 金鑰 · 完整跨來源示範",
+  "My students won't speak in pair work": "學生在配對活動中不開口",
+  "My feedback changes nothing": "我的回饋沒有帶來改變",
+  "Two open origins, one teacher-owned workflow": "兩個開放來源，一套由教師主導的流程",
+  "Open Educator Web separates your private teaching workspace from replaceable open peer nodes across the Open Agentic Web.":
+    "Open Educator Web 把你的私人教學工作區，與 Open Agentic Web 上可替換的開放同儕節點分開。",
+  "Origin A · Teacher Workspace & Privacy Guard": "來源 A · 教師工作區與隱私防護",
+  "Your browser stays in control": "你的瀏覽器握有主導權",
+  "Your classroom notes, working hypotheses, and optional BYOK keys stay in your browser session. A local Privacy Guard inspects and blocks emails, API keys, and identifying fields before any cross-origin request can fire.":
+    "你的課堂筆記、工作假設與選用的 BYOK 金鑰都留在瀏覽器工作階段中。本機隱私防護會在任何跨來源請求送出前，檢查並阻擋電子郵件、API 金鑰與可識別身分的欄位。",
+  "open-educator-web.pages.dev · Local drafts, Studio, My Growth, and Privacy Guard":
+    "open-educator-web.pages.dev · 本機草稿、設計工作室、我的成長與隱私防護",
+  "Origin B · Replaceable Open Peer Node": "來源 B · 可替換的開放同儕節點",
+  "Open peer catalog & second viewpoint": "開放同儕目錄與第二觀點",
+  "After your explicit one-time consent, your browser pulls public micro-module metadata (14 creator-approved micro-modules) and one alternative teaching viewpoint from an independent peer origin—or any compatible peer URL you choose.":
+    "經你明確的一次性同意後，瀏覽器會從獨立的同儕來源（或你選擇的任何相容同儕網址）取得公開微模組資訊（14 個經創作者核准的微模組）與一個替代教學觀點。",
+  "open-educator-peer.pages.dev · Public read-only catalog & alternative viewpoint protocol":
+    "open-educator-peer.pages.dev · 公開唯讀目錄與替代觀點協定",
+  "Our belief": "我們的信念",
+  "Great teaching is never finished.": "好的教學，永遠沒有完成的一天。",
+  "Every educator deserves the opportunity to understand, experiment, reflect, and become better — regardless of their background or resources.":
+    "每一位教育者都值得擁有理解、實驗、反思與變得更好的機會——不論背景或資源如何。",
+  "Discover our philosophy": "了解我們的理念",
+  "A good teacher is not the one with the most certificates. It is someone who understands their learners, sets goals worth reaching, designs learning that works, looks at evidence honestly, adjusts, and keeps improving — while protecting every learner's dignity, equity, and autonomy.":
+    "好老師不是證書最多的人，而是理解學習者、設定值得追求的目標、設計有效的學習、誠實面對證據、持續調整與進步的人——同時守護每位學習者的尊嚴、公平與自主。",
+  "Open Educator Web is open to every educator, whatever their background or resources. You decide what to work on; nothing here ranks you, and there is no total score. AI is a partner for thinking, practice, and feedback — the teaching judgment stays yours, and the core learning path works without it.":
+    "Open Educator Web 向每一位教育者開放，不論背景或資源。你決定要著力什麼；這裡不會為你排名，也沒有總分。AI 是思考、練習與回饋的夥伴——教學判斷屬於你，核心學習路徑不用 AI 也能運作。",
+  "Academy — choose a topic": "學院 — 選擇主題",
+  "Start anywhere — pick the topic closest to the problem you face now. There is no fixed order to follow.":
+    "從任何地方開始——挑最接近你目前問題的主題，沒有固定順序。",
+  "Featured courses": "精選課程", "Open course": "開啟課程",
+  "Backward Design for Language Teachers": "語言教師的逆向設計（Backward Design for Language Teachers）",
+  "Course design · about 40 min · Design a unit whose goals, evidence, and activities align — then test it in a real lesson.":
+    "課程設計 · 約 40 分鐘 · 設計一個目標、證據與活動一致的單元，再到真實課堂中驗證。",
+  "Grammar as a Choice, Not a Rule List: Teaching Form, Meaning, and Use Together":
+    "文法是選擇，不是規則表：形式、意義與用法一起教（Grammar as a Choice）",
+  "Grammar teaching · about 30 min · Help learners choose a form for a meaning, not only repeat a rule.":
+    "文法教學 · 約 30 分鐘 · 幫助學習者依意義選擇形式，而不只是重複規則。",
+  "Feedback Learners Can Act On": "學習者能付諸行動的回饋（Feedback Learners Can Act On）",
+  "Feedback · about 30 min · Turn marked work into a next step learners actually take.":
+    "回饋 · 約 30 分鐘 · 把批改過的作業變成學習者真的會走的下一步。",
+  "One Lesson, Many Entry Points: Planning for Mixed-Ability Language Classes":
+    "一堂課、多個入口：混程度語言班的規劃（One Lesson, Many Entry Points）",
+  "Mixed-ability classes · about 30 min · Plan one lesson that learners at different levels can all enter.":
+    "混程度班級 · 約 30 分鐘 · 規劃一堂不同程度的學習者都能進入的課。",
+  "Find your next course": "找你的下一門課",
+  "Search all fifteen courses — the Backward Design course and fourteen short courses — by topic, skill, or the time you have.":
+    "依主題、技能或你有的時間，搜尋全部十五門課程——逆向設計課程與十四門短課程。",
+  "Not sure where to start?": "不確定從哪裡開始？",
+  "Take the two-minute check": "做兩分鐘自我檢測",
+  "and get a starting point.": "取得一個起點。",
+  "Diagnostic check": "診斷檢測",
+  "Not sure where to start? Take the two-minute check": "不確定從哪裡開始？做兩分鐘自我檢測",
+  "Eight short questions about your classroom. The result points to courses worth exploring first — a self-reflection guide, not a judgement.":
+    "八個關於你課堂的短問題。結果會指出值得先探索的課程——這是自我反思的指引，不是評斷。",
+  "Course": "課程",
+  "Knowledge — explore concepts": "知識庫 — 探索概念",
+  "Search a concept to see what it means, what it connects to, and which courses teach it.":
+    "搜尋一個概念，看它的意義、與什麼相連、以及哪些課程會教它。",
+  "Search": "搜尋", "Topic": "主題", "All topics": "全部主題",
+  "21 disciplines": "21 個學科",
+  "The professional knowledge behind the courses, grouped in five areas. Explore a discipline's concepts in the knowledge graph, or open its short courses in the Academy.":
+    "課程背後的專業知識，分為五大領域。在知識圖譜中探索某學科的概念，或到學院開啟它的短課程。",
+  "Explore related concepts": "探索相關概念", "See related short courses": "看相關短課程",
+  "Foundations of Education": "教育基礎", "Language Education Specialization": "語言教育專精",
+  "Curriculum and Instruction": "課程與教學", "Classroom and Educational Practice": "課室與教育實踐",
+  "Teacher Professionalism and Educational Governance": "教師專業與教育治理",
+  "Educational Psychology": "教育心理學", "Learning Sciences": "學習科學",
+  "Philosophy and Ethics of Education": "教育哲學與倫理", "English Linguistics": "英語語言學",
+  "Second Language Acquisition": "第二語言習得", "Language Teaching Methodology": "語言教學法",
+  "English Subject Pedagogy": "英語學科教學專業",
+  "Teacher Language Proficiency and Classroom Language": "教師語言能力與課堂語言",
+  "Language Testing and Assessment": "語言測驗與評量", "Curriculum Design": "課程設計",
+  "Instructional Design": "教學設計", "Materials Design and Resource Development": "教材設計與資源發展",
+  "Educational Assessment": "教育評量", "Digital Education and Artificial Intelligence": "數位教育與人工智慧",
+  "Classroom Management and Interaction": "班級經營與課室互動",
+  "Differentiation and Inclusive Education": "差異化與融合教育",
+  "Teaching Practicum and Reflective Practice": "教學實習與反思實踐",
+  "Educational Research Methods": "教育研究方法",
+  "Educational Policy, Law, and Student Rights": "教育政策、法規與學生權益",
+  "Professional Relationships, Career, and Teacher Wellbeing": "教師專業關係、職涯與福祉",
+  "Studio — design and practise": "設計工作室 — 設計與練習",
+  "Turn knowledge into a teaching design: plan one unit backwards — results, evidence, then activities — check the alignment, save it on this device, and export it for your records.":
+    "把知識變成教學設計：逆向規劃一個單元——先成果、再證據、後活動——檢查一致性，存在這台裝置上，並匯出留存。",
+  "My Growth — your professional growth record": "我的成長 — 你的專業成長紀錄",
+  "This is your own growth record, not a résumé: your saved growth cycles, course progress, and Studio designs, gathered from this device only. Progress is shown against your own baseline, dimension by dimension.":
+    "這是你自己的成長紀錄，不是履歷：你儲存的成長循環、課程進度與設計工作室作品，都只彙整自這台裝置。進步以你自己的基準逐面向呈現。",
+  "Pathways — start a growth cycle": "學習路徑 — 開始一個成長循環",
+  "Choose how you want to learn today. Every route uses the same courses and workspace; you can switch routes at any time.":
+    "選擇你今天想怎麼學。每條路徑都使用相同的課程與工作區，隨時可以切換。",
+  "Structured": "系統化研修", "Competency-based": "能力本位研修", "Just-in-time": "即時需求學習",
+  "Project-based": "專案導向學習", "Self-directed inquiry": "自主探究學習", "Collaborative": "協作學習",
+  "Build professional knowledge step by step across the disciplines.": "跨學科一步步建立專業知識。",
+  "Browse the Academy": "瀏覽學院",
+  "Start from a diagnosis and fill the specific shortfall the evidence shows.":
+    "從診斷出發，補上證據顯示的那個具體缺口。",
+  "Try the example case": "試試範例個案",
+  "Start from a teaching problem you face now and find the relevant course.":
+    "從你現在面對的教學問題出發，找到相關課程。",
+  "Find a short course": "找一門短課程",
+  "Design a unit, material, or assessment and learn by making it.": "設計一個單元、教材或評量，在實作中學習。",
+  "Open the Studio task": "開啟設計工作室任務",
+  "Pick a concept and trace how it connects across disciplines.": "挑一個概念，追蹤它如何跨學科相連。",
+  "Start without AI · 自主探究": "不用 AI 開始 · 自主探究",
+  "Get another viewpoint on your challenge before you decide.": "在做決定前，先取得另一個觀點看你的挑戰。",
+  "Ask for a peer viewpoint": "請求同儕觀點",
+  "Start from what you recognise": "從你認得出的情境開始",
+  "Pick the sentence closest to your classroom. Each one leads to a course, a short check, or a growth cycle — no need to know the theory names first. See":
+    "挑最接近你課堂的那句話。每一句都會通往一門課程、一個短檢測或一個成長循環——不需要先知道理論名稱。見",
+  "Assessment": "評量", "the two-minute check": "兩分鐘自我檢測",
+  "自主探究 · My classroom, without AI": "自主探究 · 我的課堂，不用 AI",
+  "Use anonymous group observations only. No messages are sent to an AI or peer.":
+    "只使用去識別化的整體觀察。不會傳送任何訊息給 AI 或同儕。",
+  "Try an example case": "試試範例個案", "— no API key required": "— 免 API 金鑰",
+  "Work through a complete growth cycle: evidence, hypotheses you confirm or reject, a course, a one-lesson experiment, second evidence, and your shortfalls and progress.":
+    "完整走完一個成長循環：證據、由你確認或推翻的假設、一門課程、一堂課的實驗、第二次證據，以及你的缺口與進步。",
+  "Example case with illustrative aggregate data.": "範例個案，使用示意性的整體資料。",
+  "Nothing here calls an LLM provider. For your own evidence, use the self-directed form above.":
+    "這裡不會呼叫任何 LLM 服務。要處理你自己的證據，請用上方的自主探究表單。",
+  "AI Settings — start a growth cycle with your own classroom evidence":
+    "AI 設定 — 用你自己的課堂證據開始成長循環",
+  "Bring a real teaching challenge and de-identified classroom evidence. The assistant uses your own API key, so your cycle stays yours; it is separate from the example case above.":
+    "帶來一個真實的教學挑戰與去識別化的課堂證據。助理使用你自己的 API 金鑰，所以循環屬於你；它與上方的範例個案分開。",
+  "Your messages and this page's data go to the LLM provider you choose in Assistant settings. Do not enter student names or other identifying information. You confirm saving a growth cycle before it happens.":
+    "你的訊息與本頁資料會送往你在助理設定中選擇的 LLM 服務。請勿輸入學生姓名或其他可識別資訊。儲存成長循環前會先經你確認。",
+  "Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.":
+    "正在連接助理……如果這則訊息一直存在，表示助理無法載入。你仍可直接使用本頁。",
+  "Assistant settings — AI provider and model": "助理設定 — AI 服務與模型",
+  "Academy — Open Educator Web": "學院 — Open Educator Web",
+  "Knowledge — Open Educator Web": "知識庫 — Open Educator Web",
+  "Studio — Open Educator Web": "設計工作室 — Open Educator Web",
+  "My Growth — Open Educator Web": "我的成長 — Open Educator Web",
+  "About — Open Educator Web": "關於 — Open Educator Web",
+  "AI Settings — Open Educator Web": "AI 設定 — Open Educator Web",
+  "Open Educator Web — Empowering every educator to become a better educator":
+    "Open Educator Web — 讓每一位教育者，都能成為更好的教育者",
+  "Your 60-Second Learning Map": "你的 60 秒學習地圖",
+  "Step 1 of 3 · Teacher ownership": "第 1／3 步 · 教師主導",
+  "Review your classroom bottleneck & choose a hypothesis": "檢視你的課堂瓶頸，選擇一個假設",
+  "Classroom bottleneck:": "課堂瓶頸：", "Evidence snapshot": "證據快照",
+  "Select and edit one working hypothesis": "選擇並修改一個工作假設",
+  "Refine your chosen hypothesis (your wording)": "修飾你選的假設（用你的話）",
+  "Initial classroom note (optional — de-identified only, no names or keys)":
+    "初步課堂筆記（選填——只寫去識別化內容，不要姓名或金鑰）",
+  "Continue to Peer Consent Card →": "繼續到同儕同意卡 →",
+  "Step 2 of 3 · Cross-Origin Consent Card": "第 2／3 步 · 跨來源同意卡",
+  "Inspect & approve what leaves Origin A": "檢查並核准什麼會離開來源 A",
+  "See exactly what would be shared before anything is sent. Nothing leaves this browser until you consent, and consent covers one attempt only.":
+    "在任何東西送出前，先看清楚會分享什麼。未經你同意，什麼都不會離開這個瀏覽器；同意只涵蓋這一次嘗試。",
+  "Replaceable Open Peer Node URL (Origin B)": "可替換的開放同儕節點網址（來源 B）",
+  "Approve & Build Learning Map": "核准並建立學習地圖",
+  "Decline (zero fetch)": "拒絕（不送出任何請求）",
+  "← Back to Step 1": "← 回到第 1 步", "← Revise Hypothesis or Peer URL": "← 修改假設或同儕網址",
+  "Your bottleneck, hypothesis, and notes stay on this device only. You can revise Step 1 or approve later.":
+    "你的瓶頸、假設與筆記只留在這台裝置上。你可以修改第 1 步，或稍後再核准。",
+  "Peer request declined — zero network requests were sent.": "已拒絕同儕請求——未送出任何網路請求。",
+  "Fetching peer resources…": "正在取得同儕資源……",
+  "Peer fetch unavailable — your draft is preserved locally.": "無法取得同儕資源——你的草稿已保存在本機。",
+  "Card 1 · Core Concept": "卡片 1 · 核心概念",
+  "Card 2 · Alternative Peer Viewpoint": "卡片 2 · 同儕替代觀點",
+  "Card 3 · Next-Lesson Experiment": "卡片 3 · 下一堂課實驗",
+  "Open micro-module in Academy": "在學院開啟微模組", "Open experiment designer": "開啟實驗設計",
+  "Export Markdown": "匯出 Markdown", "Export JSON": "匯出 JSON",
+  "AI does not decide for you.": "AI 不替你做決定。",
+  "Deterministic Peer Protocol Demo (No API Key Required)": "規則式同儕協定示範（免 API 金鑰）",
+  "BYOK Session Key Detected · Deterministic Peer Protocol Preview":
+    "偵測到 BYOK 工作階段金鑰 · 規則式同儕協定預覽",
+  "Peer network executes in Caller Browser Runtime · API keys never sent to Peer origin":
+    "同儕網路在呼叫端瀏覽器環境中執行 · API 金鑰絕不送往同儕來源",
+  "Trust & Interop Inspector": "信任與互通檢查器",
+  "Open to verify Origin A & B manifests and Privacy Guard": "開啟以驗證來源 A 與 B 的 manifest 與隱私防護",
+  "Re-check Origin A & B manifests": "重新檢查來源 A 與 B 的 manifest",
+  "Test Privacy Guard": "測試隱私防護",
+  "Fetching Origin A and Origin B agent-manifest.json…": "正在取得來源 A 與 B 的 agent-manifest.json……",
+  "Blocked locally before network fetch": "已在本機阻擋，未送出網路請求", "Approved": "已核准",
+  "One Small Step Next Lesson | Experiment Design": "下一堂課的一小步｜實驗設計",
+  "← Back to learning map": "← 回到學習地圖",
+  "My Hypothesis": "我的假設", "One Change This Lesson": "這堂課只改一件事",
+  "What I'll Observe": "我要觀察什麼", "No-AI Transfer Check": "不用 AI 的遷移檢核",
+  "After-Class Report": "課後紀錄",
+  "Fill in after class: note what you observed, including counterexamples.":
+    "課後填寫：記下你觀察到的，包括反例。",
+  "Rule-based prefill · Prewritten suggestions, not live AI.": "規則式預填 · 預寫建議，不是即時 AI。",
+  "Generate suggestions with my AI": "用我的 AI 產生建議",
+  "Download experiment Markdown": "下載實驗 Markdown", "Print / Save PDF": "列印／儲存 PDF",
+  "If you use AI, only the bottleneck and hypothesis shown below are sent to your configured model service, never to the peer site. Do not enter names, schools, or other identifying information.":
+    "若使用 AI，只有下方顯示的瓶頸與假設會送往你設定的模型服務，絕不送往同儕網站。請勿輸入姓名、學校或其他可識別資訊。",
+  "Please check the suggestions fit your classroom.": "請確認這些建議符合你的課堂。",
+  "Waiting for your configured model to reply; fields remain editable.":
+    "等待你設定的模型回覆；欄位仍可編輯。",
+  "BYOK live suggestion · Model suggestion received; your edits and after-class report are kept.":
+    "BYOK 即時建議 · 已收到模型建議；你的修改與課後紀錄都會保留。",
+  "No usable live AI suggestion was available; your fields and answers are unchanged, and you can finish or export as is.":
+    "沒有可用的即時 AI 建議；你的欄位與答案未被更動，可以直接完成或匯出。",
+  "A live model suggestion could not be verified.": "即時模型建議無法驗證。",
+  "AI suggestion did not match the planning fields.": "AI 建議與規劃欄位不符。",
+  "Active BYOK provider is not ready.": "目前的 BYOK 服務尚未就緒。",
+  "Add 30 seconds of silent rehearsal before the same pair task; keep prompts and pairings unchanged.":
+    "在同一個配對任務前加 30 秒靜默預演；題目與配對不變。",
+  "Add one removable sentence frame to the same writing task; keep its prompt and time limit unchanged.":
+    "在同一個寫作任務加一個可移除的句型支架；題目與時限不變。",
+  "Assign explicit speaker/listener roles during the same pair task, without changing the prompt.":
+    "在同一個配對任務中明確指派說話者／聆聽者角色，題目不變。",
+  "Count how many learners identify and revise the marked pattern without additional prompting.":
+    "計算有多少學習者在沒有額外提示下，找出並修正被標記的句型。",
+  "Count independent target-language turns during the same time window.":
+    "在相同時間窗內，計算獨立使用目標語言的發言次數。",
+  "Let pairs rehearse one summary line before the usual whole-class reporting.":
+    "讓配對在慣常的全班報告前，先預演一句摘要。",
+  "Limit written feedback to one priority pattern; keep the usual assignment and timing.":
+    "書面回饋只聚焦一個優先句型；作業與時間安排不變。",
+  "On a new task with no prompt or AI assistance, observe whether learners use the target skill independently.":
+    "在一個沒有提示、不用 AI 的新任務中，觀察學習者是否能獨立使用目標技能。",
+  "On a new writing prompt, remove the model or sentence frame. Without AI, note whether learners attempt and accurately use the target form.":
+    "換一個新的寫作題目，移除範例或句型支架。不用 AI，記下學習者是否嘗試並正確使用目標形式。",
+  "Record one independent response or aggregate count relevant to the hypothesis.":
+    "記錄一個與假設相關的獨立回應或整體計數。",
+  "Replace one recognition exercise with one guided sentence-combining exercise; keep the feedback routine unchanged.":
+    "把一個辨識練習換成一個引導式合併句子練習；回饋流程不變。",
+  "Replace one recognition item with an uncued sentence-production item on the same target form.":
+    "把一個辨識題換成同一目標形式的無提示造句題。",
+  "Reserve eight minutes for learners to revise the same work using their existing feedback.":
+    "保留八分鐘，讓學習者用既有回饋修改同一份作業。",
+  "Show comments first and delay the numerical grade until the learner records one revision.":
+    "先顯示評語，延後數字成績，直到學習者記錄一次修改。",
+  "Tally how many learners attempt the target form, and how many attempts are accurate.":
+    "統計有多少學習者嘗試目標形式，以及其中多少次正確。",
+  "Use a new piece of work without the previous comments or AI. Check whether learners independently apply the same revision principle.":
+    "用一份新的作業，不附先前評語、不用 AI。檢查學習者是否能獨立運用同一個修改原則。",
+  "Grammar transfer to free writing": "文法遷移到自由寫作",
+  "Silent pair work & speaking participation": "配對沉默與口說參與",
+  "feedback learners can act on": "學習者能付諸行動的回饋",
+  "They know the grammar. But can they use it?": "他們懂文法。但他們用得出來嗎？",
+  "Multiple-choice accuracy was 86%, while accurate free-writing use was 32%.":
+    "選擇題正確率 86%，自由寫作中的正確使用率卻只有 32%。",
+  "24 of 28 learners (86%) answered the target-grammar multiple-choice items correctly.":
+    "28 位學習者中有 24 位（86%）答對目標文法的選擇題。",
+  "32% accurate use of attempted target structures in 15-minute free writing.":
+    "15 分鐘自由寫作中，嘗試的目標結構有 32% 使用正確。",
+  "Only 9 of 28 learners attempted the target structure more than once.":
+    "28 位學習者中只有 9 位嘗試目標結構超過一次。",
+  "Most learners avoided the target structure or fell back on simpler patterns.":
+    "多數學習者避開目標結構，或退回較簡單的句型。",
+  "Learners have declarative recognition knowledge of the target grammar, but practice has not yet converted it into procedural knowledge they can retrieve while writing.":
+    "學習者對目標文法有陳述性的辨識知識，但練習尚未把它轉化為寫作時能提取的程序性知識。",
+  "Free writing also adds planning demands, so the gap may partly reflect task load rather than knowledge type alone.":
+    "自由寫作也增加了規劃負荷，所以落差可能部分來自任務負荷，而不只是知識類型。",
+  "Some attempted structures were inaccurate even in short sentences, which support alone may not explain.":
+    "有些嘗試的結構即使在短句中也不正確，這不是支架不足就能解釋的。",
+  "Practice and feedback may reward choosing the right option more than producing and revising accurate sentences.":
+    "練習與回饋可能更獎勵選對選項，而不是產出與修改正確的句子。",
+  "Selected-response success may show recognition knowledge that has not yet become procedural, usable knowledge.":
+    "選擇題答對可能只顯示辨識知識，尚未成為程序性、能實際運用的知識。",
+  "In a 10-minute pair speaking task, most pairs go quiet within two minutes or revert to L1 while the same few learners speak during whole-class reporting.":
+    "在 10 分鐘配對口說任務中，多數配對兩分鐘內就安靜下來或改用母語，全班報告時也總是同樣幾位學習者發言。",
+  "Only the same few confident learners volunteer when whole-class sharing is open-ended.":
+    "全班開放分享時，只有同樣幾位有自信的學習者自願發言。",
+  "Pairs stall or fall silent after the first exchange.": "配對在第一次交換後就停滯或沉默。",
+  "The same few voices carry whole-class turns.": "全班發言總是由同樣幾位學習者承擔。",
+  "Pair tasks lack clear turn-taking roles and a real information gap, so learners can finish or stay silent without needing to speak.":
+    "配對任務缺乏明確的輪流角色與真正的資訊差，學習者不開口也能結束或保持沉默。",
+  "Learners lack silent formulation time and optional sentence starters before speaking, so processing load and hesitation suppress oral output.":
+    "學習者在開口前缺乏靜默組織語言的時間與可選的句型開頭，處理負荷與遲疑抑制了口說產出。",
+  "Anticipating public whole-class correction raises speaking anxiety, causing learners to avoid rehearsing aloud with partners.":
+    "預期會被全班公開糾正提高了口說焦慮，使學習者避免與夥伴出聲預演。",
+  "Quiet pairs may be unsure about task instructions rather than anxious about whole-class sharing.":
+    "安靜的配對可能是不確定任務指示，而不是害怕全班分享。",
+  "Learners check the final grade when work is returned, rarely act on written margin comments, and repeat the same error patterns on the next assignment.":
+    "作業發回時學習者只看最後成績，很少依書面評語行動，下一次作業又重複同樣的錯誤型態。",
+  "Learners check the grade and move on without revising.": "學習者看完成績就翻過去，沒有修改。",
+  "Recurring error patterns persist across consecutive tasks.": "重複的錯誤型態在連續任務中持續出現。",
+  "Comments flag too many errors at once or stay too general, so learners cannot identify one concrete next action.":
+    "評語一次標出太多錯誤，或太籠統，學習者找不出一個具體的下一步。",
+  "Feedback arrives at the end of a graded task with no dedicated in-class revision window, so learners have no immediate use for the comments.":
+    "回饋在已評分的任務結束時才到，沒有專門的課堂修改時間，學習者當下用不上這些評語。",
+  "Displaying a numerical score alongside comments draws learner attention to the grade instead of the diagnostic next step.":
+    "數字分數與評語同時出現，會把學習者的注意力引向成績，而不是診斷性的下一步。",
+  "Some learners check grades due to school reporting pressure rather than indifference to comments.":
+    "有些學習者看成績是因為學校報告的壓力，而不是不在乎評語。",
+  "These are falsifiable hypotheses, not a verdict on the teacher. Accept, edit, or reject each one.":
+    "這些是可推翻的假設，不是對教師的判決。逐一接受、修改或推翻。",
+  "Accept": "接受", "Edit": "修改", "Reject": "推翻", "accepted": "已接受", "edited": "已修改",
+  "rejected": "已推翻", "pending": "待決定",
+  "Search courses": "搜尋課程", "All topics 全部學科": "全部學科", "All skills 全部技能": "全部技能",
+  "Any length 不限時間": "不限時間", "Up to 30 minutes": "30 分鐘以內", "Up to 35 minutes": "35 分鐘以內",
+  "Topic 學科": "學科", "Skill 技能": "技能", "Time 時間": "時間",
+  "Browse all courses": "瀏覽全部課程", "Show featured only": "只顯示精選",
+  "No course matches yet. Try a broader search or filter.": "目前沒有符合的課程。試試更廣的搜尋或篩選。",
+  "Grammar teaching": "文法教學", "Mixed-ability classes": "混程度班級", "Course design": "課程設計",
+  "Feedback": "回饋", "Short courses": "短課程",
+  "Eight short questions about your teaching. This is a self-reflection guide to help you choose where to start — not a validated assessment, and it produces no score, ranking, or certification. Your answers stay on this page; nothing is saved or sent, and no account is needed. You can retake it or ignore the result.":
+    "八個關於你教學的短問題。這是幫助你選擇起點的自我反思指引——不是經效度驗證的評量，不產生分數、排名或證書。你的答案只留在本頁；不會儲存或送出，也不需要帳號。你可以重做，或忽略結果。",
+  "See courses for me": "看適合我的課程", "Retake": "重做", "Ignore and browse instead": "忽略，改為自行瀏覽",
+  "Areas worth exploring first": "值得先探索的領域",
+  "These are starting points from your own answers, not a judgement of your teaching. Change any answer and check again, retake from scratch, or ignore the result entirely.":
+    "這些是依你自己的答案得出的起點，不是對你教學的評斷。改任一答案再檢查、從頭重做，或完全忽略結果都可以。",
+  "No problem — browse the Academy topics or search courses there. Nothing was saved.":
+    "沒問題——瀏覽學院主題或在那裡搜尋課程。什麼都沒有儲存。",
+  "Answer at least one question, or ignore this guide and browse the Academy.":
+    "至少回答一題，或忽略這份指引、直接瀏覽學院。",
+  "For your own growth this term, you most need…": "這學期為了自己的成長，你最需要……",
+  "A clearer picture of my shortfalls before choosing": "在選擇前，先更清楚看見自己的缺口",
+  "One small, finishable step instead of a big plan": "一個小而能完成的步驟，而不是大計畫",
+  "A way to investigate one puzzle in my own classroom": "一個方法，探究自己課堂裡的一個謎題",
+  "Learners choose the right grammar form in exercises but rarely use it in free writing. Your first move is usually…":
+    "學習者在練習中選對文法形式，自由寫作卻很少用。你的第一步通常是……",
+  "Reteach the rule more clearly": "把規則講得更清楚、再教一次",
+  "Add guided production before free writing": "在自由寫作前加引導式產出",
+  "Check whether my goals, evidence, and activities actually align": "檢查我的目標、證據與活動是否真的對齊",
+  "You are starting a new unit. You usually begin by…": "你要開始一個新單元。通常你會先……",
+  "Following the textbook order": "照課本順序走", "Collecting activities and materials": "蒐集活動與教材",
+  "Writing the end-of-unit test": "寫單元結束的測驗",
+  "Several learners stay silent in pair work. You most want to understand…":
+    "好幾位學習者在配對活動中沉默。你最想理解的是……",
+  "What silence can mean in language development": "沉默在語言發展中可能代表什麼",
+  "How participation structures decide who gets to speak": "參與結構如何決定誰能開口",
+  "How my questions open or close thinking time": "我的提問如何開啟或關閉思考時間",
+  "After you return marked work, learners mostly…": "批改作業發回後，學習者大多……",
+  "Look at the grade and move on": "看完成績就翻過去",
+  "Ask what to fix, and I am not sure how to answer briefly": "問要改什麼，而我不確定怎麼簡短回答",
+  "Use feedback and revise": "運用回饋並修改",
+  "Your class spans a wide range of levels. Planning feels hardest when…":
+    "你的班級程度落差很大。規劃最困難的時候是……",
+  "One task has to work for everyone at once": "一個任務要同時適合所有人",
+  "One task has to work for everyone at once.": "一個任務要同時適合所有人。",
+  "Learners need more than one way into the same task": "學習者需要不只一種進入同一任務的方式",
+  "Fine — my bigger gap is elsewhere": "還好——我更大的缺口在別處",
+  "An AI tool drafts a worksheet for tomorrow's lesson. You…": "AI 工具為明天的課草擬了一份學習單。你會……",
+  "Use it after a quick skim": "快速瀏覽後就用", "Avoid AI materials altogether": "完全不用 AI 教材",
+  "Pronunciation work in your lessons is mostly…": "你的課堂發音練習大多是……",
+  "Repeat-after-me drills": "跟讀練習", "Opening the course…": "正在開啟課程……",
+  "Choose a course from the Academy, the Library, or the course search above, and it opens here as a full lesson: outcomes, sections, a practice task, and reflection.":
+    "從學院、圖書館或上方課程搜尋選一門課，它會在這裡開啟為完整課程：學習成果、章節、練習任務與反思。",
+  "That course could not be found. Choose one from the Academy or Library.":
+    "找不到那門課程。請從學院或圖書館選一門。",
+  "The course could not be loaded. Please reload the page.": "課程無法載入。請重新整理頁面。",
+  "Course navigation": "課程導覽", "← Previous course": "← 上一門課", "Next course →": "下一門課 →",
+  "Start here: check your prior knowledge": "從這裡開始：檢查你的先備知識",
+  "Learning outcomes": "學習成果", "What you will be able to do": "你將能夠做到的事",
+  "Key concepts": "關鍵概念", "Core concepts": "核心概念", "Teaching case": "教學案例",
+  "Guided practice": "引導練習", "Practice task for your next lesson": "下一堂課的練習任務",
+  "Independent practice": "獨立練習", "Reflection questions": "反思問題",
+  "Course information": "課程資訊", "Further reading": "延伸閱讀",
+  "Related concepts": "相關概念", "Explore in Knowledge": "在知識庫探索",
+  "Your progress in this course (saved on this device)": "你在這門課的進度（存在這台裝置上）",
+  "I read the outcomes and essential question": "我讀了學習成果與核心問題",
+  "I worked through the core sections": "我讀完了核心章節",
+  "I compared the teaching case with my classroom": "我把教學案例與我的課堂做了對照",
+  "I did the practice task in a real lesson": "我在真實課堂中做了練習任務",
+  "I answered the reflection questions": "我回答了反思問題", "Course complete": "課程完成",
+  "Course complete. Take the practice evidence into a growth cycle.":
+    "課程完成。把練習證據帶進一個成長循環吧。",
+  "Design one unit backwards: results first, evidence second, activities last. You write every word; ask the assistant for a second opinion only if you want one.":
+    "逆向設計一個單元：先成果、再證據、後活動。每個字都由你寫；想要第二意見時再問助理。",
+  "Your design": "你的設計", "Stage 1 — Desired results": "階段 1 — 期望成果",
+  "Stage 2 — Evidence": "階段 2 — 證據", "Stage 3 — Learning plan": "階段 3 — 學習計畫",
+  "Unit or lesson title": "單元或課程標題", "Untitled unit design": "未命名的單元設計",
+  "Transfer goal — what learners will do independently": "遷移目標——學習者能獨立做到的事",
+  "Enduring understanding": "持久理解", "Essential question": "核心問題",
+  "Essential questions (one per line)": "核心問題（每行一個）",
+  "Knowledge and skills learners need": "學習者需要的知識與技能",
+  "Performance evidence — what will show the goal is met": "表現證據——什麼能顯示目標達成",
+  "Other evidence (checks during learning)": "其他證據（學習過程中的檢核）",
+  "Rubric — how you will judge quality, dimension by dimension": "評量規準——你如何逐面向判斷品質",
+  "Learning plan — sequence of activities and scaffolds": "學習計畫——活動與鷹架的順序",
+  "Alignment check": "一致性檢查",
+  "Stage 1: name the transfer goal — what learners will do independently.":
+    "階段 1：寫下遷移目標——學習者能獨立做到的事。",
+  "Stage 1: state the enduring understanding behind the goal.": "階段 1：陳述目標背後的持久理解。",
+  "Stage 1: essential questions help learners see why this matters.":
+    "階段 1：核心問題幫助學習者看見為什麼這件事重要。",
+  "Stage 2: define performance evidence before choosing activities.":
+    "階段 2：在選擇活動前，先定義表現證據。",
+  "Stage 2: add rubric dimensions so quality is judgeable before teaching.":
+    "階段 2：加入規準面向，讓品質在教學前就能判斷。",
+  "Stage 3: sketch the learning sequence that produces the Stage 2 evidence.":
+    "階段 3：勾勒能產出階段 2 證據的學習順序。",
+  "Stage 3: say how scaffolds fade, or support may become a ceiling.":
+    "階段 3：說明鷹架如何撤除，否則支持可能變成天花板。",
+  "No missing links found. Judge quality against your rubric and classroom evidence.":
+    "未發現缺漏的連結。請依你的規準與課堂證據判斷品質。",
+  "New design": "新設計", "Save draft in this browser": "把草稿存在這個瀏覽器",
+  "Saved designs on this device": "這台裝置上儲存的設計", "Open": "開啟",
+  "Design reopened for editing.": "設計已重新開啟，可編輯。",
+  "None yet. Save a draft and it will be listed here and in My Growth.":
+    "目前還沒有。儲存一份草稿，它會列在這裡與「我的成長」中。",
+  "Draft saved in this browser. It appears in your My Growth record.":
+    "草稿已存在這個瀏覽器，會出現在你的「我的成長」紀錄中。",
+  "Refresh dashboard": "重新整理儀表板",
+  "Export my record (Markdown)": "匯出我的紀錄（Markdown）",
+  "Export my record (JSON)": "匯出我的紀錄（JSON）",
+  "Delete everything on this device": "刪除這台裝置上的全部資料",
+  "Dashboard refreshed from this device's records.": "儀表板已依這台裝置的紀錄重新整理。",
+  "Nothing here yet — and nothing is invented to fill the space. Save a growth cycle, start a course, or draft a unit design, and your own record will appear here, on this device only.":
+    "這裡目前還沒有東西——也不會捏造內容來填滿。儲存一個成長循環、開始一門課程，或草擬一個單元設計，你自己的紀錄就會出現在這裡，只在這台裝置上。",
+  "Your timeline": "你的時間軸", "Next actions": "下一步行動",
+  "Shortfalls and progress by dimension": "各面向的缺口與進步", "No records yet.": "目前還沒有紀錄。",
+  "Delete all learning records, inquiries, drafts, progress and current chat from this browser? AI provider settings are separate.":
+    "要刪除這個瀏覽器中全部學習紀錄、探究、草稿、進度與目前對話嗎？AI 服務設定是分開的。",
+  "All local learning records deleted from this browser.": "這個瀏覽器中的本機學習紀錄已全部刪除。",
+  "Delete cancelled; your records were kept.": "已取消刪除；你的紀錄已保留。",
+  "No saved learning records to export.": "沒有已儲存的學習紀錄可匯出。",
+  "Design one unit backwards in the Studio": "在設計工作室逆向設計一個單元",
+  "Work through the example case, then save your first growth cycle":
+    "走完範例個案，然後儲存你的第一個成長循環",
+  "Continue learning": "繼續學習", "Continue your growth cycle": "繼續你的成長循環",
+  "Resume your design": "接續你的設計", "Saved growth cycle": "已儲存的成長循環",
+  "Growth cycle": "成長循環", "Studio design": "設計工作室作品",
+  "Inquiry in progress": "探究進行中", "Inquiry draft": "探究草稿",
+  "Diagnosis in progress": "診斷進行中", "Review classroom evidence and reflect.": "檢視課堂證據並反思。",
+  "Your saved cycle is in My Growth. Compare new evidence with your baseline.":
+    "你儲存的循環在「我的成長」中。用新證據與你的基準對照。",
+  "My students won't speak": "我的學生不開口",
+  "Silence in pair work, or the same few voices every time.": "配對活動一片沉默，或每次都是同樣幾位發言。",
+  "They pass the grammar test but can't use it": "文法測驗答得對，卻用不出來",
+  "Correct in exercises, inaccurate in free writing or speaking.":
+    "練習中正確，自由寫作或口說卻不正確。",
+  "My lessons feel unstructured": "我的課感覺沒有結構",
+  "Activities happen, but goals, evidence, and activities don't line up.":
+    "活動都有在進行，但目標、證據與活動對不起來。",
+  "I don't know if they're really learning": "我不知道他們是否真的有學到",
+  "Scores arrive too late to change anything in the lesson.": "分數來得太晚，來不及改變課堂中的任何事。",
+  "Learners check the grade and move on without revising.": "學習者看完成績就翻過去，沒有修改。",
+  "My class spans too many levels": "我的班級程度落差太大",
+  "I'm unsure about AI-made materials": "我對 AI 製作的教材不放心",
+  "Worksheets look polished; you want a routine to judge them.":
+    "學習單看起來很精美；你想要一套判斷它們的流程。",
+  "I'm not sure where my gap is": "我不確定自己的缺口在哪裡",
+  "Answer eight short questions and get a starting point.": "回答八個短問題，取得一個起點。",
+  "I have a specific challenge of my own": "我有一個自己具體的挑戰",
+  "Bring de-identified evidence from your classroom and work it through.":
+    "帶來你課堂的去識別化證據，把它處理完。",
+  "Solve a teaching problem": "解決教學問題", "Deepen professional knowledge": "深化教育專業",
+  "Design better courses": "設計更好的課程", "Reflect and keep growing": "持續反思與成長",
+  "Grammar and language knowledge 文法與語言知識": "文法與語言知識",
+  "How languages are learned 語言如何習得": "語言如何習得",
+  "Teaching methods and questioning 教學法與提問": "教學法與提問",
+  "Classroom participation 課室參與": "課室參與",
+  "Assessment and feedback 評量與回饋": "評量與回饋",
+  "Curriculum design 課程設計": "課程設計",
+  "Differentiation and inclusion 差異化與融合": "差異化與融合",
+  "Digital tools and AI 數位工具與 AI": "數位工具與 AI",
+  "Pronunciation and skills teaching 發音與技能教學": "發音與技能教學",
+  "Professional growth and inquiry 專業成長與探究": "專業成長與探究",
+  "Writing pedagogy": "寫作教學", "Scaffolding": "鷹架支持", "Task design": "任務設計",
+  "Cognitive load": "認知負荷", "Assessment alignment": "評量一致性",
+  "Declarative and procedural knowledge": "陳述性與程序性知識",
+  "No matching concepts. Try another word.": "沒有符合的概念。換個詞試試。",
+  "Concepts could not be loaded. You can still use the courses below.":
+    "概念無法載入。你仍可使用下方課程。",
+  "Connected concepts": "相連的概念",
+  "Taught in short courses you can open in the Library below.":
+    "有短課程教這個概念，可在下方圖書館開啟。",
+  "Open a related concept below to keep exploring.": "開啟下方相關概念，繼續探索。",
+  "Evidence": "證據", "Hypotheses — you confirm": "假設——由你確認",
+  "Learn and practise": "學習與練習", "Reflect and progress": "反思與進步",
+  "Example case": "範例個案", "Challenge": "挑戰",
+  "Taiwan junior-high English group class, ages 13–15, CEFR A2, 28 students.":
+    "台灣國中英語團體班，13–15 歲，CEFR A2，28 位學生。",
+  "Baseline evidence": "基準證據",
+  "Observations — de-identified aggregates": "觀察——去識別化整體資料",
+  "Interpretations — not facts": "詮釋——不是事實",
+  "Supporting evidence": "支持證據", "Opposing evidence": "反對證據",
+  "Missing information": "缺少的資訊",
+  "Use as primary hypothesis": "設為主要假設", "Primary hypothesis selected.": "已選定主要假設。",
+  "First skill selected.": "已選定第一項技能。",
+  "Diagnosis hypotheses": "診斷假設", "Hypothesis statement": "假設陳述",
+  "Priority competencies": "優先能力", "Skill to work on first": "先著力的技能",
+  "Skills this touches": "涉及的技能",
+  "Confirm diagnosis": "確認診斷", "Confirm the diagnosis to continue.": "確認診斷以繼續。",
+  "Review every hypothesis before confirming the diagnosis.": "確認診斷前，請檢視每一個假設。",
+  "Choose an accepted or edited hypothesis as the primary hypothesis.":
+    "選一個已接受或已修改的假設作為主要假設。",
+  "Choose one skill linked to the main hypothesis.": "選一項與主要假設相關的技能。",
+  "Diagnosis confirmed by the teacher.": "教師已確認診斷。",
+  "Diagnosis confirmed. Learning-path generation is the next step in the growth cycle.":
+    "診斷已確認。產生學習路徑是成長循環的下一步。",
+  "Build my learning path": "建立我的學習路徑", "Generate learning path": "產生學習路徑",
+  "Learning-path generation stays blocked until the teacher confirms the diagnosis.":
+    "在教師確認診斷前，學習路徑產生功能保持鎖定。",
+  "Next: a short course and a practice task": "下一步：一門短課程與一個練習任務",
+  "Open as a course": "以課程開啟", "Second evidence": "第二次證據",
+  "Second evidence — same measures, after the experiment": "第二次證據——實驗後用相同測量",
+  "Record the second evidence (de-identified aggregates) to continue.":
+    "記錄第二次證據（去識別化整體資料）以繼續。",
+  "Your reflection (de-identified)": "你的反思（去識別化）", "Save reflection": "儲存反思",
+  "Reflection saved for this example case. Review your shortfalls and progress below.":
+    "反思已為此範例個案儲存。請檢視下方的缺口與進步。",
+  "Your shortfalls and progress": "你的缺口與進步",
+  "Cycle complete. Save it from your My Growth tools below to keep it in this browser.":
+    "循環完成。從下方「我的成長」工具儲存它，保留在這個瀏覽器中。",
+  "Back": "上一步", "Next": "下一步", "Finish — review and save below": "完成——在下方檢視並儲存",
+  "Working on your own classroom evidence instead? Start with the assistant":
+    "想處理你自己的課堂證據？從助理開始",
+  "My Growth — saved cycles, export, and deletion": "我的成長 — 已儲存的循環、匯出與刪除",
+  "No saved cycle in this browser yet. Saving asks for confirmation first; API keys and identifiers are excluded.":
+    "這個瀏覽器中還沒有已儲存的循環。儲存前會先要求確認；API 金鑰與識別資訊會被排除。",
+  "No saved cycle loaded.": "未載入已儲存的循環。",
+  "Save growth cycle": "儲存成長循環",
+  "Save this growth cycle in this browser's local storage?": "要把這個成長循環存在這個瀏覽器的本機儲存空間嗎？",
+  "Growth cycle saved in this browser.": "成長循環已存在這個瀏覽器。",
+  "Save cancelled; nothing was stored.": "已取消儲存；什麼都沒有存。",
+  "Delete all local data": "刪除全部本機資料",
+  "Delete cancelled; local data was kept.": "已取消刪除；本機資料已保留。",
+  "Library — short courses you can read now": "圖書館 — 現在就能讀的短課程",
+  "Community — get another viewpoint": "社群 — 取得另一個觀點",
+  "Preview what would be shared": "預覽會分享什麼",
+  "No payload previewed yet.": "尚未預覽任何內容。",
+  "Preview the exact peer payload before consenting.": "同意前，先預覽確切的同儕傳送內容。",
+  "Preview ready. Nothing has been sent; consent is still required.":
+    "預覽已就緒。尚未送出任何東西；仍需要你的同意。",
+  "Consent and get the viewpoint": "同意並取得觀點",
+  "Alternative viewpoint (another perspective, not a replacement diagnosis)":
+    "替代觀點（另一個角度，不是取代診斷）",
+  "Accept peer viewpoint": "接受同儕觀點", "Ignore peer viewpoint": "忽略同儕觀點",
+  "Edited peer viewpoint": "修改後的同儕觀點", "Save edited viewpoint": "儲存修改後的觀點",
+  "Edit the peer viewpoint here before choosing “Save edited viewpoint”.":
+    "在選擇「儲存修改後的觀點」前，先在這裡修改同儕觀點。",
+  "Peer viewpoint accepted as an additional perspective.": "同儕觀點已接受為額外角度。",
+  "Peer viewpoint ignored; your diagnosis is unchanged.": "已忽略同儕觀點；你的診斷不變。",
+  "Edited peer viewpoint saved as an additional perspective.":
+    "修改後的同儕觀點已儲存為額外角度。",
+  "No peer viewpoint to decide on yet.": "目前還沒有同儕觀點需要決定。",
+  "Peer call cancelled; consent was not granted and the draft is preserved.":
+    "同儕呼叫已取消；未給予同意，草稿已保留。",
+  "Assessment — check a diagnosis before you use it": "評量 — 使用診斷前先檢查",
+  "Advanced — check a structured diagnosis (technical)": "進階 — 檢查結構化診斷（技術性）",
+  "Check this diagnosis": "檢查這個診斷",
+  "Got a diagnosis from the assistant? Paste it here to check it before it enters your cycle. Anything invalid is rejected and your draft is kept.":
+    "從助理取得了診斷？貼在這裡，在它進入你的循環前先檢查。任何無效內容都會被拒絕，你的草稿會保留。",
+  "Your real de-identified challenge": "你真實的去識別化挑戰",
+  "Live baseline evidence": "即時基準證據",
+  "Structured diagnosis JSON from the live model": "來自即時模型的結構化診斷 JSON",
+  "Assistant connected to this page.": "助理已連接到本頁。",
+  "Assistant startup failed": "助理啟動失敗",
+  "Assistant needs your AI provider key. Open Assistant settings to add it.":
+    "助理需要你的 AI 服務金鑰。開啟助理設定來加入。",
+  "The assistant could not load. You can still use the page directly.":
+    "助理無法載入。你仍可直接使用本頁。",
+  "Save this growth cycle?": "要儲存這個成長循環嗎？",
+  "This saves the challenge, de-identified evidence summary, and priority competencies in this browser's local storage.":
+    "這會把挑戰、去識別化證據摘要與優先能力存在這個瀏覽器的本機儲存空間。",
+  "Do not save": "不要儲存",
+  "I can help you turn one real classroom challenge into an evidence-based growth cycle. Share de-identified evidence, and we will form testable hypotheses before choosing a small experiment.":
+    "我可以協助你把一個真實的課堂挑戰，轉化為以證據為本的成長循環。分享去識別化證據，我們會先形成可檢驗的假設，再選擇一個小實驗。",
+  "New chat": "新對話",
+  "儲存草稿 · Save draft": "儲存草稿", "儲存本輪 · Save cycle": "儲存本輪",
+  "匯出 · Export JSON": "匯出 JSON",
+  "已儲存在本機 · Saved on this device": "已儲存在本機",
+  "儲存失敗，輸入仍在 · Save failed. Your entries are still here.": "儲存失敗，輸入仍在",
+  "確認已去識別化，儲存在這台裝置？Save anonymized evidence on this device?":
+    "確認已去識別化，儲存在這台裝置？",
+  "請移除聯絡資訊與憑證，限 2000 字。Remove identifiers or credentials. Limit 2,000 characters.":
+    "請移除聯絡資訊與憑證，限 2000 字。",
+  "切換會清除未儲存的輸入。Discard unsaved edits and switch?": "切換會清除未儲存的輸入。要捨棄未儲存的修改並切換嗎？",
+  "接續本機紀錄 · Resume a local record": "接續本機紀錄",
+  "讀取失敗 · Could not load record": "讀取失敗",
+  "無法讀取本機紀錄 · Local storage unavailable": "無法讀取本機紀錄",
+  "請重新選課 · Choose an approved course": "請重新選課",
+  "選一門核准課程 · Choose an approved course": "選一門核准課程",
+  "閱讀選課 · Read selected course": "閱讀選課",
+  "想改善哪個可觀察的表現？ · What should change?": "想改善哪個可觀察的表現？",
+  "起點日期與整體證據 · Baseline date and group evidence": "起點日期與整體證據",
+  "暫時的解釋（可修改或推翻） · Tentative hypothesis": "暫時的解釋（可修改或推翻）",
+  "什麼結果會推翻它？ · What could contradict it?": "什麼結果會推翻它？",
+  "還有哪些可能解釋？ · Other possible explanations or unknowns": "還有哪些可能解釋？",
+  "下次只改哪一件事？ · One change to try in the next lesson": "下次只改哪一件事？",
+  "如何觀察？寫下任務、條件與判準 · Task, conditions and measure": "如何觀察？寫下任務、條件與判準",
+  "證據支持什麼、不能說明什麼？ · What can and can’t you conclude?": "證據支持什麼、不能說明什麼？",
+  "用相同判準再次觀察，記下日期與結果 · Follow-up date and comparable evidence":
+    "用相同判準再次觀察，記下日期與結果",
+  "下一步要保留、調整、停止或改寫假設？ · Keep, adjust, stop or revise? Why?":
+    "下一步要保留、調整、停止或改寫假設？為什麼？",
+  "Save edit": "儲存修改", "in progress": "進行中", "attempt rate": "嘗試率",
+  "How to test it": "如何檢驗", "Error from tool": "工具錯誤",
+  "Practice design": "練習設計", "multiple choice": "選擇題",
+  "API key required": "需要 API 金鑰", "Formative rubric": "形成性評量規準",
+  "Success evidence": "成功證據", "Technical details": "技術細節",
+  "Validation design": "驗證設計", "next-step feedback": "下一步回饋",
+  "Intervention design": "介入設計", "Practice reflection": "練習反思",
+  "status not supplied": "未提供狀態", "Teacher confirmation": "教師確認",
+  "version not supplied": "未提供版本", "Assessment indicators": "評量指標",
+  "Work through the case": "走完這個個案",
+  "學習科學 Learning Sciences": "學習科學", "課程設計 Curriculum Design": "課程設計",
+  "Authentic teaching task": "真實教學任務", "Theory: backward design": "理論：逆向設計",
+  "a four-week growth plan": "四週成長計畫", "How to judge your design": "如何判斷你的設計",
+  "Theory and research link": "理論與研究連結", "Junior-high English class": "國中英語班",
+  "Origin B (Open Peer Node)": "來源 B（開放同儕節點）",
+  "Origin A (Teacher Workspace)": "來源 A（教師工作區）",
+  "timely formative evidence": "及時的形成性證據",
+  "教學設計 Instructional Design": "教學設計", "英語語言學 English Linguistics": "英語語言學",
+  "Recent practice task types": "近期的練習任務類型", "Skipped when time is short": "時間不足時跳過",
+  "starting from the evidence": "從證據出發", "accurate target-grammar use": "目標文法的正確使用",
+  "micro-inquiry in one lesson": "一堂課的微型探究",
+  "教育評量 Educational Assessment": "教育評量", "Sentence length distribution": "句子長度分布",
+  "Workspace integration failed": "工作區整合失敗", "hearing the difference first": "先聽出差異",
+  "教育心理學 Educational Psychology": "教育心理學",
+  "Diagnostic hypothesis quality": "診斷假設品質", "Memory and retrieval practice": "記憶與提取練習",
+  "Spacing of productive practice": "產出練習的間隔",
+  "a decision routine you control": "由你掌控的決策流程",
+  "choosing one small growth step": "選擇一個小的成長步驟",
+  "教育學基礎 Foundations of Education": "教育學基礎",
+  "Writing prompt and instructions": "寫作題目與指示",
+  "many entry points in one lesson": "一堂課多個入口",
+  "structuring pair and group work": "結構化配對與小組活動",
+  "turning a strength into inquiry": "把優勢轉化為探究",
+  "Checking Origin A & B manifests…": "正在檢查來源 A 與 B 的 manifest……",
+  "Learning evidence interpretation": "學習證據詮釋",
+  "goals, evidence, then activities": "先目標、再證據、後活動",
+  "how language learning progresses": "語言學習如何進展",
+  "Example case below, step by step.": "下方範例個案，一步步走。",
+  "One-target comment-first revision": "單一目標、評語優先的修改",
+  "questions that give thinking room": "給思考空間的提問",
+  "英語學科教學專業 English Subject Pedagogy": "英語學科教學專業",
+  "Licensing information not supplied": "未提供授權資訊",
+  "Think-write, role-switch pair talk": "思考—書寫、角色互換配對對話",
+  "第二語言習得 Second Language Acquisition": "第二語言習得",
+  "choosing the tool after the purpose": "先定目的、再選工具",
+  "教育研究方法 Educational Research Methods": "教育研究方法",
+  "語言教學法 Language Teaching Methodology": "語言教學法",
+  "Planning time and supports available": "可用的規劃時間與支持",
+  "designing from the evidence you want": "從你想要的證據出發設計",
+  "How support fades toward independence": "支持如何逐步撤除、邁向獨立",
+  "Actionable feedback & learner revision": "可行動的回饋與學習者修改",
+  "auditing AI output before you delegate": "委派前先稽核 AI 產出",
+  "seeing the learner behind the evidence": "看見證據背後的學習者",
+  "Revise — feedback is a strength of mine": "修改——回饋是我的優勢",
+  "Wait for the current attempt to finish.": "請等待目前的嘗試完成。",
+  "grammar taught as choice, not rule list": "文法教成選擇，不是規則表",
+  "語言測驗與評量 Language Testing and Assessment": "語言測驗與評量",
+  "Discarded response to a deleted request.": "已捨棄對已刪除請求的回應。",
+  "One-lesson productive grammar experiment": "一堂課的產出型文法實驗",
+  "designing more than one door into a task": "為任務設計不只一個入口",
+  "evidence during learning, not only after": "學習過程中的證據，不只是結束後",
+  "De-identified aggregate baseline evidence": "去識別化整體基準證據",
+  "Feedback focus and revision opportunities": "回饋焦點與修改機會",
+  "Backward-design draft saved on this device": "逆向設計草稿已存在這台裝置",
+  "What would you change in your next lesson?": "你的下一堂課會改變什麼？",
+  "教育哲學與倫理 Philosophy and Ethics of Education": "教育哲學與倫理",
+  "Pick tools first, then work out the purpose": "先挑工具，再想目的",
+  "sound-contrast activities that fit a lesson": "適合一堂課的聲音對比活動",
+  "Transfer: try an unfamiliar skill or context": "遷移：在不熟悉的技能或情境中試試",
+  "Choose the skill to work on first, then save.": "先選要著力的技能，再儲存。",
+  "guided sentence-combining before free writing": "自由寫作前的引導式合併句子",
+  "Accuracy in untimed guided sentence production": "不限時引導造句的正確率",
+  "班級經營與課室互動 Classroom Management and Interaction": "班級經營與課室互動",
+  "Synthetic test payload with email and secret key.": "含電子郵件與密鑰的合成測試內容。",
+  "Your backward-design draft, saved on this device.": "你的逆向設計草稿，存在這台裝置上。",
+  "差異化與融合教育 Differentiation and Inclusive Education": "差異化與融合教育",
+  "教材設計與資源發展 Materials Design and Resource Development": "教材設計與資源發展",
+  "教學實習與反思實踐 Teaching Practicum and Reflective Practice": "教學實習與反思實踐",
+  "Correct on the grammar test, inaccurate in free writing": "文法測驗正確，自由寫作不正確",
+  "Role-assigned pair work with 30-second silent rehearsal": "指派角色的配對活動，含 30 秒靜默預演",
+  "That course is not available yet. Choose another skill.": "那門課程尚不可用。請選另一項技能。",
+  "數位教育與人工智慧 Digital Education and Artificial Intelligence": "數位教育與人工智慧",
+  "Learners look at the grade and move on without revising.": "學習者看完成績就翻過去，沒有修改。",
+  "Whether learners can explain the rule in their own words": "學習者能否用自己的話解釋規則",
+  "教育政策、法規與學生權益 Educational Policy, Law, and Student Rights": "教育政策、法規與學生權益",
+  "Not exposed to JS (same-origin or CORS-restricted header)": "未暴露給 JS（同來源或 CORS 限制的標頭）",
+  "Turn marked work into a next step learners actually take.":
+    "把批改過的作業變成學習者真的會走的下一步。",
+  "No short course matches that skill yet. Try another skill.":
+    "目前沒有符合該技能的短課程。請試另一項技能。",
+  "Short courses could not be loaded. Please reload the page.": "短課程無法載入。請重新整理頁面。",
+  "learners cannot understand the writing task after modelling": "示範後學習者仍不理解寫作任務",
+  "Fresh teacher consent is required for this exact peer payload.":
+    "這份確切的同儕傳送內容需要教師重新同意。",
+  "Look for small evidence during the lesson, not only at the end":
+    "在課堂過程中找小證據，不只是結束時",
+  "attempt rate rises but accurate use does not after two lessons":
+    "兩堂課後嘗試率上升，但正確使用率沒有",
+  "Your teaching challenge (blank, separate from the example case)":
+    "你的教學挑戰（空白，與範例個案分開）",
+  "教師語言能力與課堂語言 Teacher Language Proficiency and Classroom Language":
+    "教師語言能力與課堂語言",
+  "I am not sure what evidence would show progress for each learner":
+    "我不確定什麼證據能顯示每位學習者的進步",
+  "One-target comment-only feedback with 8-minute in-class revision":
+    "單一目標、只有評語的回饋，含 8 分鐘課堂修改",
+  "Plan one lesson that learners at different levels can all enter.":
+    "規劃一堂不同程度的學習者都能進入的課。",
+  "Help learners choose a form for a meaning, not only repeat a rule.":
+    "幫助學習者依意義選擇形式，而不只是重複規則。",
+  "Learners check the number first and skip reading explanatory comments.":
+    "學習者先看分數，跳過說明性評語。",
+  "教師專業關係、職涯與福祉 Professional Relationships, Career, and Teacher Wellbeing":
+    "教師專業關係、職涯與福祉",
+  "Teacher defines attempt rate and accurate-use rate before the experiment.":
+    "教師在實驗前定義嘗試率與正確使用率。",
+  "Diagnosis confirmed by the teacher. Learning-path generation is now unlocked.":
+    "教師已確認診斷。學習路徑產生功能已解鎖。",
+  "Group language classes where pair work stalls or the same few voices dominate.":
+    "配對活動停滯、或總是同樣幾位發言的團體語言班。",
+  "Have pairs rehearse one shared takeaway before inviting whole-class reporting.":
+    "邀請全班報告前，讓配對先預演一個共同重點。",
+  "Ask learners to underline the exact change made before submitting the revision.":
+    "請學習者在繳交修改前，劃出確切改了什麼。",
+  "Higher-proficiency learners might prefer broader feedback across multiple areas.":
+    "程度較高的學習者可能偏好跨多個面向的廣泛回饋。",
+  "Language classes where marked work is glanced at for the score without revision.":
+    "批改作業只被瞄一眼分數、沒有修改的語言班。",
+  "No parallel-task difficulty check yet, so change cannot be read as causal proof.":
+    "尚未做平行任務難度檢核，所以變化不能解讀為因果證明。",
+  "Immediate cold-start speaking demands planning ideas and language simultaneously.":
+    "立即冷啟動口說要求同時規劃想法與語言。",
+  "Learners may also misunderstand the comments even when revision time is provided.":
+    "即使提供修改時間，學習者也可能誤解評語。",
+  "Stage 2 evidence is defined; check it shows independent use, not only recognition.":
+    "階段 2 證據已定義；檢查它顯示的是獨立使用，而不只是辨識。",
+  "Collect one short exit paragraph and tally both attempt rate and accurate-use rate.":
+    "蒐集一段短的離堂段落，統計嘗試率與正確使用率。",
+  "Confirm the diagnosis first; then complete the module practice task and reflection.":
+    "先確認診斷；再完成模組練習任務與反思。",
+  "Recognition accuracy is high while productive accurate use and attempt rate are low.":
+    "辨識正確率高，產出型正確使用與嘗試率卻低。",
+  "Teacher links the recognition–production gap to procedural knowledge and writing load.":
+    "教師把辨識—產出落差連結到程序性知識與寫作負荷。",
+  "Assign explicit Speaker A and Listener-Summarizer B roles with a timed 2-minute switch.":
+    "明確指派說話者 A 與聆聽—摘要者 B 角色，計時 2 分鐘互換。",
+  "Silence sets in quickly when pairs share identical prompts with no role accountability.":
+    "當配對共用相同題目、又沒有角色責任時，沉默很快出現。",
+  "Build an 8-minute in-class revision window for learners to rewrite two target sentences.":
+    "安排 8 分鐘課堂修改時間，讓學習者重寫兩個目標句子。",
+  "Fluent learners may not need starters, while task motivation could be the larger factor.":
+    "流利的學習者可能不需要句型開頭，任務動機可能是更大的因素。",
+  "Design a unit whose goals, evidence, and activities align — then test it in a real lesson.":
+    "設計一個目標、證據與活動一致的單元——再到真實課堂中驗證。",
+  "Request an alternative diagnostic viewpoint and one practice from another teaching context.":
+    "請求一個替代診斷觀點，以及一個來自不同教學情境的練習。",
+  "Language group class where marked assignments and written comments are returned to learners.":
+    "批改作業與書面評語會發回給學習者的語言團體班。",
+  "Language group class where pair and group speaking stalls or relies on a few vocal learners.":
+    "配對與小組口說停滯、或依賴少數敢說的學習者的語言團體班。",
+  "Transfer case still needs stronger use of opposing evidence before choosing an intervention.":
+    "遷移個案在選擇介入前，仍需要更充分運用反對證據。",
+  "Some learners may still stay quiet even with assigned roles if the language load is too high.":
+    "若語言負荷太高，即使指派角色，有些學習者仍可能保持沉默。",
+  "Dense corrections overload learners and rarely translate into self-correction on the next draft.":
+    "密集的糾正讓學習者負荷過重，很少轉化為下一稿的自我修正。",
+  "Free writing may overload planning and language control, so learners avoid the target structure.":
+    "自由寫作可能讓規劃與語言控制負荷過重，學習者因此避開目標結構。",
+  "Reserve 8 minutes of class time to revise two targeted sentences before recording a final score.":
+    "保留 8 分鐘課堂時間修改兩個目標句子，再記錄最終分數。",
+  "Sharing blocked. Only a de-identified OEW peer summary is supported. Decline to continue locally.":
+    "分享已被阻擋。只支援去識別化的 OEW 同儕摘要。拒絕即可在本機繼續。",
+  "Example case with illustrative aggregate data — not measured results and not current student data.":
+    "範例個案使用示意性整體資料——不是測量結果，也不是目前的學生資料。",
+  "Give 30 seconds of silent note-taking plus two optional sentence starters before pair work begins.":
+    "配對活動開始前，給 30 秒靜默做筆記，加上兩個可選的句型開頭。",
+  "Send this example summary once for a rule-based alternative viewpoint and practice. No model call.":
+    "把這份範例摘要送出一次，換取規則式的替代觀點與練習。不呼叫模型。",
+  "Errors persist in longer sentences, where feedback on final answers may not have required revision.":
+    "錯誤在較長句子中持續存在；對最終答案的回饋可能未曾要求修改。",
+  "Exported from this device. Dimensions are against my own baseline — not a ranking or a total score.":
+    "從這台裝置匯出。各面向以我自己的基準為準——不是排名或總分。",
+  "Limit written feedback to one priority pattern and track accurate revisions.":
+    "書面回饋只聚焦一個優先句型，並追蹤正確的修改。",
+  "Research evidence and applicability conditions have not yet been checked against an approved source.":
+    "研究證據與適用條件尚未對照核准來源查核。",
+  "Replace one 5-minute multiple-choice exercise with guided sentence-combining using the target grammar.":
+    "把一個 5 分鐘選擇題練習，換成使用目標文法的引導式合併句子。",
+  "When work is already closed and graded, learners treat comments as retrospective rather than actionable.":
+    "當作業已經結案評分，學習者把評語當回顧，而不是可行動的指引。",
+  "Return drafts with one prioritized, actionable comment and hold the numerical grade until after revision.":
+    "發回草稿時只給一個優先、可行動的評語，數字成績延到修改後。",
+  "In a 15-minute free-writing task, accurate use of the target grammar was 32% of attempted target structures.":
+    "在 15 分鐘自由寫作任務中，目標文法的正確使用占嘗試目標結構的 32%。",
+  "Return comment-only drafts for one lesson cycle and release grades after learners log one concrete revision.":
+    "一個教學循環只發回評語版草稿，學習者記錄一次具體修改後再公布成績。",
+  "The baseline does not show what feedback learners actually received or whether they revised earlier writing.":
+    "基準資料未顯示學習者實際收到什麼回饋，或是否修改了先前的寫作。",
+  "Your draft is preserved. Try again later with a new consent preview, or continue without the peer viewpoint.":
+    "你的草稿已保留。稍後用新的同意預覽再試，或不使用同儕觀點繼續。",
+  "Common aggregate error patterns were verb-form errors after time markers and missing agreement in longer sentences.":
+    "常見的整體錯誤型態是時間標記後的動詞形式錯誤，以及長句中缺少一致性。",
+  "Let pairs rehearse one shared summary line before nominating any report and note whether quieter pairs participate.":
+    "點名報告前，讓配對預演一句共同摘要，並記下較安靜的配對是否參與。",
+  "Preset case (derived from NEEDS: feedback-ignored) · Deterministic classroom hypotheses — edit to match your class.":
+    "預設個案（源自需求：回饋被忽略）· 規則式課堂假設——請修改以符合你的班級。",
+  "Multiple-choice items supplied four options; free writing required simultaneous content planning and language control.":
+    "選擇題提供四個選項；自由寫作要求同時規劃內容與控制語言。",
+  "Preset case (derived from NEEDS: students-not-speaking) · Deterministic classroom hypotheses — edit to match your class.":
+    "預設個案（源自需求：學生不開口）· 規則式課堂假設——請修改以符合你的班級。",
+  "Give pairs a new prompt without sentence starters or AI. Observe who takes an independent turn using the target language.":
+    "給配對一個新題目，不提供句型開頭、不用 AI。觀察誰能獨立用目標語言發言。",
+  "Strengthen diagnostic transfer: require opposing evidence and a parallel-task check before selecting the next intervention.":
+    "強化診斷遷移：選擇下一個介入前，要求反對證據與平行任務檢核。",
+  "Only 9 of 28 learners attempted the target structure more than once; most others avoided it or used a simpler known pattern.":
+    "28 位學習者中只有 9 位嘗試目標結構超過一次；多數其他人避開它，或使用較簡單的已知句型。",
+  "Add 30 seconds of silent keyword jotting plus two optional starters, then compare speaking duration with the previous lesson.":
+    "加 30 秒靜默寫關鍵字與兩個可選開頭，再與上一堂課比較口說時長。",
+  "Read a short course here, then do its practice task in your next lesson. Further-reading links are at the end of each course.":
+    "在這裡讀一門短課程，再到你的下一堂課做它的練習任務。延伸閱讀連結在每門課的結尾。",
+  "Teacher now separates selected-response accuracy from free-writing accurate use instead of treating the test score as mastery.":
+    "教師現在把選擇題正確率與自由寫作正確使用分開看，不再把測驗分數當成精熟。",
+  "Illustrative example case. The two figures have different denominators: learners in the first, attempted target structures in the second.":
+    "示意性範例個案。兩個數字分母不同：第一個是學習者人數，第二個是嘗試的目標結構數。",
+  "Request another viewpoint on this challenge and one practice from a different teaching context. Nothing leaves this browser in this preview.":
+    "請求另一個觀點看這個挑戰，以及一個來自不同教學情境的練習。此預覽中，什麼都不會離開這個瀏覽器。",
+  "Fetch the peer public catalog (14 approved micro-modules) and request one alternative diagnostic viewpoint using only the de-identified summary below.":
+    "取得同儕公開目錄（14 個核准微模組），並只用下方去識別化摘要請求一個替代診斷觀點。",
+  "Tally how many learners produce an accurate targeted revision in class and check whether the same error drops on the next ungraded draft — no AI needed.":
+    "統計有多少學習者在課堂中做出正確的目標修改，並檢查同樣錯誤在下一份未評分草稿中是否減少——不需要 AI。",
+  "Return drafts with a single actionable comment, hold the numerical grade until after an 8-minute in-class revision, and have learners underline their change.":
+    "發回草稿時只給一個可行動評語，數字成績延到 8 分鐘課堂修改後，並讓學習者劃出自己的修改。",
+  "For structured output from a model: paste the challenge, de-identified evidence, and the structured diagnosis. Invalid output is rejected and your draft is kept.":
+    "用於模型的結構化輸出：貼上挑戰、去識別化證據與結構化診斷。無效輸出會被拒絕，你的草稿會保留。",
+  "No exact keyword match; using the open grammar-transfer preset as a deterministic starting scaffold (no LLM called). Edit any hypothesis below to fit your class.":
+    "沒有完全符合的關鍵字；使用公開的文法遷移預設情境作為規則式起始鷹架（未呼叫 LLM）。修改下方任一假設以符合你的班級。",
+  "Give 30 seconds to jot two keywords, assign Speaker A and Summarizer B roles with a 2-minute switch, and let pairs rehearse one line before any whole-class sharing.":
+    "給 30 秒寫兩個關鍵字，指派說話者 A 與摘要者 B 角色、2 分鐘互換，讓配對在全班分享前預演一句話。",
+  "Task conditions differed: multiple-choice items gave four options and no time pressure; free writing required learners to plan content and language at the same time.":
+    "任務條件不同：選擇題給四個選項且無時間壓力；自由寫作要求學習者同時規劃內容與語言。",
+  "Replace one recognition exercise with guided sentence-combining, focused feedback, and immediate revision; compare accurate use and attempt rate in a parallel free-writing task.":
+    "把一個辨識練習換成引導式合併句子、聚焦回饋與立即修改；在平行自由寫作任務中比較正確使用率與嘗試率。",
+  "Parallel free-writing sample (illustrative): accurate target-grammar use rose from 32% to 54% of attempted structures, and 17 of 28 learners attempted the structure more than once.":
+    "平行自由寫作樣本（示意）：目標文法正確使用從嘗試結構的 32% 上升到 54%，28 位學習者中有 17 位嘗試該結構超過一次。",
+  "Practice and feedback design mainly train and reward selected-response recognition, with too little productive retrieval, revision, and feedback on accurate grammar use in writing.":
+    "練習與回饋設計主要訓練並獎勵選擇題辨識，產出型提取、修改，以及針對寫作中文法正確使用的回饋太少。",
+  "Compare the same learners on multiple-choice, guided sentence-combining, and short free writing; if guided production is much stronger than free writing, procedural retrieval under writing load is implicated.":
+    "比較同一批學習者在選擇題、引導式合併句子與短自由寫作的表現；若引導產出遠強於自由寫作，問題可能在寫作負荷下的程序性提取。",
+  "24 of 28 learners (86%) answered target-grammar multiple-choice items correctly; accurate use in 15-minute free writing was 32% of attempted structures; only 9 of 28 attempted the target structure more than once.":
+    "28 位學習者中有 24 位（86%）答對目標文法選擇題；15 分鐘自由寫作的正確使用占嘗試結構的 32%；28 位中只有 9 位嘗試目標結構超過一次。",
+  "Another possibility is that learners ignore written comments because grades close the task and too many edits compete for attention — shifting to one prioritized comment plus an in-class revision window tests whether timing and scope are the bottleneck.":
+    "另一個可能是學習者忽略書面評語，因為成績讓任務結案、太多修改又爭奪注意力——改成一個優先評語加課堂修改時間，可以檢驗時機與範圍是否為瓶頸。",
+  "Learners answer grammar multiple-choice items correctly, but cannot use the same target grammar accurately in free writing. The teacher needs to work out whether the gap reflects knowledge that is only recognisable, task conditions, or practice and feedback design — without treating the selected-response score as proof of usable grammar.":
+    "學習者答對文法選擇題，卻無法在自由寫作中正確使用同一目標文法。教師需要釐清落差反映的是只能辨識的知識、任務條件，還是練習與回饋設計——而不把選擇題分數當成能運用文法的證明。",
+};
+export const ZH_PATTERNS = [
+  [/^(\d+) courses? found\.$/, "找到 $1 門課程。"],
+  [/^(\d+) of (\d+) steps (completed|done)\.?$/, "已完成 $1／$2 步。"],
+  [/^Step (\d+) of (\d+): (.+)$/, (m) => `第 ${m[1]}／${m[2]} 步：${translateText(m[3])}`],
+  [/^About (\d+) min(utes)?$/, "約 $1 分鐘"],
+  [/^About (\d+) min · (.+)\. Why this one: (.+)\.$/, (m) => `約 ${m[1]} 分鐘 · ${translateText(m[2])}。推薦原因：${translateText(m[3])}。`],
+  [/^(.+) · about (\d+) min · (.+)$/, (m) => `${translateText(m[1])} · 約 ${m[2]} 分鐘 · ${m[3].split(" · ").map(translateText).join(" · ")}`],
+  [/^(.+) — about (\d+) min(utes)?\.? ?(.*)$/, (m) => `${m[1]} — 約 ${m[2]} 分鐘。${m[4] ? translateText(m[4]) : ""}`],
+  [/^Featured courses are shown above\. Search or filter to explore all (\d+) courses\.$/,
+    "上方顯示精選課程。搜尋或篩選即可瀏覽全部 $1 門課程。"],
+  [/^(\d+) saved growth cycle\(s\) · (\d+) course\(s\) started · (\d+) Studio design\(s\)\. Stored only in this browser\.$/,
+    "已儲存 $1 個成長循環 · 已開始 $2 門課程 · $3 份 Studio 設計。只存在這個瀏覽器。"],
+  [/^Continue “(.+)” \((\d+) of (\d+) steps done\)$/, "繼續「$1」（已完成 $2／$3 步）"],
+  [/^Saved (.+)$/, "儲存於 $1"],
+  [/^Decision recorded: (.+)\.$/, (m) => `已記錄決定：${translateText(m[1])}。`],
+  [/^Hypothesis marked (.+)\.$/, (m) => `假設已標記為${translateText(m[1])}。`],
+  [/^Exact de-identified JSON preview for (.+):$/, "即將送往 $1 的去識別化 JSON 完整預覽："],
+  [/^Keyword-routed to nearest open preset \((.+)\) — deterministic local matching \(no LLM called\)\. Edit any hypothesis below to fit your class\.$/,
+    "已依關鍵字對應到最接近的公開預設情境（$1）——本機規則配對（未呼叫 LLM）。可修改下方任一假設以符合你的班級。"],
+  [/^A saved cycle was reloaded from this browser \(saved (.+)\)\. Your earlier decisions are restored where compatible\.$/,
+    "已從這個瀏覽器重新載入儲存的循環（儲存於 $1）。先前的決定已在相容範圍內還原。"],
+  [/^Baseline (\S+) → revised (\S+) \(change ([^)]+)\); independent transfer (\S+)\.(.*)$/,
+    (m) => `基準 ${m[1]} → 修訂後 ${m[2]}（變化 ${m[3]}）；獨立遷移 ${m[4]}。${m[5] ? translateText(m[5].trim()) : ""}`],
+  [/^Essential question: (.+)$/, (m) => `核心問題：${translateText(m[1])}`],
+  [/^Estimated Time: (\d+) min$/, "預估時間：$1 分鐘"],
+  [/^License: (.+)$/, (m) => `授權：${translateText(m[1])}`],
+  [/^Focus skills: (.+)$/, "聚焦技能：$1"],
+  [/^(\d+)\. (.+)$/, (m) => `${m[1]}. ${translateText(m[2])}`],
+  [/^Will send: (.+) \/ (.+)$/, (m) => `將送出：${translateText(m[1])}／${translateText(m[2])}`],
+];
+
+export function translateText(text) {
+  const trimmed = String(text).trim();
+  if (!trimmed) return text;
+  if (Object.hasOwn(ZH, trimmed)) return ZH[trimmed];
+  for (const [pattern, replacement] of ZH_PATTERNS) {
+    const match = pattern.exec(trimmed);
+    if (!match) continue;
+    return typeof replacement === "function"
+      ? replacement(match)
+      : trimmed.replace(pattern, replacement);
+  }
+  return text;
+}
+
+export function getLang(storage = globalThis.localStorage) {
+  try { return storage?.getItem(LANG_KEY) === "zh-Hant" ? "zh-Hant" : "en"; }
+  catch { return "en"; }
+}
+
+export function setLang(lang, storage = globalThis.localStorage) {
+  try { storage?.setItem(LANG_KEY, lang === "zh-Hant" ? "zh-Hant" : "en"); }
+  catch { /* private mode: language simply does not persist */ }
+  return getLang(storage);
+}
+
+const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "TEXTAREA", "CODE", "PRE"]);
+
+export function translateTree(root) {
+  if (!root) return;
+  const doc = root.ownerDocument || root;
+  const walker = doc.createTreeWalker(root, 4 /* NodeFilter.SHOW_TEXT */);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const parent = node.parentElement;
+    if (!parent || SKIP_TAGS.has(parent.tagName) || parent.closest("[data-no-i18n]")) continue;
+    const raw = node.nodeValue;
+    const trimmed = raw.trim();
+    if (!trimmed || !/[A-Za-z]/.test(trimmed)) continue;
+    const translated = translateText(trimmed);
+    if (translated !== trimmed) {
+      node.nodeValue = raw.replace(trimmed, () => translated);
+    }
+  }
+  // Prefilled field values (experiment designer) translate when they are
+  // exactly a known UI string; teacher-typed text matches no entry.
+  for (const el of root.querySelectorAll?.("textarea, input[type='text'], input:not([type])") || []) {
+    if (el.value && Object.hasOwn(ZH, el.value.trim())) el.value = ZH[el.value.trim()];
+  }
+  for (const el of root.querySelectorAll?.("[placeholder], [aria-label], [title]") || []) {
+    for (const attr of ["placeholder", "aria-label", "title"]) {
+      const value = el.getAttribute?.(attr);
+      if (value && /[A-Za-z]/.test(value)) {
+        const translated = translateText(value);
+        if (translated !== value) el.setAttribute(attr, translated);
+      }
+    }
+  }
+}
+
+function mountToggle(doc, lang) {
+  const nav = doc.querySelector("#siteNav");
+  if (!nav || nav.querySelector(".lang-toggle")) return;
+  const wrap = doc.createElement("span");
+  wrap.className = "lang-toggle";
+  wrap.setAttribute("role", "group");
+  wrap.setAttribute("aria-label", "Language / 語言");
+  for (const [value, label] of [["en", "EN"], ["zh-Hant", "繁中"]]) {
+    const button = doc.createElement("button");
+    button.type = "button";
+    button.className = "lang-btn";
+    button.textContent = label;
+    button.setAttribute("aria-pressed", String(lang === value));
+    button.addEventListener("click", () => {
+      if (getLang() === value) return;
+      setLang(value);
+      // Reload so every module renders (or restores) in the chosen language.
+      globalThis.location?.reload();
+    });
+    wrap.append(button);
+  }
+  nav.append(wrap);
+}
+
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  const lang = getLang();
+  document.documentElement.lang = lang;
+  mountToggle(document, lang);
+  if (lang === "zh-Hant") {
+    document.title = translateText(document.title);
+    translateTree(document.body);
+    let applying = false;
+    const observer = new MutationObserver(() => {
+      if (applying) return;
+      applying = true;
+      observer.disconnect();
+      translateTree(document.body);
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+      applying = false;
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+}
