@@ -139,7 +139,7 @@ test("P1-3 dashboard from local records only, honest empty state, no ranking", (
   assert.equal(dash.empty, false);
   assert.equal(dash.timeline.length, 3);
   assert.equal(dash.dimensions[0].change, 1);
-  assert.ok(dash.nextActions.some((a) => a.href.startsWith("#course=")));
+  assert.ok(dash.nextActions.some((a) => a.href.startsWith("academy.html#course=")));
   const md = dashboardMarkdown(records);
   assert.match(md, /not a ranking or a total score/);
   assert.doesNotMatch(md, /total score: \d|rank #/i);
@@ -154,7 +154,7 @@ test("P1-3 dashboard from local records only, honest empty state, no ranking", (
 });
 
 test("priority build is wired into the page without internal language", async () => {
-  const page = await read("index.html");
+  const page = await read("growth.html") + await read("academy.html") + await read("studio.html");
   for (const needle of ["needs-entry.js", "course-reader.js", "studio.js", "dashboard.js",
     'id="needs-entry"', 'id="course-reader-app"', 'id="studio-app"', 'id="portfolio-dashboard"',
     "Start from what you recognise", "#course=backward-design-for-language-teachers"])

@@ -46,7 +46,7 @@ function mount(root) {
   function showCourse() {
     const course = approved.find(m => m.id === controls.moduleId.value);
     read.hidden = !course;
-    if (course) read.href = "#course=" + encodeURIComponent(course.id);
+    if (course) read.href = "academy.html#course=" + encodeURIComponent(course.id);
     else read.removeAttribute("href");
   }
   for (const [key, prompt] of Object.entries(questions)) {

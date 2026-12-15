@@ -37,7 +37,7 @@ export function buildContinueJourney({ cycles = [], courseProgress = {}, studioD
       eyebrow: "Continue learning",
       title: course.title,
       detail: `${completed} of ${total} steps completed`,
-      href: `#course=${course.id}`,
+      href: `academy.html#course=${course.id}`,
       cta: "Continue learning",
     });
   }
@@ -51,7 +51,7 @@ export function buildContinueJourney({ cycles = [], courseProgress = {}, studioD
       eyebrow: "Resume your design",
       title: draft.title?.trim() || "Untitled unit design",
       detail: "Your backward-design draft, saved on this device.",
-      href: "#studio",
+      href: "studio.html",
       cta: "Resume your design",
     });
   }
@@ -66,7 +66,7 @@ export function buildContinueJourney({ cycles = [], courseProgress = {}, studioD
       eyebrow: "Continue your growth cycle",
       title: "Review classroom evidence and reflect.",
       detail: `You left the example case at step ${wizardStep + 1} of 5. Your place is saved in this browser.`,
-      href: "#example-case",
+      href: "growth.html#example-case",
       cta: "Continue your growth cycle",
     });
   } else if (cycles.length) {
@@ -76,8 +76,8 @@ export function buildContinueJourney({ cycles = [], courseProgress = {}, studioD
       kind: "cycle",
       eyebrow: "Continue your growth cycle",
       title: latest.challenge ? String(latest.challenge).slice(0, 120) : "Review classroom evidence and reflect.",
-      detail: "Your saved cycle is in your Portfolio. Compare new evidence with your baseline.",
-      href: "#portfolio",
+      detail: "Your saved cycle is in My Growth. Compare new evidence with your baseline.",
+      href: "growth.html#portfolio",
       cta: "Continue your growth cycle",
     });
   }

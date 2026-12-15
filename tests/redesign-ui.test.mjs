@@ -4,7 +4,7 @@ import test from "node:test";
 
 const read = (p) => readFile(new URL(`../${p}`, import.meta.url), "utf8");
 
-test("Modern Academic shell: tokens, fonts, 5-link English nav, 60-second hero", async () => {
+test("Modern Academic shell: tokens, fonts, page nav, 60-second hero", async () => {
   const page = await read("index.html");
   for (const needle of [
     "design/system/tokens.css", "site.css", "Source+Serif+4", "Noto+Serif+TC",
@@ -18,16 +18,17 @@ test("Modern Academic shell: tokens, fonts, 5-link English nav, 60-second hero",
 
   const navMatch = page.match(/<nav id="siteNav"[^>]*>([\s\S]*?)<\/nav>/);
   assert.ok(navMatch, "primary nav present");
-  const navLinks = [...navMatch[1].matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)]
+  const navLinks = [...navMatch[1].matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
     .map((m) => ({ href: m[1], label: m[2].trim() }));
   assert.deepEqual(navLinks, [
-    { href: "#top", label: "Home" },
-    { href: "#academy", label: "Academy" },
-    { href: "#studio", label: "Studio" },
-    { href: "#portfolio", label: "Portfolio" },
-    { href: "#assistant", label: "AI Settings" },
+    { href: "index.html", label: "Home" },
+    { href: "academy.html", label: "Academy" },
+    { href: "knowledge.html", label: "Knowledge" },
+    { href: "studio.html", label: "Studio" },
+    { href: "growth.html", label: "My Growth" },
+    { href: "about.html", label: "About" },
+    { href: "settings.html", label: "AI Settings" },
   ]);
-  assert.ok(navLinks.length <= 5, "nav has at most 5 links");
 });
 
 test("assistant rethemed to brand pine, no default blue remains", async () => {
@@ -40,13 +41,20 @@ test("assistant rethemed to brand pine, no default blue remains", async () => {
   assert.match(site, /max-width:760px/);
 });
 
-test("existing functionality anchors preserved", async () => {
-  const page = await read("index.html");
-  for (const id of ["example-case-app", "workspace-tools", "knowledge-graph-explorer",
-    "assistant-status", "agent-app", "course-finder", "diagnostic-quiz"])
-    assert.ok(page.includes(`id="${id}"`), id);
+test("existing functionality anchors preserved on their pages", async () => {
+  const owners = {
+    "example-case-app": "growth.html", "workspace-tools": "growth.html",
+    "knowledge-graph-explorer": "knowledge.html",
+    "assistant-status": "settings.html", "agent-app": "settings.html",
+    "course-finder": "academy.html", "diagnostic-quiz": "academy.html",
+    "course-reader-app": "academy.html", "studio-app": "studio.html",
+    "portfolio-dashboard": "growth.html",
+  };
+  for (const [id, file] of Object.entries(owners))
+    assert.ok((await read(file)).includes(`id="${id}"`), `${id} on ${file}`);
+  const settings = await read("settings.html");
   for (const slot of ["header", "chat", "agents", "settings"])
-    assert.ok(page.includes(`data-ns-slot="${slot}"`), slot);
+    assert.ok(settings.includes(`data-ns-slot="${slot}"`), slot);
 });
 
 test("hero: 60-second learning map prompt, CTA, 3 preset chips, and scroll padding", async () => {
@@ -72,8 +80,8 @@ test("hero: 60-second learning map prompt, CTA, 3 preset chips, and scroll paddi
 
 test("explainer band: Origin A teacher workspace & privacy guard / Origin B replaceable peer node", async () => {
   const page = await read("index.html");
-  const home = page.slice(page.indexOf('id="home-view"'), page.indexOf('id="workspace-view"'));
-  const explainer = home.slice(home.indexOf('id="how-it-works"'), home.indexOf('id="about"'));
+  const home = page.slice(page.indexOf('id="main"'), page.indexOf('class="site-footer"'));
+  const explainer = home.slice(home.indexOf('id="how-it-works"'));
   for (const needle of [
     "Origin A",
     "Teacher Workspace",
@@ -83,7 +91,7 @@ test("explainer band: Origin A teacher workspace & privacy guard / Origin B repl
     "open-educator-web.pages.dev",
     "open-educator-peer.pages.dev",
   ]) assert.ok(explainer.includes(needle), needle);
-  assert.doesNotMatch(home, /[\u4e00-\u9fff]/, "no Chinese text in home-view");
+  assert.doesNotMatch(home, /[\u4e00-\u9fff]/, "no Chinese text on homepage");
 });
 
 test("needs-entry and case-of-week modules remain intact", async () => {
@@ -98,5 +106,5 @@ test("needs-entry and case-of-week modules remain intact", async () => {
   assert.equal(c.number, "01");
   assert.deepEqual(c.metrics.map((m) => m.value), ["86%", "32%"]);
   assert.equal(c.question, "What would you change in your next lesson?");
-  assert.deepEqual(c.cta, { label: "Work through the case", href: "#example-case" });
+  assert.deepEqual(c.cta, { label: "Work through the case", href: "growth.html#example-case" });
 });

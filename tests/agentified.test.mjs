@@ -606,11 +606,11 @@ class AgentifiedSiteTest {
    * sentence.
    */
   static async testAssistantSectionIsFilledIn() {
-    const page = await readFile(new URL("../index.html", import.meta.url), "utf8");
-    assert.ok(!page.includes("<Site name>"), "index.html still has a <Site name> to fill in.");
+    const page = await readFile(new URL("../settings.html", import.meta.url), "utf8");
+    assert.ok(!page.includes("<Site name>"), "settings.html still has a <Site name> to fill in.");
     const section = /<section id="assistant"[\s\S]*?<\/section>/.exec(page);
-    assert.ok(section, "index.html has no assistant section.");
-    assert.ok(!section[0].includes("TODO"), "The assistant section in index.html still has a TODO.");
+    assert.ok(section, "settings.html has no assistant section.");
+    assert.ok(!section[0].includes("TODO"), "The assistant section in settings.html still has a TODO.");
   }
 
   /**

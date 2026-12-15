@@ -91,11 +91,13 @@ test("site actions expose learning and instructional systems", () => {
   // Public page is a service IA, not doctrine exposition: the four
   // questions are answered by Academy/Knowledge, Pathways choices, course
   // structure, and diagnosis/agent/peer/portfolio support.
-  const html = readFileSync(new URL("index.html", root), "utf8");
-  for (const needle of ['href="#academy"', 'href="#knowledge"', 'href="#library"',
-    'href="#pathways"', 'href="#studio"', 'href="#assessment"',
-    'href="#portfolio"', 'href="#community"', 'id="example-case-app"',
-    'id="knowledge-graph-explorer"'])
+  const html = ["index.html", "academy.html", "knowledge.html", "studio.html",
+    "growth.html", "about.html", "settings.html"]
+    .map((f) => readFileSync(new URL(f, root), "utf8")).join("\n");
+  for (const needle of ['href="academy.html"', 'href="knowledge.html"',
+    'href="academy.html#find"', 'id="pathways"', 'href="studio.html"',
+    'href="academy.html#diagnostic"', 'href="growth.html"', 'href="#workspace-tools"',
+    'id="example-case-app"', 'id="knowledge-graph-explorer"'])
     assert.ok(html.includes(needle), needle);
   for (const doctrine of ["System 01", "System 02", "System 03",
     "老師們怎麼學", "我們怎麼教", "knowledge consumer",

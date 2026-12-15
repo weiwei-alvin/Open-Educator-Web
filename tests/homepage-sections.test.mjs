@@ -4,9 +4,9 @@ import test from "node:test";
 
 const read = (p) => readFile(new URL(`../${p}`, import.meta.url), "utf8");
 
-test("homepage is focused 60-second learning map; workspaces separated into workspace view", async () => {
+test("homepage is focused 60-second learning map; other areas are their own pages", async () => {
   const page = await read("index.html");
-  const home = page.slice(page.indexOf('id="home-view"'), page.indexOf('id="workspace-view"'));
+  const home = page.slice(page.indexOf('id="main"'), page.indexOf('class="site-footer"'));
   const order = [
     'class="hero"',
     'id="bottleneck-input"',
@@ -14,7 +14,6 @@ test("homepage is focused 60-second learning map; workspaces separated into work
     'id="learning-map-app"',
     'id="trust-inspector-app"',
     'id="how-it-works"',
-    'id="about"',
   ];
   let last = -1;
   for (const needle of order) {
@@ -25,18 +24,15 @@ test("homepage is focused 60-second learning map; workspaces separated into work
   for (const banned of ['id="course-finder"', 'id="diagnostic-quiz"', 'id="example-case-app"',
     'id="knowledge-graph-explorer"', 'id="studio-app"', 'id="agent-app"', "教育學基礎"])
     assert.ok(!home.includes(banned), `${banned} not stacked on homepage`);
-  assert.doesNotMatch(home, /[\u4e00-\u9fff]/, "home-view contains no Chinese text");
-  const workspace = page.slice(page.indexOf('id="workspace-view"'));
-  for (const id of ["pathways", "example-case", "academy", "find", "diagnostic",
-    "course-reader", "knowledge", "studio", "portfolio", "assistant"])
-    assert.ok(workspace.includes(`id="${id}"`), `${id} reachable in workspace`);
-  assert.match(workspace, /href="#top">← Home/);
-  const { routeForHash } = await import("../views.js");
-  for (const hash of ["", "#top", "#how-it-works", "#about"])
-    assert.equal(routeForHash(hash), "home", hash);
+  assert.doesNotMatch(home, /[\u4e00-\u9fff]/, "homepage contains no Chinese text");
+  const { pageForLegacyHash } = await import("../views.js");
+  for (const hash of ["", "#top", "#how-it-works"])
+    assert.equal(pageForLegacyHash(hash), null, hash);
   for (const hash of ["#academy", "#find", "#diagnostic", "#example-case", "#library",
-    "#assessment", "#community", "#studio", "#assistant", "#course=backward-design-for-language-teachers"])
-    assert.equal(routeForHash(hash), "workspace", hash);
+    "#assessment", "#community", "#studio", "#assistant", "#about",
+    "#course=backward-design-for-language-teachers"])
+    assert.ok(pageForLegacyHash(hash)?.endsWith(".html") ||
+      pageForLegacyHash(hash)?.includes(".html#"), hash);
 });
 
 test("continue-journey module builds cards from real local records only", async () => {
@@ -58,7 +54,7 @@ test("continue-journey module builds cards from real local records only", async 
   const saved = buildContinueJourney({
     cycles: [{ challenge: "Grammar in free writing", savedAt: "2026-12-10T00:00:00Z" }],
   });
-  assert.equal(saved[0].href, "#portfolio");
+  assert.equal(saved[0].href, "growth.html#portfolio");
   const finished = buildContinueJourney({
     courseProgress: {
       "backward-design-for-language-teachers": {
@@ -70,9 +66,9 @@ test("continue-journey module builds cards from real local records only", async 
 });
 
 test("07 philosophy manifesto replaces why-this-exists", async () => {
-  const page = await read("index.html");
+  const page = await read("about.html");
   assert.ok(!page.includes("Why this exists"));
-  const section = page.slice(page.indexOf('id="about"'), page.indexOf('id="workspace-view"'));
+  const section = page.slice(page.indexOf('id="about"'));
   for (const needle of ["Our belief", "Great teaching is never finished.",
     "Every educator deserves the opportunity to understand, experiment, reflect, and become better — regardless of their background or resources.",
     "Discover our philosophy", "Empowering every educator to become a better educator.",
@@ -82,12 +78,13 @@ test("07 philosophy manifesto replaces why-this-exists", async () => {
 });
 
 test("reconfiguration: quiz standalone, JSON advanced, AI settings collapsible", async () => {
-  const page = await read("index.html");
+  const page = await read("academy.html");
   const academy = page.slice(page.indexOf('id="academy"'), page.indexOf('id="diagnostic"'));
-  assert.ok(!academy.includes('id="diagnostic-quiz"'), "quiz not inside Academy");
+  assert.ok(!academy.includes('id="diagnostic-quiz"'), "quiz not inside Academy section");
   const diagnostic = page.slice(page.indexOf('id="diagnostic"'), page.indexOf('id="course-reader"'));
   assert.ok(diagnostic.includes('id="diagnostic-quiz"'));
-  assert.match(page, /<details class="assistant-settings">\s*<summary>Assistant settings/);
+  const settings = await read("settings.html");
+  assert.match(settings, /<details class="assistant-settings">\s*<summary>Assistant settings/);
   const integration = await read("workspace-integration.js");
   assert.match(integration, /element\("details", "advanced-check"\)/);
   assert.match(integration, /Advanced — check a structured diagnosis \(technical\)/);

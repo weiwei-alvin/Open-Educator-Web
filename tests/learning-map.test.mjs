@@ -312,10 +312,10 @@ test("BYOK session detection identifies real key and ignores empty or demo senti
   );
 });
 
-test("homepage home-view contains zero Chinese characters and presets match homepage chips", async () => {
+test("homepage contains zero Chinese characters and presets match homepage chips", async () => {
   const html = await readText("index.html");
-  const home = html.slice(html.indexOf('id="home-view"'), html.indexOf('id="workspace-view"'));
-  assert.doesNotMatch(home, /[\u4e00-\u9fff]/, "home-view must contain no Chinese characters");
+  const home = html.slice(html.indexOf('id="main"'), html.indexOf('class="site-footer"'));
+  assert.doesNotMatch(home, /[\u4e00-\u9fff]/, "homepage must contain no Chinese characters");
   for (const preset of Object.values(PRESETS)) {
     assert.ok(home.includes(preset.chipLabel), `chip missing: ${preset.chipLabel}`);
   }

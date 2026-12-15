@@ -395,7 +395,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
     });
     const entry = element("p", "wizard-entry");
     const ownLink = element("a", "", "Working on your own classroom evidence instead? Start with the assistant");
-    ownLink.href = "#assistant";
+    ownLink.href = "settings.html";
     entry.append(document.createTextNode("Example case below, step by step. "), ownLink, document.createTextNode(". Your place here is saved in this browser so you can resume."));
     root.append(progressLine, steps, entry);
     const stepPanels = WIZARD_STEPS.map((label, index) => {
@@ -626,7 +626,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
         focusStepHeading = true;
         render();
       } else {
-        render("Cycle complete. Save it from your Portfolio tools below to keep it in this browser.");
+        render("Cycle complete. Save it from your My Growth tools below to keep it in this browser.");
       }
     });
     nav.append(back, next);

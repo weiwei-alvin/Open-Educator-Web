@@ -137,7 +137,7 @@ export function mountStudio(root, { storage = globalThis.localStorage, download 
     actions.append(
       mk("Save draft in this browser", () => {
         draft = saveDraft(storage, draft);
-        render("Draft saved in this browser. It appears in your Portfolio dashboard.");
+        render("Draft saved in this browser. It appears in your My Growth record.");
       }),
       mk("New design", () => { draft = emptyDraft(); render("New blank design. Unsaved edits to the previous draft are gone."); }),
       mk("Export Markdown", () => download("unit-design.md", draftToMarkdown(draft), "text/markdown")),
@@ -148,7 +148,7 @@ export function mountStudio(root, { storage = globalThis.localStorage, download 
     const savedBox = el("div", "studio-saved");
     savedBox.append(el("h4", "", "Saved designs on this device"));
     if (!saved.length) {
-      savedBox.append(el("p", "muted", "None yet. Save a draft and it will be listed here and in your Portfolio."));
+      savedBox.append(el("p", "muted", "None yet. Save a draft and it will be listed here and in My Growth."));
     } else {
       const list = el("ul", "rows");
       for (const item of [...saved].reverse()) {

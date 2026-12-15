@@ -16,7 +16,7 @@ export const CASES_OF_THE_WEEK = [
     noteEn:
       "Illustrative example case. The two figures have different denominators: learners in the first, attempted target structures in the second.",
     question: "What would you change in your next lesson?",
-    cta: { label: "Work through the case", href: "#example-case" },
+    cta: { label: "Work through the case", href: "growth.html#example-case" },
   },
 ];
 

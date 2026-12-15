@@ -262,6 +262,11 @@ export function mountCourseFinder(root) {
     control.addEventListener("input", render);
     control.addEventListener("change", render);
   }
+  // Cross-page preset: My Growth need cards link here as
+  // academy.html?skill=<id>&q=<text>#find.
+  const params = new URLSearchParams(globalThis.location?.search || "");
+  if (params.get("skill") && SKILLS[params.get("skill")]) skill.value = params.get("skill");
+  if (params.get("q")) search.value = params.get("q");
   root.append(form, count, browse, results);
   render();
 }

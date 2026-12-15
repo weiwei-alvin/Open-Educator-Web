@@ -234,7 +234,7 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
       for (const title of related) {
         const item = el("li");
         const link = el("a", "", title);
-        link.href = "#knowledge";
+        link.href = "knowledge.html";
         item.append(link);
         list.append(item);
       }

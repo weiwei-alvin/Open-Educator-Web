@@ -1,52 +1,44 @@
-// Homepage / workspace separation. The homepage is seven editorial
-// sections; every tool lives in a workspace view reached by its anchor.
-// Hash routing only — no framework, deep links keep working.
-export const HOME_IDS = new Set([
-  "", "top", "how-it-works", "start", "featured", "growth-cycle", "case-of-week",
-  "continue", "about", "philosophy", "main",
+// Legacy single-page anchors -> the page that now owns that section.
+// Loaded only by index.html: old deep links (/#academy, /#course=<id>, ...)
+// land on the right page instead of a homepage that no longer stacks them.
+const LEGACY_PAGES = new Map([
+  ["academy", "academy.html"],
+  ["find", "academy.html#find"],
+  ["library", "academy.html#find"],
+  ["diagnostic", "academy.html#diagnostic"],
+  ["assessment", "academy.html#diagnostic"],
+  ["course-reader", "academy.html#course-reader"],
+  ["knowledge", "knowledge.html"],
+  ["studio", "studio.html"],
+  ["portfolio", "growth.html#portfolio"],
+  ["portfolio-tools", "growth.html#workspace-tools"],
+  ["pathways", "growth.html#pathways"],
+  ["inquiry", "growth.html#inquiry"],
+  ["example-case", "growth.html#example-case"],
+  ["workspace-tools", "growth.html#workspace-tools"],
+  ["community", "growth.html#workspace-tools"],
+  ["assistant", "settings.html"],
+  ["about", "about.html"],
+  ["philosophy", "about.html"],
 ]);
 
-export const WORKSPACE_IDS = new Set([
-  "pathways", "inquiry", "example-case", "workspace-tools", "academy", "find",
-  "diagnostic", "quiz-heading", "course-reader", "knowledge", "library",
-  "studio", "portfolio", "portfolio-tools", "assessment", "community",
-  "assistant",
-]);
-
-function anchor(hash) {
-  try { return decodeURIComponent(String(hash).replace(/^#/, "")); }
-  catch { return ""; }
-}
-
-export function routeForHash(hash = "") {
-  const id = anchor(hash);
-  if (id.startsWith("course=")) return "workspace";
-  if (WORKSPACE_IDS.has(id)) return "workspace";
-  return "home";
-}
-
-export function mountViews(doc = document, win = window) {
-  const home = doc.querySelector("#home-view");
-  const workspace = doc.querySelector("#workspace-view");
-  if (!home || !workspace) return null;
-  function apply(scroll = true) {
-    const route = routeForHash(win.location.hash);
-    home.hidden = route !== "home";
-    workspace.hidden = route !== "workspace";
-    doc.body.dataset.view = route;
-    if (scroll) {
-      const id = anchor(win.location.hash);
-      const target = id && !id.startsWith("course=") ? doc.getElementById(id) : null;
-      if (target) target.scrollIntoView?.({ block: "start" });
-      else win.scrollTo?.(0, 0);
-    }
-    return route;
+export function pageForLegacyHash(hash = "") {
+  let id;
+  try { id = decodeURIComponent(String(hash).replace(/^#/, "")); }
+  catch { return null; }
+  if (id.startsWith("course=") && id.length > "course=".length) {
+    return `academy.html#${id}`;
   }
-  win.addEventListener("hashchange", () => apply(true));
-  apply(false);
-  return { apply };
+  return LEGACY_PAGES.get(id) ?? null;
+}
+
+export function redirectLegacyHash(win = window) {
+  const target = pageForLegacyHash(win.location.hash);
+  if (target) win.location.replace(target);
+  return target;
 }
 
 if (typeof window !== "undefined") {
-  mountViews();
+  redirectLegacyHash();
+  window.addEventListener("hashchange", () => redirectLegacyHash());
 }

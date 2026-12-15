@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge — Open Educator Web</title>
+  <meta name="description" content="Twenty-one disciplines of educator professional knowledge and a searchable knowledge graph of connected concepts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design/system/tokens.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="nav.js"></script>
+  <script type="module" src="knowledge-graph-ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="wordmark" href="index.html" aria-label="Open Educator Web home">
+        <svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><circle cx="5" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="29" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 10h16" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Open Educator <em>Web</em></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="academy.html">Academy</a>
+        <a href="knowledge.html" aria-current="page">Knowledge</a>
+        <a href="studio.html">Studio</a>
+        <a href="growth.html">My Growth</a>
+        <a href="about.html">About</a>
+        <a href="settings.html">AI Settings</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section" id="disciplines" aria-labelledby="disciplines-heading">
+      <div class="wrap">
+        <hr class="rule">
+        <h2 id="disciplines-heading">21 disciplines</h2>
+        <p class="measure">The professional knowledge behind the courses, grouped in five areas. Explore a discipline's concepts in the knowledge graph, or open its short courses in the Academy.</p>
+      <div class="area-head"><h3 lang="zh-Hant">教育基礎</h3><p class="muted">Foundations of Education</p></div>
+      <ul class="rows">
+        <li><div><h3 lang="zh-Hant">教育學基礎</h3><p>Foundations of Education</p></div><a href="#knowledge-graph-explorer">Explore related concepts</a></li>
+        <li><div><h3 lang="zh-Hant">教育心理學</h3><p>Educational Psychology</p></div><a href="academy.html#find">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">學習科學</h3><p>Learning Sciences</p></div><a href="academy.html#find">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">教育哲學與倫理</h3><p>Philosophy and Ethics of Education</p></div><a href="#knowledge-graph-explorer">Explore related concepts</a></li>
+      </ul>
+      <div class="area-head"><h3 lang="zh-Hant">語言教育專精</h3><p class="muted">Language Education Specialization</p></div>
+      <ul class="rows">
+        <li><div><h3 lang="zh-Hant">英語語言學</h3><p>English Linguistics</p></div><a href="academy.html#find">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">第二語言習得</h3><p>Second Language Acquisition</p></div><a href="academy.html#find">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">語言教學法</h3><p>Language Teaching Methodology</p></div><a href="academy.html#find">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">英語學科教學專業</h3><p>English Subject Pedagogy</p></div><a href="academy.html#find">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">教師語言能力與課堂語言</h3><p>Teacher Language Proficiency and Classroom Language</p></div><a href="#knowledge-graph-explorer">Explore related concepts</a></li>
+        <li><div><h3 lang="zh-Hant">語言測驗與評量</h3><p>Language Testing and Assessment</p></div><a href="#knowledge-graph-explorer">Explore related concepts</a></li>
+      </ul>
+      <div class="area-head"><h3 lang="zh-Hant">課程與教學</h3><p class="muted">Curriculum and Instruction</p></div>
+      <ul class="rows">
+        <li><div><h3 lang="zh-Hant">課程設計</h3><p>Curriculum Design</p></div><a href="academy.html#find">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">教學設計</h3><p>Instructional Design</p></div><a href="academy.html#find">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">教材設計與資源發展</h3><p>Materials Design and Resource Development</p></div><a href="#knowledge-graph-explorer">Explore related concepts</a></li>
+        <li><div><h3 lang="zh-Hant">教育評量</h3><p>Educational Assessment</p></div><a href="academy.html#find">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">數位教育與人工智慧</h3><p>Digital Education and Artificial Intelligence</p></div><a href="academy.html#find">See related short courses</a></li>
+      </ul>
+      <div class="area-head"><h3 lang="zh-Hant">課室與教育實踐</h3><p class="muted">Classroom and Educational Practice</p></div>
+      <ul class="rows">
+        <li><div><h3 lang="zh-Hant">班級經營與課室互動</h3><p>Classroom Management and Interaction</p></div><a href="academy.html#find">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">差異化與融合教育</h3><p>Differentiation and Inclusive Education</p></div><a href="academy.html#find">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">教學實習與反思實踐</h3><p>Teaching Practicum and Reflective Practice</p></div><a href="academy.html#find">See related short courses</a></li>
+      </ul>
+      <div class="area-head"><h3 lang="zh-Hant">教師專業與教育治理</h3><p class="muted">Teacher Professionalism and Educational Governance</p></div>
+      <ul class="rows">
+        <li><div><h3 lang="zh-Hant">教育研究方法</h3><p>Educational Research Methods</p></div><a href="academy.html#find">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">教育政策、法規與學生權益</h3><p>Educational Policy, Law, and Student Rights</p></div><a href="#knowledge-graph-explorer">Explore related concepts</a></li>
+        <li><div><h3 lang="zh-Hant">教師專業關係、職涯與福祉</h3><p>Professional Relationships, Career, and Teacher Wellbeing</p></div><a href="#knowledge-graph-explorer">Explore related concepts</a></li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="section" id="knowledge" aria-labelledby="knowledge-heading">
+      <div class="wrap">
+        <hr class="rule">
+        <h2 id="knowledge-heading">Knowledge — explore concepts</h2>
+        <p class="measure">Search a concept to see what it means, what it connects to, and which courses teach it.</p>
+        <div id="knowledge-graph-explorer">
+          <div class="filters">
+            <div><label for="kg-search">Search</label><input id="kg-search" type="search" data-kg-search placeholder="遷移 / transfer / feedback"></div>
+            <div><label for="kg-topic">Topic</label><select id="kg-topic" data-kg-discipline><option value="">All topics</option></select></div>
+          </div>
+          <ul data-kg-list></ul>
+          <div data-kg-detail aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <div>
+        <p class="wordmark">Open Educator <em>Web</em></p>
+        <p class="muted">Empowering every educator to become a better educator.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a><a href="academy.html">Academy</a><a href="knowledge.html">Knowledge</a><a href="studio.html">Studio</a><a href="growth.html">My Growth</a><a href="about.html">About</a><a href="settings.html">AI Settings</a>
+      </nav>
+      <p class="muted small">Public reading, no registration. Your records stay on your device until you export them.</p>
+    </div>
+  </footer>
+</body>
+</html>

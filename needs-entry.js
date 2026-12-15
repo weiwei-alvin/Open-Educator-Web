@@ -93,9 +93,17 @@ export function routeForNeed(id) {
   return { needId: need.id, ...need.route };
 }
 
-// Workspace targets live in the workspace view: setting the hash lets the
-// view router reveal it before scrolling.
+// Targets that live on another page; the rest are sections of My Growth,
+// where the need cards are mounted.
+const PAGE_TARGETS = {
+  assistant: "settings.html",
+  diagnostic: "academy.html#diagnostic",
+};
 function goToWorkspace(id) {
+  if (PAGE_TARGETS[id] && typeof window !== "undefined") {
+    window.location.href = PAGE_TARGETS[id];
+    return;
+  }
   if (typeof window !== "undefined" && window.location.hash !== `#${id}`) {
     window.location.hash = id;
     return;
@@ -124,6 +132,13 @@ export function applyNeed(id, { doc = document } = {}) {
     if (search) {
       search.value = route.query || "";
       search.dispatchEvent?.(new Event("input", { bubbles: true }));
+    }
+    if (!skill && !search && typeof window !== "undefined") {
+      const params = new URLSearchParams();
+      if (route.skill) params.set("skill", route.skill);
+      if (route.query) params.set("q", route.query);
+      window.location.href = `academy.html?${params}#find`;
+      return route;
     }
     goToWorkspace("find");
   } else {

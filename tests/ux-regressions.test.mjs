@@ -17,10 +17,10 @@ test("reader formats featured course citations without object or undefined place
 
 test("returning homepage ignores untouched wizard and tolerates malformed deep links", async () => {
   const { buildContinueJourney } = await import("../continue-journey.js");
-  const { routeForHash } = await import("../views.js");
+  const { pageForLegacyHash } = await import("../views.js");
   assert.deepEqual(buildContinueJourney({ wizardDraft: { wizardStep: 0 } }), []);
-  assert.equal(buildContinueJourney({wizardDraft:{wizardStep: 1}})[0].href, "#example-case");
-  assert.equal(routeForHash("#%"), "home");
+  assert.equal(buildContinueJourney({wizardDraft:{wizardStep: 1}})[0].href, "growth.html#example-case");
+  assert.equal(pageForLegacyHash("#%"), null);
 });
 
 test("MOD-C01 reader exposes the complete learner journey and preserves source status", async () => {

@@ -72,18 +72,20 @@ test("featured courses catalog and Academy finder/quiz separation", async () => 
   assert.equal(FEATURED_COURSES.length, 4);
   assert.equal(FEATURED_COURSES[0].id, "backward-design-for-language-teachers");
   assert.equal(new Set(FEATURED_COURSES.map((c) => c.discipline)).size, 4, "across disciplines");
-  const page = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  const home = page.slice(page.indexOf('id="home-view"'), page.indexOf('id="workspace-view"'));
+  const page = await readFile(new URL("../academy.html", import.meta.url), "utf8");
+  const home = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.ok(!home.includes('id="course-finder"'), "full search not on homepage");
   assert.ok(home.includes('id="learning-map-app"'), "homepage hosts 60-second learning map");
   const academy = page.slice(page.indexOf('id="academy"'), page.indexOf('id="diagnostic"'));
   assert.ok(academy.includes('id="find"') && academy.includes('id="course-finder"'));
   assert.ok(!academy.includes('id="diagnostic-quiz"'), "quiz is a standalone diagnostic flow");
   // Academy stays short: featured four by default, full catalog behind
-  // search/filter/Browse all, 21 disciplines collapsed in a details.
+  // search/filter/Browse all; the 21 disciplines live on Knowledge.
   for (const c of FEATURED_COURSES) assert.ok(academy.includes(`#course=${c.id}`), c.id);
   assert.ok(academy.includes('class="rows featured-courses"'));
-  assert.ok(academy.includes('<details class="academy-disciplines">'));
+  assert.ok(!academy.includes('class="academy-disciplines"'));
+  const knowledge = await readFile(new URL("../knowledge.html", import.meta.url), "utf8");
+  assert.ok(knowledge.includes('id="disciplines"') && knowledge.includes("21 disciplines"));
   assert.equal(finderShowsCatalog({}), false, "catalog hidden by default");
   assert.equal(finderShowsCatalog({ browseAll: true }), true);
   assert.equal(finderShowsCatalog({ query: "grammar" }), true);

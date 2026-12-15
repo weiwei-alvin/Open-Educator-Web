@@ -1,5 +1,11 @@
 # Engineering progress
 
+## 2026-12-15 — Multi-page site architecture
+
+- The single page split into shareable pages: Home (`index.html`, diagnosis entry, three-card learning map, experiment designer, Trust Inspector), Academy (`academy.html`, featured courses, search, diagnostic check, course reader), Knowledge (`knowledge.html`, 21 disciplines, knowledge graph), Studio (`studio.html`), My Growth (`growth.html`, renamed from Portfolio: growth record, pathways, example case, inquiry, saved-cycle tools), About (`about.html`), AI Settings (`settings.html`, BYOK assistant). Shared static header/footer nav with `aria-current="page"`; each page loads only its own scripts.
+- Legacy hashes on the homepage redirect to the owning page (`views.js`): `#academy`, `#knowledge`, `#studio`, `#portfolio`, `#example-case`, `#assistant`, `#course=<id>`, and the other former workspace anchors. Cross-page links updated throughout; My Growth need cards preset the Academy finder via `academy.html?skill=…&q=…#find`.
+- Verification: `node --test "tests/*.test.mjs"` (198 passed, 0 skipped); pinned `c664b0f` `checks/build-networks.mjs` main and peer PASS 0 errors; `check_partner.mjs` OK for both networks against local fixtures. No local browser was available for visual/console smoke; page structure, nav, rename, and redirects are covered by `tests/independent-pages.test.mjs`.
+
 ## 2026-12-15 — Card 3: next-lesson experiment designer
 
 - Base: main `bbfd4d9a8c84e9f3686c786944a1ec12fca8b520`. Card 3 now opens a dedicated five-field view inside the existing learning-map session. Neither the homepage path, course recommendations, peer consent nor external action allowlists changed.

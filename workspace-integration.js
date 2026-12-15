@@ -221,7 +221,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
   const persistenceCard = element("section", "workspace-card");
   persistenceCard.id = "portfolio-tools";
   persistenceCard.append(
-    element("h3", "", "Portfolio — saved cycles, export, and deletion"),
+    element("h3", "", "My Growth — saved cycles, export, and deletion"),
     element(
       "p",
       "",
@@ -291,7 +291,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
     for (const mod of micro.modules || []) {
       const item = element("li");
       const openLink = element("a", "", "Open as a course");
-      openLink.href = `#course=${mod.id}`;
+      openLink.href = `academy.html#course=${mod.id}`;
       item.append(
         element("span", "", `${mod.title} — about ${mod.estimatedMinutes} min `),
         openLink,

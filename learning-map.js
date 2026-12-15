@@ -1017,7 +1017,7 @@ export function mountLearningMap(root, {
     // Card 1: Core Concept
     const card1 = el("article", "panel lm-result-card");
     const openLink = el("a", "btn", "Open micro-module in Academy");
-    openLink.href = `#course=${coreConcept.id}`;
+    openLink.href = `academy.html#course=${coreConcept.id}`;
     card1.append(
       el("p", "workspace-eyebrow", "Card 1 · Core Concept"),
       el("h3", "", coreConcept.title),

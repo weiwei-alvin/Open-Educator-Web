@@ -1,4 +1,4 @@
-// Personal professional-growth dashboard (Portfolio): built only from
+// Personal professional-growth dashboard (My Growth): built only from
 // records on this device — saved growth cycles, course progress, and
 // Studio drafts. Dimensions against the teacher's own baseline; never a
 // ranking or a single total score.
@@ -66,16 +66,16 @@ export function buildDashboard({ cycles = [], courseProgress = {}, studioDrafts 
     .map((id) => ({ course: CATALOG.find((c) => c.id === id), ...courseCompletion(courseProgress, id) }))
     .filter((c) => c.course && !c.finished && c.completed > 0);
   for (const item of inProgress.slice(0, 2)) {
-    nextActions.push({ label: `Continue “${item.course.title}” (${item.completed} of ${item.total} steps done)`, href: `#course=${item.course.id}` });
+    nextActions.push({ label: `Continue “${item.course.title}” (${item.completed} of ${item.total} steps done)`, href: `academy.html#course=${item.course.id}` });
   }
   if (latest?.teacherProgress?.nextLearningFocus) {
-    nextActions.push({ label: `Next learning focus: ${latest.teacherProgress.nextLearningFocus}`, href: "#find" });
+    nextActions.push({ label: `Next learning focus: ${latest.teacherProgress.nextLearningFocus}`, href: "academy.html#find" });
   }
   if (!cycles.length) {
     nextActions.push({ label: "Work through the example case, then save your first growth cycle", href: "#example-case" });
   }
   if (!studioDrafts.length) {
-    nextActions.push({ label: "Design one unit backwards in the Studio", href: "#studio" });
+    nextActions.push({ label: "Design one unit backwards in the Studio", href: "studio.html" });
   }
 
   return {

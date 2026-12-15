@@ -24,9 +24,10 @@ test("example case is labelled as illustrative aggregate data with the agreed co
   assert.match(GUIDED_DEMO.dataStatus, /example case/i);
   assert.match(GUIDED_DEMO.dataStatus, /illustrative/i);
 
-  const page = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const page = await readFile(new URL("../growth.html", import.meta.url), "utf8") +
+    await readFile(new URL("../settings.html", import.meta.url), "utf8");
   assert.match(page, /Try an example case/);
-  assert.match(page, /Start a growth cycle with your own classroom evidence/);
+  assert.match(page, /start a growth cycle with your own classroom evidence/);
   assert.match(page, /Example case with illustrative aggregate data/);
   // No demo framing in visible copy (internal ids/filenames and explicit Cross-Origin Demo preset badge excluded).
   const visible = page
