@@ -59,18 +59,18 @@ test("existing functionality anchors preserved on their pages", async () => {
 
 test("hero: 60-second learning map prompt, CTA, 3 preset chips, and scroll padding", async () => {
   const page = await read("index.html");
-  const hero = page.slice(page.indexOf('class="hero"'), page.indexOf('id="how-it-works"'));
+  const hero = page.slice(page.indexOf('class="hero"'), page.indexOf('class="site-footer"'));
   for (const needle of [
     "Stuck in class? Get a free, evidence-based learning map in 60 seconds.",
-    "Built for educators without a PD budget. Describe one classroom bottleneck, keep full ownership of your teaching decision, and pull open peer resources across the Open Agentic Web—no account or paywall.",
+    "For teachers without a training budget: tell us where your class is stuck, and get one clear next step to try in your next lesson. Free, no sign-up.",
     "e.g., My students pass grammar multiple-choice tests, but can't use the target grammar in free writing...",
     "Build my free learning map",
     "They pass the grammar test, but can't use it in writing",
-    "No API key needed · Full Cross-Origin Demo",
+    "Free · no sign-up needed",
     "My students won't speak in pair work",
     "My feedback changes nothing",
     'id="learning-map-app"',
-    'id="trust-inspector-app"',
+    'id="privacy-line"',
   ]) assert.ok(hero.includes(needle), needle);
   assert.equal((hero.match(/data-preset-id="/g) || []).length, 3, "three preset chips");
   const css = await read("site.css");
@@ -78,20 +78,14 @@ test("hero: 60-second learning map prompt, CTA, 3 preset chips, and scroll paddi
   assert.match(css, /scroll-margin-top:112px/);
 });
 
-test("explainer band: Origin A teacher workspace & privacy guard / Origin B replaceable peer node", async () => {
-  const page = await read("index.html");
-  const home = page.slice(page.indexOf('id="main"'), page.indexOf('class="site-footer"'));
-  const explainer = home.slice(home.indexOf('id="how-it-works"'));
-  for (const needle of [
-    "Origin A",
-    "Teacher Workspace",
-    "Privacy Guard",
-    "Origin B",
-    "Replaceable Open Peer Node",
-    "open-educator-web.pages.dev",
-    "open-educator-peer.pages.dev",
-  ]) assert.ok(explainer.includes(needle), needle);
-  assert.doesNotMatch(home, /[\u4e00-\u9fff]/, "no Chinese text on homepage");
+test("engineering proof lives on About, not homepage", async () => {
+  const home = await read("index.html");
+  for (const banned of ["Trust & Interop", "Origin A", "Origin B", "Open Agentic Web", "BYOK", "Cross-Origin", "peer node"])
+    assert.ok(!home.includes(banned), `${banned} not on homepage`);
+  assert.ok(home.includes("Privacy check: passed"), "plain privacy line on homepage");
+  const about = await read("about.html");
+  for (const needle of ['id="technical"', 'id="trust-inspector-app"', "Origin A", "Origin B", "open-educator-peer.pages.dev"])
+    assert.ok(about.includes(needle), needle);
 });
 
 test("needs-entry and case-of-week modules remain intact", async () => {

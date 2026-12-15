@@ -146,16 +146,16 @@ test("decline triggers zero network fetches and shows explicit declined state", 
   assert.equal(app.getState().step, 1);
   assert.match(collectText(root), new RegExp(AGENCY_NOTICE));
 
-  const nextBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("Continue to Peer Consent"));
+  const nextBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("Continue →"));
   nextBtn.dispatch("click");
   assert.equal(app.getState().step, 2);
 
-  const declineBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("Decline"));
+  const declineBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("No, do not send"));
   declineBtn.dispatch("click");
 
   assert.equal(calls.length, 0, "Decline must make zero network fetches");
   assert.equal(app.getState().declined, true);
-  assert.match(collectText(root), /Peer request declined — zero network requests were sent/i);
+  assert.match(collectText(root), /You said no — nothing was sent/i);
   delete globalThis.document;
 });
 
@@ -182,8 +182,8 @@ test("approve fetches peer manifest & public catalog, renders 3 cards, and expor
   });
 
   chip.dispatch("click");
-  root.querySelectorAll("button").find((b) => b.textContent.includes("Continue to Peer Consent")).dispatch("click");
-  const approveBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("Approve & Build Learning Map"));
+  root.querySelectorAll("button").find((b) => b.textContent.includes("Continue →")).dispatch("click");
+  const approveBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, show my next steps"));
   approveBtn.dispatch("click");
 
   // Wait for async fetch completion
@@ -245,13 +245,13 @@ test("fetch failure returns honest error state and preserves teacher draft", asy
   const root = new StubElement("div");
   const app = mountLearningMap(root, { doc: globalThis.document, fetchImpl, presetButtons: [] });
   app.startFlow("My pair work goes silent fast.", "speaking");
-  root.querySelectorAll("button").find((b) => b.textContent.includes("Continue to Peer Consent")).dispatch("click");
-  root.querySelectorAll("button").find((b) => b.textContent.includes("Approve & Build Learning Map")).dispatch("click");
+  root.querySelectorAll("button").find((b) => b.textContent.includes("Continue →")).dispatch("click");
+  root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, show my next steps")).dispatch("click");
   await new Promise((resolve) => setTimeout(resolve, 10));
 
   assert.equal(app.getState().step, 2, "stays on Step 2 when fetch fails");
   assert.equal(app.getState().bottleneck, "My pair work goes silent fast.", "draft preserved");
-  assert.match(collectText(root), /your draft is preserved locally/i);
+  assert.match(collectText(root), /your answers are saved on this device/i);
   delete globalThis.document;
 });
 
@@ -347,8 +347,8 @@ test("third card opens the keyless experiment designer from a typed challenge an
     const edited = root.querySelectorAll("textarea")[0];
     edited.value = "Pairs need more time to rehearse";
     edited.dispatch("input");
-    click("Continue to Peer Consent");
-    click("Approve & Build");
+    click("Continue →");
+    click("Yes, show my next steps");
     await new Promise(resolve => setTimeout(resolve, 10));
     click("Open experiment designer");
     const fields = root.querySelectorAll("textarea");

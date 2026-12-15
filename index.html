@@ -42,7 +42,7 @@
       <div class="wrap hero-stack">
         <p class="hero-mission">Empowering every educator to become a better educator.</p>
         <h1 id="hero-heading">Stuck in class? Get a free, evidence-based learning map in 60 seconds.</h1>
-        <p class="lede">Built for educators without a PD budget. Describe one classroom bottleneck, keep full ownership of your teaching decision, and pull open peer resources across the Open Agentic Web—no account or paywall.</p>
+        <p class="lede">For teachers without a training budget: tell us where your class is stuck, and get one clear next step to try in your next lesson. Free, no sign-up.</p>
         <div class="hero-form">
           <label class="hero-input-label" for="bottleneck-input">Describe one classroom bottleneck</label>
           <textarea id="bottleneck-input" rows="3" placeholder="e.g., My students pass grammar multiple-choice tests, but can't use the target grammar in free writing..."></textarea>
@@ -52,7 +52,7 @@
           <div class="preset-chips" role="group" aria-label="Try a classroom bottleneck preset">
             <button class="preset-chip preset-chip--featured" type="button" data-preset-id="grammar">
               <span class="preset-chip-label">They pass the grammar test, but can't use it in writing</span>
-              <span class="preset-chip-badge">No API key needed · Full Cross-Origin Demo</span>
+              <span class="preset-chip-badge">Free · no sign-up needed</span>
             </button>
             <button class="preset-chip" type="button" data-preset-id="speaking">
               <span class="preset-chip-label">My students won't speak in pair work</span>
@@ -63,29 +63,7 @@
           </div>
         </div>
         <div id="learning-map-app" aria-live="polite"></div>
-        <div id="trust-inspector-app"></div>
-      </div>
-    </section>
-
-    <section class="section explainer-section" id="how-it-works" aria-labelledby="explainer-heading">
-      <div class="wrap">
-        <hr class="rule">
-        <h2 id="explainer-heading">Two open origins, one teacher-owned workflow</h2>
-        <p class="measure">Open Educator Web separates your private teaching workspace from replaceable open peer nodes across the Open Agentic Web.</p>
-        <div class="grid-2 explainer-grid">
-          <article class="panel explainer-card">
-            <p class="origin-badge">Origin A · Teacher Workspace &amp; Privacy Guard</p>
-            <h3>Your browser stays in control</h3>
-            <p>Your classroom notes, working hypotheses, and optional BYOK keys stay in your browser session. A local Privacy Guard inspects and blocks emails, API keys, and identifying fields before any cross-origin request can fire.</p>
-            <p class="small muted">open-educator-web.pages.dev · Local drafts, Studio, My Growth, and Privacy Guard</p>
-          </article>
-          <article class="panel explainer-card">
-            <p class="origin-badge">Origin B · Replaceable Open Peer Node</p>
-            <h3>Open peer catalog &amp; second viewpoint</h3>
-            <p>After your explicit one-time consent, your browser pulls public micro-module metadata (14 creator-approved micro-modules) and one alternative teaching viewpoint from an independent peer origin—or any compatible peer URL you choose.</p>
-            <p class="small muted">open-educator-peer.pages.dev · Public read-only catalog &amp; alternative viewpoint protocol</p>
-          </article>
-        </div>
+        <p class="small muted" id="privacy-line">Privacy check: passed — your information has not been sent anywhere.</p>
       </div>
     </section>
 

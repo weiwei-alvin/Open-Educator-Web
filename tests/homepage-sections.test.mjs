@@ -12,8 +12,7 @@ test("homepage is focused 60-second learning map; other areas are their own page
     'id="bottleneck-input"',
     'id="build-map-btn"',
     'id="learning-map-app"',
-    'id="trust-inspector-app"',
-    'id="how-it-works"',
+    'id="privacy-line"',
   ];
   let last = -1;
   for (const needle of order) {

@@ -6,12 +6,12 @@ import { pageForLegacyHash, redirectLegacyHash } from "../views.js";
 // Multi-page model: each area is its own shareable page with the same
 // header/footer nav; nothing stacks every tool onto one page any more.
 const PAGES = {
-  "index.html": ["bottleneck-input", "learning-map-app", "trust-inspector-app", "how-it-works"],
+  "index.html": ["bottleneck-input", "learning-map-app", "privacy-line"],
   "academy.html": ["academy", "course-finder", "diagnostic-quiz", "course-reader-app"],
   "knowledge.html": ["disciplines", "knowledge-graph-explorer"],
   "studio.html": ["studio-app"],
   "growth.html": ["portfolio-dashboard", "pathways", "example-case-app", "workspace-tools", "inquiry-editor", "needs-entry"],
-  "about.html": ["about"],
+  "about.html": ["about", "technical", "trust-inspector-app"],
   "settings.html": ["assistant", "agent-app", "assistant-status"],
 };
 const NAV = [

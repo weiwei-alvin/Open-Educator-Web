@@ -36,9 +36,9 @@ test("zh-Hant covers nav, main flow, consent card, three cards, experiment desig
     "Build my free learning map": "建立我的免費學習地圖",
     "Stuck in class? Get a free, evidence-based learning map in 60 seconds.":
       "課堂卡關了？60 秒取得一份免費、以證據為本的學習地圖。",
-    "Step 2 of 3 · Cross-Origin Consent Card": "第 2／3 步 · 跨來源同意卡",
-    "Approve & Build Learning Map": "核准並建立學習地圖",
-    "Decline (zero fetch)": "拒絕（不送出任何請求）",
+    "Step 2 of 3 · Before anything is sent": "第 2／3 步 · 送出前先確認",
+    "Yes, show my next steps": "好，給我下一步",
+    "No, do not send": "不要送出",
     "Card 1 · Core Concept": "卡片 1 · 核心概念",
     "Card 2 · Alternative Peer Viewpoint": "卡片 2 · 同儕替代觀點",
     "Card 3 · Next-Lesson Experiment": "卡片 3 · 下一堂課實驗",

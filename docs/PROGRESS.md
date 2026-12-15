@@ -1,5 +1,12 @@
 # Engineering progress
 
+## 2026-12-15 — Homepage keeps only the teacher flow; engineering proof moved to About
+
+- User ruling: if it is not for teachers, it does not belong on the homepage. Trust & Interop Inspector, Origin A/B explainer, Open Agentic Web / BYOK / cross-origin demo copy moved to About technical notes (function retained, inspector mounts there).
+- Homepage now: one plain sentence, bottleneck input, diagnosis to next steps, and one line "Privacy check: passed — your information has not been sent anywhere."
+- Consent step in plain words; exact JSON and partner address collapsed under technical details.
+- Verification: `node --test "tests/*.test.mjs"` (222 passed, 0 skipped); pinned `c664b0f` build-networks main and peer PASS 0 errors. `research/` untouched.
+
 ## 2026-12-15 — Vocabulary keywords, AI wait indicator, preset i18n completion
 
 - User test: "我的學生背不起來單字" missed every keyword tree and waited on free AI. Vocabulary/memorization keywords (單字/詞彙/背誦/記不住 and English equivalents) now route locally to the grammar tree — instant, no AI called.
