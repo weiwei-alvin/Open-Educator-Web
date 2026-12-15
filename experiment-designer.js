@@ -3,11 +3,11 @@ import { assertNoIdentifierText } from "./packages/oaw-privacy-guard/index.js";
 import { isMockResponse, LlmClient } from "./runtime/llm.js";
 
 export const EXPERIMENT_FIELDS = Object.freeze({
-  hypothesis: "我的假設",
-  change: "這堂課只改一件事",
-  observation: "我觀察什麼",
-  report: "課後回報",
-  transfer: "無 AI 遷移檢核",
+  hypothesis: "My Hypothesis",
+  change: "One Change This Lesson",
+  observation: "What I'll Observe",
+  report: "After-Class Report",
+  transfer: "No-AI Transfer Check",
 });
 const MAX = 280;
 const SINGLE_CHANGES = {
@@ -173,7 +173,7 @@ export function renderExperimentDesigner(draft, { back, download, byok, makeSugg
           prints[key].textContent = printableText(suggestion[key]);
         }
         draft.aiApplied = true;
-        badge.textContent = "BYOK live suggestion · 已收到模型建議；手動修改及課後回報保留。";
+        badge.textContent = "BYOK live suggestion · Model suggestion received; your edits and after-class report are kept.";
         refresh();
         status.textContent = "請確認建議符合你的課堂。";
       } catch {
@@ -186,7 +186,7 @@ export function renderExperimentDesigner(draft, { back, download, byok, makeSugg
         ai.disabled = false;
       }
     });
-    if (draft.aiApplied) badge.textContent = "BYOK live suggestion · 已收到模型建議；手動修改及課後回報保留。";
+    if (draft.aiApplied) badge.textContent = "BYOK live suggestion · Model suggestion received; your edits and after-class report are kept.";
   }
   return { section, heading };
 }
