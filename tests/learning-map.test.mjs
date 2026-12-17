@@ -392,7 +392,9 @@ test("consent card two columns list note separately and librarian returns materi
     app.getState().initialNote = "每週小考一次";
     root.querySelectorAll("button").find((b) => b.textContent.includes("Continue →")).dispatch("click");
     const text = collectText(root);
-    assert.match(text, /What will be sent to Open Stack to search/);
+    assert.match(text, /What will be used to search Open Stack/);
+    assert.match(text, /matched against the public catalog in your browser — it is not sent out/);
+    assert.doesNotMatch(text, /What will be sent to Open Stack/);
     assert.match(text, /What will not be sent/);
     assert.match(text, /Your note : 每週小考一次/);
     assert.match(text, /Your AI key/);

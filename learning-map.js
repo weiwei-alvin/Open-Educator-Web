@@ -1591,8 +1591,8 @@ export function mountLearningMap(root, {
       const cols = el("div", "consent-cols");
       const left = el("section", "consent-col consent-send");
       left.append(
-        el("h3", "", "What will be sent to Open Stack to search"),
-        el("p", "small muted", `To: ${peerDisplayName(preview.destination)} (${preview.destination}) · Why: search teaching materials for your problem.`),
+        el("h3", "", "What will be used to search Open Stack"),
+        el("p", "small muted", `Search target: ${peerDisplayName(preview.destination)} (${preview.destination}) · Why: find teaching materials for your problem. Your summary is matched against the public catalog in your browser — it is not sent out.`),
       );
       const list = el("ul", "lm-evidence-list");
       for (const [label, value] of [

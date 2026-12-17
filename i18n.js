@@ -8,7 +8,7 @@ export const LANG_KEY = "oew-lang";
 export const ZH = {
   "Ask the Open Stack librarian?": "要問 Open Stack 圖書館員嗎？",
   "Check the two columns first. Nothing is sent until you say yes.": "先看左右兩欄。你說好之前，什麼都不會送出。",
-  "What will be sent to Open Stack to search": "會送去 Open Stack 查的",
+  "What will be used to search Open Stack": "會用來去 Open Stack 查的",
   "What will not be sent": "不會送出的",
   "Your note": "你寫的備註",
   "Skills to strengthen": "想加強的能力",
@@ -1398,7 +1398,7 @@ export const ZH_PATTERNS = [
   [/^Essential question: (.+)$/, (m) => `核心問題：${translateText(m[1])}`],
   [/^Estimated Time: (\d+) min$/, "預估時間：$1 分鐘"],
   [/^License: (.+)$/, (m) => `授權：${translateText(m[1])}`],
-  [/^To: (.+) \((.+)\) · Why: search teaching materials for your problem\.$/, (m) => '送去哪：' + m[1] + '（' + m[2] + '）· 為什麼：查適合你問題的教材。'],
+  [/^Search target: (.+) \((.+)\) · Why: find teaching materials for your problem\. Your summary is matched against the public catalog in your browser — it is not sent out\.$/, (m) => '查哪裡：' + m[1] + '（' + m[2] + '）· 為什麼：查適合你問題的教材。你的摘要只在瀏覽器裡和公開目錄比對，不會送出。'],
   [/^Source: (.+) · Licence: (.+)$/, (m) => '來源：' + translateText(m[1]) + ' · 授權：' + m[2]],
   [/^Focus skills: (.+)$/, (m) => "重點教學能力：" + m[1].split(", ").map(translateText).join("、")],
   [/^(\d+)\. (.+)$/, (m) => `${m[1]}. ${translateText(m[2])}`],

@@ -37,6 +37,7 @@ test("zh-Hant covers nav, main flow, consent card, three cards, experiment desig
     "Stuck in class? Get a free, evidence-based learning map in 60 seconds.":
       "課堂卡關了？60 秒取得一份免費、以證據為本的教學建議。",
     "Step 2 of 3 · Before anything is sent": "第 2／3 步 · 送出前先確認",
+    "What will be used to search Open Stack": "會用來去 Open Stack 查的",
     "Yes, ask the librarian": "好，去查",
     "No, I'll look myself": "不要，我自己找",
     "Card 1 · Core Concept": "卡片 1 · 核心概念",
