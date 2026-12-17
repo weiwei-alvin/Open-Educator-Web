@@ -1178,7 +1178,7 @@ function candidateDiagnosis(state) {
 }
 
 export function peerDisplayName(destination) {
-  try { return new URL(destination).origin === new URL(DEFAULT_PEER_URL).origin ? "Open Educator Peer" : new URL(destination).hostname; }
+  try { return new URL(destination).origin === new URL(DEFAULT_PEER_URL).origin ? "Open Stack Librarian" : new URL(destination).hostname; }
   catch { return "Unverified partner website"; }
 }
 
@@ -1677,7 +1677,7 @@ export function mountLearningMap(root, {
     // Card 2: Alternative Peer Viewpoint
     const card2 = el("article", "panel lm-result-card");
     card2.append(
-      el("p", "workspace-eyebrow", "Card 2 · Alternative Peer Viewpoint"),
+      el("p", "workspace-eyebrow", "Card 2 · Ask the Open Stack Librarian"),
       el("p", "small muted", peerDisplayName(result.peerOrigin)),
       quoteLine(),
       el("p", "tag tag-example", alternativeViewpoint.modeBadge),

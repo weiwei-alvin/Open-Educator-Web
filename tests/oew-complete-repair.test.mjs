@@ -47,7 +47,7 @@ test("literal user sentence selects independent vocabulary tree, never grammar o
   assert.doesNotMatch(preview.previewText, /24\/28|86%|32%/);
   click(root, "Continue →");
   assert.match(collect(root), /Privacy check: passed. Your data has not been sent/);
-  assert.match(collect(root), /Open Educator Peer/);
+  assert.match(collect(root), /Open Stack Librarian/);
   assert.equal(root.querySelectorAll("details").length, 1);
   assert.notEqual(root.querySelectorAll("details")[0].open, true);
   click(root, "Back to Step 1");

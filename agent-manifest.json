@@ -26,7 +26,8 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://open-educator-peer.pages.dev"
+    "https://open-educator-peer.pages.dev",
+    "https://open-stack.pages.dev"
   ],
   "peer_policy": {
     "mode": "closed",

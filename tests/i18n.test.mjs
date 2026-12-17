@@ -40,7 +40,7 @@ test("zh-Hant covers nav, main flow, consent card, three cards, experiment desig
     "Yes, show my next steps": "好，給我下一步",
     "No, do not send": "不要送出",
     "Card 1 · Core Concept": "卡片 1 · 核心概念",
-    "Card 2 · Alternative Peer Viewpoint": "卡片 2 · 合作網站的另一種教學觀點",
+    "Card 2 · Ask the Open Stack Librarian": "卡片 2 · 問 Open Stack 圖書館員",
     "Card 3 · Next-Lesson Experiment": "卡片 3 · 下一堂課實驗",
     "One Small Step Next Lesson | Experiment Design": "下一堂課的一小步｜實驗設計",
     "My Hypothesis": "我的假設", "After-Class Report": "課後紀錄",

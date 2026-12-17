@@ -31,7 +31,7 @@ for (const site of ["web","peer"]) {
     assert.deepEqual(config.tools.map(x=>x.name).sort(),[...Object.keys(roles[site]),...Object.values(roles[site])[0].map(x=>"website_"+x)].sort());
     assert.deepEqual([...manifest.actions.agentTools].sort(),[...Object.values(roles[site])[0]].sort());
     assert.equal(manifest.peer_policy.mode,"closed");
-    assert.deepEqual(manifest.allowed_peers,site==="web"?["https://open-educator-peer.pages.dev"]:[]);
+    assert.deepEqual(manifest.allowed_peers,site==="web"?["https://open-educator-peer.pages.dev","https://open-stack.pages.dev"]:[]);
   });
   for (const [agent,expected] of Object.entries(roles[site])) test(agent+" actual tool table, delegation, presentation and dispatch",async()=>{
     const spec = network.getAgentSpec(agent);

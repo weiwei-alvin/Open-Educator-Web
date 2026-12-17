@@ -202,7 +202,7 @@ test("approve fetches peer manifest & public catalog, renders 3 cards, and expor
   assert.match(rendered, /License: CC BY 4\.0/);
   assert.match(rendered, /Estimated Time: 30 min/);
 
-  assert.match(rendered, /Card 2 · Alternative Peer Viewpoint/);
+  assert.match(rendered, /Card 2 · Ask the Open Stack Librarian/);
   assert.ok(rendered.includes(DETERMINISTIC_BADGE), "Deterministic badge shown when no BYOK key");
 
   assert.match(rendered, /Card 3 · Next-Lesson Experiment/);
