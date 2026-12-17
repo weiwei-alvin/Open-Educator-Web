@@ -2,6 +2,7 @@
 // summary in the URL, referrer, cookies, window name, or a server request.
 export const MAIN = "https://open-educator-web.pages.dev";
 export const PEER = "https://open-educator-peer.pages.dev";
+export const OPEN_STACK = "https://open-stack.pages.dev";
 export const RECEIVER = PEER + "/viewpoint.html";
 
 export function sendViewpoint(payload) {

@@ -35,7 +35,7 @@ function makeFakeFetch({ originAManifest, peerManifest, peerCatalog, failPeer = 
   const calls = [];
   const fetchImpl = async (url) => {
     calls.push(String(url));
-    if (String(url).includes("public-catalog.json")) {
+    if (String(url).includes("catalog.json")) {
       if (failPeer) throw new Error("Simulated peer network offline");
       return {
         ok: true,
@@ -106,8 +106,8 @@ test("consent preview uses buildPeerPayloadPreview with default peer URL, 14 mic
   const preview = buildConsentPreviewFromState(state);
 
   assert.equal(preview.destination, `${DEFAULT_PEER_URL}/`);
-  assert.match(preview.purpose, /14 approved micro-modules/i);
-  assert.match(preview.purpose, /alternative diagnostic viewpoint/i);
+  assert.match(preview.purpose, /Open Stack librarian/i);
+  assert.match(preview.purpose, /source and licence/i);
   assert.equal(preview.payload.schemaVersion, "peer-viewpoint-request.v1");
   assert.equal(preview.payload.summary.teachingSetting, "group");
   assert.match(preview.payload.summary.aggregateEvidence, /example data is not the teacher.s classroom data/);
@@ -150,7 +150,7 @@ test("decline triggers zero network fetches and shows explicit declined state", 
   nextBtn.dispatch("click");
   assert.equal(app.getState().step, 2);
 
-  const declineBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("No, do not send"));
+  const declineBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("No, I'll look myself"));
   declineBtn.dispatch("click");
 
   assert.equal(calls.length, 0, "Decline must make zero network fetches");
@@ -160,11 +160,15 @@ test("decline triggers zero network fetches and shows explicit declined state", 
 });
 
 test("approve fetches peer manifest & public catalog, renders 3 cards, and exports Markdown & JSON", async () => {
-  const [originAManifest, peerManifest, peerCatalog] = await Promise.all([
+  const [originAManifest, peerManifest] = await Promise.all([
     readJson("agent-manifest.json"),
     readJson("peer/agent-manifest.json"),
-    readJson("peer/public-catalog.json"),
   ]);
+  const peerCatalog = { schemaVersion: "open-stack-catalog.v1", entries: [
+    { id: "grammar-as-choice", title: "文法不是規則，是選擇", titleEn: "Grammar as a Choice", keywords: "文法 寫作 grammar writing", objective: "Choose forms by meaning.", source: "Open Educator Web 原創教材", licence: "CC BY 4.0", tier: "Community", url: "materials/grammar-as-choice.md" },
+    { id: "vocabulary-retrieval", title: "背不起來的單字，怎麼記", titleEn: "Remembering Vocabulary", keywords: "單字 記憶 vocabulary", objective: "Recall words.", source: "Open Educator Web 原創教材", licence: "CC BY 4.0", tier: "Community", url: "materials/vocabulary-retrieval.md" },
+    { id: "speaking-pair-work", title: "學生不開口怎麼辦", titleEn: "Getting Students Speaking", keywords: "口說 speaking pair", objective: "Speak.", source: "Open Educator Web 原創教材", licence: "CC BY 4.0", tier: "Community", url: "materials/speaking-pair-work.md" },
+  ] };
   const { fetchImpl, calls } = makeFakeFetch({ originAManifest, peerManifest, peerCatalog });
 
   const downloads = [];
@@ -183,7 +187,7 @@ test("approve fetches peer manifest & public catalog, renders 3 cards, and expor
 
   chip.dispatch("click");
   root.querySelectorAll("button").find((b) => b.textContent.includes("Continue →")).dispatch("click");
-  const approveBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, show my next steps"));
+  const approveBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, ask the librarian"));
   approveBtn.dispatch("click");
 
   // Wait for async fetch completion
@@ -191,16 +195,15 @@ test("approve fetches peer manifest & public catalog, renders 3 cards, and expor
 
   assert.equal(app.getState().step, 3);
   assert.deepEqual(calls, [
-    "https://open-educator-peer.pages.dev/agent-manifest.json",
-    "https://open-educator-peer.pages.dev/public-catalog.json",
+    "https://open-stack.pages.dev/agent-manifest.json",
+    "https://open-stack.pages.dev/catalog.json",
   ]);
 
   const rendered = collectText(root);
   assert.match(rendered, /Card 1 · Core Concept/);
-  assert.match(rendered, /Grammar as a Choice, Not a Rule List/);
-  assert.match(rendered, /Source: Open Educator Web/);
-  assert.match(rendered, /License: CC BY 4\.0/);
-  assert.match(rendered, /Estimated Time: 30 min/);
+  assert.match(rendered, /文法不是規則，是選擇/);
+  assert.match(rendered, /Source: Open Educator Web 原創教材/);
+  assert.match(rendered, /Licence: CC BY 4\.0/);
 
   assert.match(rendered, /Card 2 · Ask the Open Stack Librarian/);
   assert.ok(rendered.includes(DETERMINISTIC_BADGE), "Deterministic badge shown when no BYOK key");
@@ -246,7 +249,7 @@ test("fetch failure returns honest error state and preserves teacher draft", asy
   const app = mountLearningMap(root, { doc: globalThis.document, fetchImpl, presetButtons: [] });
   app.startFlow("My pair work goes silent fast.", "speaking");
   root.querySelectorAll("button").find((b) => b.textContent.includes("Continue →")).dispatch("click");
-  root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, show my next steps")).dispatch("click");
+  root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, ask the librarian")).dispatch("click");
   await new Promise((resolve) => setTimeout(resolve, 10));
 
   assert.equal(app.getState().step, 2, "stays on Step 2 when fetch fails");
@@ -323,7 +326,11 @@ test("homepage contains zero Chinese characters and presets match homepage chips
 
 test("third card opens the keyless experiment designer from a typed challenge and exports current teacher text", async () => {
   const peerManifest = await readJson("peer/agent-manifest.json");
-  const peerCatalog = await readJson("peer/public-catalog.json");
+  const peerCatalog = { schemaVersion: "open-stack-catalog.v1", entries: [
+    { id: "grammar-as-choice", title: "文法不是規則，是選擇", titleEn: "Grammar as a Choice", keywords: "文法 寫作 grammar writing", objective: "Choose forms by meaning.", source: "Open Educator Web 原創教材", licence: "CC BY 4.0", tier: "Community", url: "materials/grammar-as-choice.md" },
+    { id: "vocabulary-retrieval", title: "背不起來的單字，怎麼記", titleEn: "Remembering Vocabulary", keywords: "單字 記憶 vocabulary", objective: "Recall words.", source: "Open Educator Web 原創教材", licence: "CC BY 4.0", tier: "Community", url: "materials/vocabulary-retrieval.md" },
+    { id: "speaking-pair-work", title: "學生不開口怎麼辦", titleEn: "Getting Students Speaking", keywords: "口說 speaking pair", objective: "Speak.", source: "Open Educator Web 原創教材", licence: "CC BY 4.0", tier: "Community", url: "materials/speaking-pair-work.md" },
+  ] };
   const { fetchImpl, calls } = makeFakeFetch({ peerManifest, peerCatalog });
   const doc = new StubDocument();
   globalThis.document = doc;
@@ -348,7 +355,7 @@ test("third card opens the keyless experiment designer from a typed challenge an
     edited.value = "Pairs need more time to rehearse";
     edited.dispatch("input");
     click("Continue →");
-    click("Yes, show my next steps");
+    click("Yes, ask the librarian");
     await new Promise(resolve => setTimeout(resolve, 10));
     click("Open experiment designer");
     const fields = root.querySelectorAll("textarea");
@@ -366,5 +373,34 @@ test("third card opens the keyless experiment designer from a typed challenge an
     click("Back to learning map");
     click("Open experiment designer");
     assert.equal(root.querySelectorAll("textarea")[2].value, "Count turns without a teacher prompt");
+  } finally { delete globalThis.document; }
+});
+
+test("consent card two columns list note separately and librarian returns material link", async () => {
+  const peerManifest = await readJson("peer/agent-manifest.json");
+  const peerCatalog = { schemaVersion: "open-stack-catalog.v1", entries: [
+    { id: "grammar-as-choice", title: "文法不是規則，是選擇", titleEn: "Grammar as a Choice", keywords: "文法 寫作 grammar writing", objective: "Choose forms by meaning.", source: "Open Educator Web 原創教材", licence: "CC BY 4.0", tier: "Community", url: "materials/grammar-as-choice.md" },
+    { id: "vocabulary-retrieval", title: "背不起來的單字，怎麼記", titleEn: "Remembering Vocabulary", keywords: "單字 記憶 vocabulary", objective: "Recall words.", source: "Open Educator Web 原創教材", licence: "CC BY 4.0", tier: "Community", url: "materials/vocabulary-retrieval.md" },
+    { id: "speaking-pair-work", title: "學生不開口怎麼辦", titleEn: "Getting Students Speaking", keywords: "口說 speaking pair", objective: "Speak.", source: "Open Educator Web 原創教材", licence: "CC BY 4.0", tier: "Community", url: "materials/speaking-pair-work.md" },
+  ] };
+  const { fetchImpl, calls } = makeFakeFetch({ peerManifest, peerCatalog });
+  globalThis.document = new StubDocument();
+  try {
+    const root = new StubElement("div");
+    const app = mountLearningMap(root, { doc: globalThis.document, fetchImpl, presetButtons: [], storage: { getItem: () => null } });
+    app.startFlow("我的學生背不起來單字", "vocabulary");
+    app.getState().initialNote = "每週小考一次";
+    root.querySelectorAll("button").find((b) => b.textContent.includes("Continue →")).dispatch("click");
+    const text = collectText(root);
+    assert.match(text, /What will be sent to Open Stack to search/);
+    assert.match(text, /What will not be sent/);
+    assert.match(text, /Your note : 每週小考一次/);
+    assert.match(text, /Your AI key/);
+    assert.equal(calls.length, 0);
+    root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, ask the librarian")).dispatch("click");
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    assert.equal(app.getState().step, 3);
+    assert.ok(app.getState().result.librarianMaterials.some((m) => m.url === "https://open-stack.pages.dev/materials/vocabulary-retrieval.md"));
+    assert.match(collectText(root), /背不起來的單字，怎麼記/);
   } finally { delete globalThis.document; }
 });
