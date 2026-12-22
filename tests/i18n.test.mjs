@@ -34,17 +34,17 @@ test("zh-Hant covers nav, main flow, consent card, three cards, experiment desig
     "Home": "首頁", "Academy": "學院", "Knowledge": "知識庫", "My Growth": "我的成長",
     "AI Settings": "AI 設定",
     "Build my free learning map": "建立我的免費教學建議",
-    "Stuck in class? Get a free, evidence-based learning map in 60 seconds.":
-      "課堂卡關了？60 秒取得一份免費、以證據為本的教學建議。",
+    "Stuck in class? Tell us where, and try one small step in your next lesson.":
+      "課卡住了？說說卡在哪，下一堂課先試這一小步。",
     "Step 2 of 3 · Before anything is sent": "第 2／3 步 · 送出前先確認",
-    "What will be used to search Open Stack": "會用來去 Open Stack 查的",
-    "Yes, ask the librarian": "好，去查",
+    "What will be used to search the materials library": "會用來去教材庫查的",
+    "Yes, look in the library": "好，去教材庫找",
     "No, I'll look myself": "不要，我自己找",
-    "Card 1 · Core Concept": "卡片 1 · 核心概念",
-    "Card 2 · Ask the Open Stack Librarian": "卡片 2 · 問 Open Stack 圖書館員",
-    "Card 3 · Next-Lesson Experiment": "卡片 3 · 下一堂課實驗",
+    "Card 1 · A ready-made resource": "卡片 1 · 一份現成教材",
+    "Card 2 · From our materials library": "卡片 2 · 教材庫裡找到的",
+    "Card 3 · Try this next lesson": "卡片 3 · 下一堂課先試這個",
     "One Small Step Next Lesson | Experiment Design": "下一堂課的一小步｜實驗設計",
-    "My Hypothesis": "我的假設", "After-Class Report": "課後紀錄",
+    "What I think might be going on": "我覺得問題可能出在", "After-Class Report": "課後紀錄",
   };
   for (const [en, zh] of Object.entries(cases)) assert.equal(translateText(en), zh, en);
   assert.equal(translateText("3 courses found."), "找到 3 門課程。");
@@ -58,7 +58,7 @@ test("translateTree rewrites text, placeholders, and prefilled values only", () 
   const textNode = (value, parent) => ({ nodeValue: value, parentElement: parent });
   const body = { tagName: "BODY", closest: () => null };
   const nodes = [textNode("  Academy  ", body), textNode("My own note", body)];
-  const textarea = { value: "My Hypothesis" };
+  const textarea = { value: "What I think might be going on" };
   const input = { value: "teacher typed this" };
   const search = {
     getAttribute: (a) => (a === "placeholder" ? "Search courses" : null),

@@ -9,7 +9,7 @@ test("Modern Academic shell: tokens, fonts, page nav, 60-second hero", async () 
   for (const needle of [
     "design/system/tokens.css", "site.css", "Source+Serif+4", "Noto+Serif+TC",
     "Source+Sans+3", "Noto+Sans+TC", "IBM+Plex+Mono",
-    "Stuck in class? Get a free, evidence-based learning map in 60 seconds.",
+    "Stuck in class? Tell us where, and try one small step in your next lesson.",
     "Empowering every educator to become a better educator.",
     "Build my free learning map",
     'id="menuBtn"', 'aria-controls="siteNav"', 'class="skip"',
@@ -61,7 +61,7 @@ test("hero: 60-second learning map prompt, CTA, 4 preset chips, and scroll paddi
   const page = await read("index.html");
   const hero = page.slice(page.indexOf('class="hero"'), page.indexOf('class="site-footer"'));
   for (const needle of [
-    "Stuck in class? Get a free, evidence-based learning map in 60 seconds.",
+    "Stuck in class? Tell us where, and try one small step in your next lesson.",
     "For teachers without a training budget: tell us where your class is stuck, and get one clear next step to try in your next lesson. Free, no sign-up.",
     "e.g., My students pass grammar multiple-choice tests, but can't use the target grammar in free writing...",
     "Build my free learning map",

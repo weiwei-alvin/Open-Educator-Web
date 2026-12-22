@@ -32,3 +32,10 @@
 - 互通：主 agent tools 加入 Open Stack librarian（https://open-stack.pages.dev/open_stack），instructions 明定教材檢索經同意卡交 librarian、回覆標來源與授權；network.json 同步。無金鑰首頁流程保留 catalog 比對並誠實標示。
 - Ollama proxy 改同源：訪客 key 只送主站 /api/ollama（Pages Function），只轉 ollama.com、不存不記、rate limit；舊 Worker 未刪。
 - 未驗證：本機測試與官方 build_network --check 因執行環境限制未跑，待補跑；線上部署後實測見回報。
+
+## 2026-12-22 首頁親走後修正
+- 白話：主標/副標換新版、信念句上首頁輸入區下方；「假設/evidence-based」掃掉，改「你覺得問題可能出在哪」。
+- 同意卡先講用途（去教材庫找現成教材），Open Stack 名字放小字；兩欄對照保留。
+- 卡片對題：難度/壓力/興趣對應〈程度落差大的班級〉；比對不到誠實說還沒有對應教材，不再硬塞第一份；卡片 2 只列教材庫實際查到的，不給罐頭建議。
+- 輸入區第二步後收起，只留瓶頸摘要＋重新描述出口（同意卡、三卡、實驗設計皆有）。
+- 未驗證：本機測試因執行環境限制未跑，待補跑；線上實走見回報。

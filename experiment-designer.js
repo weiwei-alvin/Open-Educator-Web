@@ -3,7 +3,7 @@ import { assertNoIdentifierText } from "./packages/oaw-privacy-guard/index.js";
 import { isMockResponse, LlmClient } from "./runtime/llm.js";
 
 export const EXPERIMENT_FIELDS = Object.freeze({
-  hypothesis: "My Hypothesis",
+  hypothesis: "What I think might be going on",
   change: "One Change This Lesson",
   observation: "What I'll Observe",
   report: "After-Class Report",

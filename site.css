@@ -238,3 +238,5 @@ input[type="search"],input[type="text"],select,textarea{width:100%;font:inherit;
 .consent-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--oew-space-5);margin:var(--oew-space-4) 0}
 .consent-col{border:1px solid var(--oew-border);border-radius:12px;padding:var(--oew-space-4)}
 @media(max-width:700px){.consent-cols{grid-template-columns:1fr}}
+
+.belief-line{margin:1.5rem 0 0;font-family:var(--font-serif,serif);color:var(--ink,#252C28)}

@@ -187,7 +187,7 @@ test("approve fetches peer manifest & public catalog, renders 3 cards, and expor
 
   chip.dispatch("click");
   root.querySelectorAll("button").find((b) => b.textContent.includes("Continue →")).dispatch("click");
-  const approveBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, ask the librarian"));
+  const approveBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, look in the library"));
   approveBtn.dispatch("click");
 
   // Wait for async fetch completion
@@ -200,15 +200,14 @@ test("approve fetches peer manifest & public catalog, renders 3 cards, and expor
   ]);
 
   const rendered = collectText(root);
-  assert.match(rendered, /Card 1 · Core Concept/);
+  assert.match(rendered, /Card 1 · A ready-made resource/);
   assert.match(rendered, /文法不是規則，是選擇/);
   assert.match(rendered, /Source: Open Educator Web 原創教材/);
   assert.match(rendered, /Licence: CC BY 4\.0/);
 
-  assert.match(rendered, /Card 2 · Ask the Open Stack Librarian/);
-  assert.ok(rendered.includes(DETERMINISTIC_BADGE), "Deterministic badge shown when no BYOK key");
+  assert.match(rendered, /Card 2 · From our materials library/);
 
-  assert.match(rendered, /Card 3 · Next-Lesson Experiment/);
+  assert.match(rendered, /Card 3 · Try this next lesson/);
   assert.match(rendered, /No-AI Transfer Check:/);
 
   root.querySelectorAll("button").find((b) => b.textContent === "Export Markdown").dispatch("click");
@@ -216,7 +215,7 @@ test("approve fetches peer manifest & public catalog, renders 3 cards, and expor
 
   assert.equal(downloads.length, 2);
   assert.equal(downloads[0].mimeType, "text/markdown");
-  assert.match(downloads[0].content, /# Open Educator Web — 60-Second Learning Map/);
+  assert.match(downloads[0].content, /# Open Educator Web — Your next steps/);
   assert.equal(downloads[1].mimeType, "application/json");
   assert.equal(JSON.parse(downloads[1].content).schemaVersion, "oew-learning-map.v1");
 
@@ -249,7 +248,7 @@ test("fetch failure returns honest error state and preserves teacher draft", asy
   const app = mountLearningMap(root, { doc: globalThis.document, fetchImpl, presetButtons: [] });
   app.startFlow("My pair work goes silent fast.", "speaking");
   root.querySelectorAll("button").find((b) => b.textContent.includes("Continue →")).dispatch("click");
-  root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, ask the librarian")).dispatch("click");
+  root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, look in the library")).dispatch("click");
   await new Promise((resolve) => setTimeout(resolve, 10));
 
   assert.equal(app.getState().step, 2, "stays on Step 2 when fetch fails");
@@ -355,7 +354,7 @@ test("third card opens the keyless experiment designer from a typed challenge an
     edited.value = "Pairs need more time to rehearse";
     edited.dispatch("input");
     click("Continue →");
-    click("Yes, ask the librarian");
+    click("Yes, look in the library");
     await new Promise(resolve => setTimeout(resolve, 10));
     click("Open experiment designer");
     const fields = root.querySelectorAll("textarea");
@@ -392,14 +391,14 @@ test("consent card two columns list note separately and librarian returns materi
     app.getState().initialNote = "每週小考一次";
     root.querySelectorAll("button").find((b) => b.textContent.includes("Continue →")).dispatch("click");
     const text = collectText(root);
-    assert.match(text, /What will be used to search Open Stack/);
+    assert.match(text, /What will be used to search the materials library/);
     assert.match(text, /matched against the public catalog in your browser — it is not sent out/);
     assert.doesNotMatch(text, /What will be sent to Open Stack/);
     assert.match(text, /What will not be sent/);
     assert.match(text, /Your note : 每週小考一次/);
     assert.match(text, /Your AI key/);
     assert.equal(calls.length, 0);
-    root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, ask the librarian")).dispatch("click");
+    root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, look in the library")).dispatch("click");
     await new Promise((resolve) => setTimeout(resolve, 10));
     assert.equal(app.getState().step, 3);
     assert.ok(app.getState().result.librarianMaterials.some((m) => m.url === "https://open-stack.pages.dev/materials/vocabulary-retrieval.md"));
