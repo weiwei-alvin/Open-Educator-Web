@@ -44,7 +44,7 @@ test("offline BYOK smoke runs blank→delegated diagnosis→validated draft, whi
     { text: JSON.stringify(diagnosis) },
     { tool: "website_set_growth_cycle_draft", args: baseline },
     { tool: "website_save_growth_cycle", args: baseline },
-    { tool: "open_educator_peer", args: { request: "Send this synthetic case for peer feedback." } },
+    { tool: "open_stack", args: { request: "Send this synthetic case for material retrieval." } },
     { text: "The synthetic diagnosis was checked; the draft remains unsaved." },
   ];
   let calls = 0;
@@ -66,7 +66,7 @@ test("offline BYOK smoke runs blank→delegated diagnosis→validated draft, whi
   assert.ok(result.usedTools.includes("challenge_diagnoser"));
   assert.ok(result.usedTools.includes("website_set_growth_cycle_draft"));
   assert.ok(result.usedTools.includes("website_save_growth_cycle"));
-  assert.ok(result.usedTools.includes("open_educator_peer"));
+  assert.ok(result.usedTools.includes("open_stack"));
   assert.equal(result.state.draft.diagnosis.hypotheses.length, 1);
   assert.equal(result.state.draft.diagnosis.hypotheses[0].statement, diagnosis.hypotheses[0].statement);
   assert.deepEqual(result.state.draft.diagnosis.hypotheses[0].competencyIds, diagnosis.hypotheses[0].competencyIds);

@@ -1065,7 +1065,7 @@ export async function inspectOrigins({
   const originBUrl = `${peerBase}/agent-manifest.json`;
   const [originA, originB] = await Promise.all([
     inspectSingleOrigin("Origin A (Teacher Workspace)", originAUrl, fetchImpl),
-    inspectSingleOrigin("Origin B (Open Peer Node)", originBUrl, fetchImpl),
+    inspectSingleOrigin("Origin B (Open Stack Library)", originBUrl, fetchImpl),
   ]);
   return {
     checkedAt: new Date().toISOString(),

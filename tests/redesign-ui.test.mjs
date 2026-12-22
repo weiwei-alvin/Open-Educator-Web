@@ -85,7 +85,7 @@ test("engineering proof lives on About, not homepage", async () => {
     assert.ok(!home.includes(banned), `${banned} not on homepage`);
   assert.ok(home.includes("Privacy check: passed"), "plain privacy line on homepage");
   const about = await read("about.html");
-  for (const needle of ['id="technical"', 'id="trust-inspector-app"', "Origin A", "Origin B", "open-educator-peer.pages.dev"])
+  for (const needle of ['id="technical"', 'id="trust-inspector-app"', "Origin A", "Origin B", "open-stack.pages.dev"])
     assert.ok(about.includes(needle), needle);
 });
 

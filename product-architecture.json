@@ -198,7 +198,7 @@
       "scopeZh": "協作、研究與知識共享",
       "status": "partial",
       "currentAssets": [
-        "peer site（open-educator-peer.pages.dev）agent 觀點",
+        "Open Stack（open-stack.pages.dev）圖書館員教材檢索",
         "peer-consent 逐次同意"
       ],
       "gapZh": "真人社群、同儕互評、共同備課未建；peer 為 agent 觀點非真人社群。"
@@ -369,7 +369,7 @@
     "noteZh": "目前網站為單頁（guided-demo/framework/core-disciplines/knowledge-graph/assistant 區塊），八區尚未成為獨立導覽；本規格為目標 IA，整合工作另行派工。",
     "publicUrls": [
       "https://open-educator-web.pages.dev/",
-      "https://open-educator-peer.pages.dev/"
+      "https://open-stack.pages.dev/"
     ]
   }
 }

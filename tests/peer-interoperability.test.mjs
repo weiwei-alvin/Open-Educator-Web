@@ -74,7 +74,7 @@ test("peer manifest and network are discovery-ready and read-only", async () => 
 
 test("consented payload contains no key or private context; response stays bounded", async () => {
   const preview = buildPeerPayloadPreview({
-    destination: "https://open-educator-peer.pages.dev/open_educator_peer",
+    destination: "https://peer.example.edu/open_stack",
     summary: {
       challenge: "Grammar multiple-choice success does not transfer to free writing.",
       teachingSetting: "group",

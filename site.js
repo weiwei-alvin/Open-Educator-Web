@@ -7,13 +7,13 @@
 // live URL mode.
 import { App } from "./script.js";
 import { buildPeerPayloadPreview } from "./peer-consent.js";
-import { PEER } from "./peer-transport.js";
+import { OPEN_STACK } from "./peer-transport.js";
 
 export function reviewablePeerRequest(info) {
-  if (info?.kind !== "network" || info.peerOrigin !== new URL(PEER).host) return false;
+  if (info?.kind !== "network" || info.peerOrigin !== new URL(OPEN_STACK).host) return false;
   try {
     const summary = JSON.parse(info.requestText);
-    const preview = buildPeerPayloadPreview({ destination: PEER, summary });
+    const preview = buildPeerPayloadPreview({ destination: OPEN_STACK, summary });
     return Object.keys(summary).length === 4 && JSON.stringify(preview.payload.summary) === info.requestText;
   } catch { return false; }
 }
@@ -191,15 +191,15 @@ export class AssistantMount {
       preview.style.overflowWrap = "anywhere";
       if (valid) {
         const summary = JSON.parse(info.requestText);
-        title.textContent = "Contact Open Educator Peer on your behalf?";
+        title.textContent = "Ask the Open Stack librarian on your behalf?";
         preview.textContent = "";
         const note = document.createElement("p");
         note.textContent = "Privacy check: passed. Your data has not been sent.";
         const list = document.createElement("ul");
         for (const [label, value] of [
-          ["Partner website", "Open Educator Peer"],
-          ["Website address", info.destination || PEER],
-          ["Purpose", "Request one alternative teaching perspective."],
+          ["Partner website", "Open Stack (open teaching-material library)"],
+          ["Website address", info.destination || OPEN_STACK],
+          ["Purpose", "Find a ready-to-use teaching material for this challenge."],
           ["Your problem", summary.challenge],
           ["Teaching setting", summary.teachingSetting],
           ["Learner context", summary.learnerContext],

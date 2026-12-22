@@ -11,7 +11,7 @@ const roles = {
   peer: {peer_companion:["get_peer_contract","get_public_catalog","search_public_catalog"],viewpoint_specialist:["get_peer_contract"]}
 };
 const delegates = {growth_companion:["challenge_diagnoser","learning_path_designer","reflection_partner",
-  "https://open-educator-peer.pages.dev/open_educator_peer"],peer_companion:["viewpoint_specialist"]};
+  "https://open-stack.pages.dev/open_stack"],peer_companion:["viewpoint_specialist"]};
 const read = async path => JSON.parse(await readFile(new URL(path,import.meta.url)));
 for (const site of ["web","peer"]) {
   const dir = site === "web" ? "../" : "../peer/";
@@ -31,7 +31,7 @@ for (const site of ["web","peer"]) {
     assert.deepEqual(config.tools.map(x=>x.name).sort(),[...Object.keys(roles[site]),...Object.values(roles[site])[0].map(x=>"website_"+x)].sort());
     assert.deepEqual([...manifest.actions.agentTools].sort(),[...Object.values(roles[site])[0]].sort());
     assert.equal(manifest.peer_policy.mode,"closed");
-    assert.deepEqual(manifest.allowed_peers,site==="web"?["https://open-educator-peer.pages.dev","https://open-stack.pages.dev"]:[]);
+    assert.deepEqual(manifest.allowed_peers,site==="web"?["https://open-stack.pages.dev"]:[]);
   });
   for (const [agent,expected] of Object.entries(roles[site])) test(agent+" actual tool table, delegation, presentation and dispatch",async()=>{
     const spec = network.getAgentSpec(agent);

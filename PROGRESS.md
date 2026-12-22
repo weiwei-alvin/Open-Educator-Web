@@ -39,3 +39,8 @@
 - 卡片對題：難度/壓力/興趣對應〈程度落差大的班級〉；比對不到誠實說還沒有對應教材，不再硬塞第一份；卡片 2 只列教材庫實際查到的，不給罐頭建議。
 - 輸入區第二步後收起，只留瓶頸摘要＋重新描述出口（同意卡、三卡、實驗設計皆有）。
 - 未驗證：本機測試因執行環境限制未跑，待補跑；線上實走見回報。
+
+## 2026-12-22 移除舊 peer 參照
+- 正式 peer 只留 Open Stack（https://open-stack.pages.dev/open_stack）；allowed_peers、hocon tools/link_labels、network.json、manifest、About/README/i18n 文案與相關測試已移除 open-educator-peer.pages.dev 參照；open-stack.alvinthisis.workers.dev 查無參照。
+- 同意卡改指向 Open Stack 圖書館員；workspace viewpoint 改本機預覽，不再送舊 peer。舊站本身未刪除，peer/ 原始碼與 research/ 歷史紀錄未動。
+- 未驗證：本機測試待補跑（見回報）。

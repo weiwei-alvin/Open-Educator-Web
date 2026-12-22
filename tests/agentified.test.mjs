@@ -970,7 +970,7 @@ test("the chat asks for a key only when the site needs one from the visitor", Ag
 test("peer consent displays full summary, refuses unapproved shapes and never returns always", async () => {
   const { reviewablePeerRequest } = await import("../site.js");
   const summary = {challenge: "Evidence ".repeat(25).trim(), teachingSetting:"group", learnerContext:"A2", aggregateEvidence:"5 of 8 attempts"};
-  const info = {kind:"network", peerOrigin:"open-educator-peer.pages.dev", requestText:JSON.stringify(summary)};
+  const info = {kind:"network", peerOrigin:"open-stack.pages.dev", requestText:JSON.stringify(summary)};
   assert.equal(reviewablePeerRequest(info), true);
   assert.equal(reviewablePeerRequest({...info,peerOrigin:"other.example"}), false);
   for (const extra of [{rawEvidence:"private"}, {challenge:"too@personal.example"}, {draft:"private"}])

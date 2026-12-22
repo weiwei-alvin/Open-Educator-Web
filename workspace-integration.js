@@ -14,7 +14,6 @@ import {
   applyPeerDecision,
   buildPeerPayloadPreview,
 } from "./peer-consent.js";
-import { MAIN, RECEIVER, sendViewpoint } from "./peer-transport.js";
 import { createPeerViewpoint } from "./peer/peer.js";
 
 export const PEER_PURPOSE =
@@ -40,11 +39,10 @@ export function createWorkspaceController({
   if (storage) App.page.configureStorage(storage);
   else App.page.hydrateSavedCycle();
 
-  const remote = globalThis.location?.origin === MAIN && !peerDestination && !peerTransport;
-  const destination = remote ? RECEIVER :
-    peerDestination ||
+  const remote = false;
+  const destination = peerDestination ||
     (typeof location !== "undefined" ? new URL("peer/", location.href).href : "http://localhost:8080/peer/");
-  const transport = peerTransport || (remote ? sendViewpoint : async (payload) => createPeerViewpoint(payload));
+  const transport = peerTransport || (async (payload) => createPeerViewpoint(payload));
 
   let peerSession = null;
   let peerBusy = false;
@@ -452,7 +450,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
         peerPreviewBox.textContent = `Destination: ${preview.destination}\nPurpose: ${preview.purpose}\nExact payload:\n${preview.previewText}`;
         const list = element("ul", "lm-evidence-list");
         for (const [label, value] of [
-          ["Partner website", "Open Educator Peer"], ["Website address", preview.destination],
+          ["Partner website", "Local viewpoint preview (nothing is sent)"], ["Website address", preview.destination],
           ["Purpose", preview.purpose], ["Your problem", preview.payload.summary.challenge],
           ["Classroom observation", preview.payload.summary.aggregateEvidence],
           ["Teaching setting", preview.payload.summary.teachingSetting], ["Learner context", preview.payload.summary.learnerContext],

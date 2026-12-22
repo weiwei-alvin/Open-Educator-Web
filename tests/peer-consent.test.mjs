@@ -20,7 +20,7 @@ const summary = {
 
 function makePreview(overrides = {}) {
   return buildPeerPayloadPreview({
-    destination: "https://peer.example.edu/open-educator-peer",
+    destination: "https://peer.example.edu/open-stack",
     purpose: "Request an alternative diagnostic viewpoint and one practice from another teaching context.",
     summary,
     ...overrides,
@@ -30,7 +30,7 @@ function makePreview(overrides = {}) {
 test("payload preview shows the exact allowlisted de-identified payload, destination, and purpose", () => {
   const preview = makePreview();
 
-  assert.equal(preview.destination, "https://peer.example.edu/open-educator-peer");
+  assert.equal(preview.destination, "https://peer.example.edu/open-stack");
   assert.match(preview.purpose, /alternative diagnostic viewpoint/i);
   assert.deepEqual(preview.payload, {
     schemaVersion: "peer-viewpoint-request.v1",

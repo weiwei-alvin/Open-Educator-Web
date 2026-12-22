@@ -73,12 +73,12 @@ export const ZH = {
     "你的課堂筆記、可能原因與選用的 你自己的 AI 使用鑰匙（選填）都留在瀏覽器工作階段中。本機隱私防護會在任何跨來源請求送出前，檢查並阻擋電子郵件、API 金鑰與可識別身分的欄位。",
   "open-educator-web.pages.dev · Local drafts, Studio, My Growth, and Privacy Guard":
     "open-educator-web.pages.dev · 本機草稿、設計工作室、我的成長與隱私防護",
-  "Origin B · Replaceable Open Peer Node": "Open Educator Peer · 可替換的開放合作網站",
+  "Origin B · Open Stack Library": "Open Stack · 開放教材庫",
   "Open peer catalog & second viewpoint": "開放同儕目錄與第二觀點",
   "After your explicit one-time consent, your browser pulls public micro-module metadata (14 creator-approved micro-modules) and one alternative teaching viewpoint from an independent peer origin—or any compatible peer URL you choose.":
     "經你明確的一次性同意後，瀏覽器會從獨立的合作網站（或你選擇的任何相容合作網站網址）取得公開短課程資訊（14 個經創作者核准的短課程）與一個替代教學觀點。",
-  "open-educator-peer.pages.dev · Public read-only catalog & alternative viewpoint protocol":
-    "open-educator-peer.pages.dev · 公開唯讀目錄與替代觀點協定",
+  "open-stack.pages.dev · Public read-only teaching-material catalog":
+    "open-stack.pages.dev · 公開唯讀教材目錄",
   "Our belief": "我們的信念",
   "Great teaching is never finished.": "好的教學，永遠沒有完成的一天。",
   "Every educator deserves the opportunity to understand, experiment, reflect, and become better — regardless of their background or resources.":
@@ -261,7 +261,7 @@ export const ZH = {
   "Inspect & approve what leaves Origin A": "檢查並核准什麼會離開Open Educator Web",
   "See exactly what would be shared before anything is sent. Nothing leaves this browser until you consent, and consent covers one attempt only.":
     "在任何東西送出前，先看清楚會分享什麼。未經你同意，什麼都不會離開這個瀏覽器；同意只涵蓋這一次嘗試。",
-  "Replaceable Open Peer Node URL (Origin B)": "可替換的開放合作網站網址（Open Educator Peer）",
+  "Open Stack Library URL (Origin B)": "開放教材庫網址（Open Stack）",
   "Approve & Build Learning Map": "核准並建立教學建議",
   "Decline (zero fetch)": "拒絕（不送出任何請求）",
   "← Back to Step 1": "← 回到第 1 步", "← Change my pick": "← 回去改我選的原因",
@@ -395,7 +395,7 @@ export const ZH = {
   "Pick a single observable count tied to your bottleneck and track it for three lessons before redesigning.": "選一個與瓶頸相關的單一可觀察計數，追蹤三堂課再重新設計。",
   "Any bottleneck that does not fit a preset pattern yet.": "任何尚不符合預設模式的瓶頸。",
   "1. Teacher Diagnosis": "1. 教師診斷",
-  "2. Consent Card (Origin A → Origin B)": "2. 同意卡（Open Educator Web → Open Educator Peer）",
+  "2. Consent Card (Origin A → Origin B)": "2. 同意卡（Open Educator Web → Open Stack）",
   "3. 60-Second Learning Map": "3. 60 秒教學建議",
   "Step 1 of 3 · Teacher ownership": "第 1 步，共 3 步 · 教師主導",
   "Thinking": "思考中",
@@ -836,7 +836,7 @@ export const ZH = {
   "Authentic teaching task": "真實教學任務", "Theory: backward design": "理論：逆向設計",
   "a four-week growth plan": "四週成長計畫", "How to judge your design": "如何判斷你的設計",
   "Theory and research link": "理論與研究連結", "Junior-high English class": "國中英語班",
-  "Origin B (Open Peer Node)": "Open Educator Peer（開放合作網站）",
+  "Origin B (Open Stack Library)": "Open Stack（開放教材庫）",
   "Origin A (Teacher Workspace)": "Open Educator Web（教師工作區）",
   "timely formative evidence": "及時的形成性證據",
   "教學設計 Instructional Design": "教學設計", "英語語言學 English Linguistics": "英語語言學",
@@ -1213,7 +1213,7 @@ Object.assign(ZH, {
   "No classroom measurements supplied; example data is not the teacher's classroom data.": "尚未提供課堂數據。示範數據不是你的班級。",
   "Website trust checks": "網站信任檢查",
   "Request one alternative teaching perspective.": "取得另一種教學觀點。",
-  "Contact Open Educator Peer on your behalf?": "是否同意聯絡合作網站 Open Educator Peer？",
+  "Ask the Open Stack librarian on your behalf?": "是否同意請教材庫圖書館員幫你找教材？",
   "Contacting the partner website after your confirmation.": "依照你的同意，正在聯絡合作網站。",
   "Optional: use the AI setup above to connect your own provider. You can use the main website without AI.": "選填：使用上方 AI 設定連接你的服務。即使不用 AI，也能使用主要網站。",
   "Open Educator Web Assistant": "Open Educator Web 教學助教",

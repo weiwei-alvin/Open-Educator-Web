@@ -26,13 +26,12 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://open-educator-peer.pages.dev",
     "https://open-stack.pages.dev"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Only the Open Educator Peer origin in allowed_peers may be called, after visitor consent, with de-identified summaries only."
+    "note": "Only the Open Stack origin in allowed_peers may be called, after visitor consent, with de-identified summaries only."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

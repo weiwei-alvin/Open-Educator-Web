@@ -8,7 +8,7 @@ import {
 } from "../packages/oaw-privacy-guard/index.js";
 
 const VALID_INPUT = {
-  destination: "https://open-educator-peer.pages.dev",
+  destination: "https://open-stack.pages.dev",
   purpose: "Fetch public catalog and request one alternative teaching viewpoint.",
   summary: {
     challenge: "Learners pass grammar multiple-choice items but struggle in free writing.",
@@ -21,7 +21,7 @@ const VALID_INPUT = {
 test("oaw-privacy-guard allows clean de-identified payload", () => {
   assert.equal(checkPeerPayload(VALID_INPUT).ok, true);
   assert.equal(guardPeerPayload(VALID_INPUT), VALID_INPUT);
-  assert.equal(validatePeerDestination("https://open-educator-peer.pages.dev"), "https://open-educator-peer.pages.dev/");
+  assert.equal(validatePeerDestination("https://open-stack.pages.dev"), "https://open-stack.pages.dev/");
   assert.doesNotThrow(() => buildPeerPayloadPreview(VALID_INPUT));
 });
 
@@ -63,9 +63,9 @@ test("oaw-privacy-guard matches peer-consent.js sensitive field and destination 
   }
 
   for (const badDest of [
-    "http://open-educator-peer.pages.dev",
-    "https://open-educator-peer.pages.dev/?leak=1",
-    "https://user:pass@open-educator-peer.pages.dev/",
+    "http://open-stack.pages.dev",
+    "https://open-stack.pages.dev/?leak=1",
+    "https://user:pass@open-stack.pages.dev/",
   ]) {
     const payload = { ...VALID_INPUT, destination: badDest };
     assert.throws(() => guardPeerPayload(payload), TypeError);
