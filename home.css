@@ -77,6 +77,65 @@
 .home-more-list strong{display:block;font-family:var(--oew-font-display);font-size:1.4rem;font-weight:600;color:var(--oew-link)}
 .home-more-list a:hover strong{text-decoration:underline;text-underline-offset:4px}
 
+/* What this site is, and the introduction a visitor can open */
+.hero-intro{display:flex;flex-wrap:wrap;align-items:center;gap:var(--oew-space-1) var(--oew-space-5);margin-bottom:var(--oew-space-5)}
+.hero .hero-intro p{margin:0;font-size:1.0625rem;font-weight:600;color:var(--oew-heading);text-wrap:balance}
+.tour-open{display:inline-flex;align-items:center;gap:.5rem;min-height:var(--oew-target-min);padding:0;border:0;background:none;color:var(--oew-link);font:inherit;font-weight:700;cursor:pointer}
+.tour-open span{text-decoration:underline;text-underline-offset:4px}
+.tour-open:hover{color:var(--oew-link-hover)}
+.tour{width:min(40rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);margin:auto;padding:0;border:1px solid var(--oew-border);border-radius:var(--oew-radius-lg);background:var(--oew-surface);color:var(--oew-text);box-shadow:var(--oew-shadow-lg);overflow:auto}
+.tour::backdrop{background:rgb(24 34 30 / .6)}
+.tour-close{position:absolute;z-index:1;top:.5rem;right:.5rem;display:grid;place-items:center;width:var(--oew-target-min);height:var(--oew-target-min);padding:0;border:0;border-radius:var(--oew-radius-sm);background:none;color:var(--oew-link);cursor:pointer}
+.tour-scene>:not(.tour-stage){margin:0 clamp(1.25rem,5vw,2.5rem)}
+.tour-scene .tour-count{margin-top:var(--oew-space-5);font-size:.9375rem;color:var(--oew-text-muted)}
+.tour-scene h2:not(.tour-stage){margin-block:var(--oew-space-1) var(--oew-space-2);font-size:1.5rem;text-wrap:balance}
+/* Tall enough for the longest scene, so the buttons stay put between steps */
+.tour-scene h2+p{min-height:4.8em;font-size:1.0625rem;line-height:1.6;text-wrap:pretty}
+.tour-stage{display:grid;align-content:center;gap:var(--oew-space-4);height:16rem;padding:3.25rem clamp(1.25rem,5vw,2.5rem) var(--oew-space-5);background:var(--oew-surface-quiet)}
+.tour-stage :is(p,ul,ol){margin:0;padding:0;list-style:none}
+.tour-actions{display:flex;justify-content:flex-end;gap:var(--oew-space-3);padding:var(--oew-space-5) clamp(1.25rem,5vw,2.5rem) var(--oew-space-6)}
+.tour-actions .btn-primary{min-width:7rem}
+.tour [hidden]{display:none}
+
+.tour-sentence{font-family:var(--oew-font-display);font-size:clamp(1rem,4.3vw,1.75rem);font-weight:600;line-height:1.5}
+.tour-sentence span{display:block;width:fit-content}
+.tour-typed{margin-top:.4rem;padding:.35rem .8rem .45rem;border:2px solid var(--oew-action);border-radius:var(--oew-radius-sm);background:var(--oew-surface)}
+.tour-causes{display:grid;gap:var(--oew-space-2)}
+.tour-causes li{display:flex;align-items:center;gap:.7rem;line-height:1.4}
+.tour-causes li::before{content:"";flex:none;width:1.1rem;height:1.1rem;box-sizing:border-box;border:2px solid var(--oew-action);border-radius:50%}
+.tour-causes .is-chosen{font-weight:700}
+.tour-causes .is-chosen::before{background:var(--oew-action);box-shadow:inset 0 0 0 2px var(--oew-surface-quiet)}
+.tour-stage .tour-step{padding:.7rem 1rem .8rem;border-radius:var(--oew-radius-sm);background:var(--oew-surface);font-family:var(--oew-font-display);font-size:1.125rem;font-weight:600;line-height:1.5}
+.tour-step span{background:linear-gradient(transparent 62%,var(--oew-marker) 62%,var(--oew-marker) 94%,transparent 94%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tour-route{position:relative;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-family:var(--oew-font-display);font-size:1.125rem;font-weight:600}
+.tour-route li{position:relative;padding-top:3rem}
+.tour-route li::before{content:"";position:absolute;z-index:1;top:0;left:calc(50% - 1rem);width:2rem;height:2rem;box-sizing:border-box;border:2px solid var(--oew-action);border-radius:50%;background:var(--oew-surface)}
+.tour-route li:first-child::before{background:var(--oew-action)}
+.tour-route li:nth-child(2)::before{background:var(--oew-marker)}
+.tour-route li:not(:last-child)::after{content:"";position:absolute;top:calc(1rem - 1px);left:50%;width:100%;height:2px;background:var(--oew-action)}
+.tour-pack{display:grid;gap:var(--oew-space-2)}
+.tour-pack li{padding:.6rem 1rem;border:1px solid var(--oew-border);border-radius:var(--oew-radius-sm);background:var(--oew-surface);font-family:var(--oew-font-display);font-size:1.125rem;font-weight:600}
+
+/* Each scene plays once when it appears; without motion it shows its last frame */
+@media(prefers-reduced-motion:no-preference){
+  .tour-typed{animation:tour-type 1.4s .3s steps(28) both}
+  .tour-causes .is-chosen::before{animation:tour-choose .25s .7s both}
+  .tour-step{animation:tour-rise .4s 1.2s var(--oew-ease-standard) both}
+  .tour-route li:not(:last-child)::after{transform-origin:left;animation:tour-line .6s .3s var(--oew-ease-standard) both}
+  .tour-route li:nth-child(2)::before{animation:tour-choose-ok .3s .9s both}
+  .tour-route li:nth-child(2)::after{animation-delay:1.5s}
+  .tour-route li:last-child::before{animation:tour-arrive .3s 2.1s both}
+  .tour-pack li{animation:tour-rise .4s .2s var(--oew-ease-standard) both}
+  .tour-pack li:nth-child(2){animation-delay:.5s}
+  .tour-pack li:nth-child(3){animation-delay:.8s}
+}
+@keyframes tour-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes tour-choose{from{background:transparent}}
+@keyframes tour-choose-ok{from{background:var(--oew-surface)}50%{transform:scale(1.25)}}
+@keyframes tour-line{from{transform:scaleX(0)}}
+@keyframes tour-arrive{from{transform:scale(.4);opacity:0}}
+@keyframes tour-rise{from{opacity:0;transform:translateY(10px)}}
+
 @media(max-width:900px){.lm-first-step{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
   .home-more-list,.home-flow .lm-cards-grid{grid-template-columns:minmax(0,1fr)}
@@ -84,6 +143,11 @@
 }
 @media(max-width:560px){
   .hero h1{font-size:2.125rem}
+  .hero-intro{margin-bottom:var(--oew-space-4)}
+  .tour-stage{height:17rem}
+  .tour-scene h2:not(.tour-stage){font-size:1.25rem}
+  .tour-stage .tour-step{font-size:1rem}
+  .tour-scene h2+p{min-height:8em}
   .hero h1 span{display:block}
   .hero{padding:var(--oew-space-6) 0}
   /* Three narrow columns break English every second word; run the route downward */

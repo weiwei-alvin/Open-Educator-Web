@@ -17,6 +17,7 @@
   <script type="module" src="nav.js"></script>
   <script type="module" src="views.js"></script>
   <script type="module" src="learning-map.js"></script>
+  <script type="module" src="tour.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -41,6 +42,13 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-heading">
       <div class="wrap">
+        <div class="hero-intro">
+          <p>Open Educator Web helps teachers work through one classroom problem at a time.</p>
+          <button class="tour-open" id="tour-open" type="button" aria-haspopup="dialog">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 6.2v7.6l6-3.8z" fill="currentColor"/></svg>
+            <span>See how it works</span>
+          </button>
+        </div>
         <h1 id="hero-heading"><span>Stuck in class?</span> <span>Finish this sentence.</span></h1>
         <p class="lede">Get one small step for your next lesson. If you agree, we’ll look for ready-made materials too. Free, no sign-up.</p>
         <div class="hero-form">
@@ -100,6 +108,51 @@
       </div>
     </section>
   </main>
+  <dialog class="tour" id="tour" aria-label="How Open Educator Web works">
+    <button class="tour-close" id="tour-close" type="button" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div id="tour-scenes" aria-live="polite">
+      <section class="tour-scene">
+        <div class="tour-stage" aria-hidden="true">
+          <p class="tour-sentence"><span>My students</span> <span class="tour-typed">forget new words by the next day</span></p>
+        </div>
+        <p class="tour-count">1 / 4</p>
+        <h2>Start with one sentence</h2>
+        <p>Say what happens in your class. You don’t need an account, an AI key or the right teaching term.</p>
+      </section>
+      <section class="tour-scene" hidden>
+        <div class="tour-stage" aria-hidden="true">
+          <ul class="tour-causes"><li>They study words once and don't come back to them.</li><li class="is-chosen">They reread the list but rarely recall words from memory.</li></ul>
+          <p class="tour-step"><span>Hide the word list. Ask students to recall five words first.</span></p>
+        </div>
+        <p class="tour-count">2 / 4</p>
+        <h2>Pick the cause that fits</h2>
+        <p>You see common causes and one small step for your next lesson. You know your class, so you decide.</p>
+      </section>
+      <section class="tour-scene" hidden>
+        <div class="tour-stage" aria-hidden="true">
+          <ol class="tour-route"><li>This site</li><li>Your OK</li><li>Open Stack</li></ol>
+        </div>
+        <p class="tour-count">3 / 4</p>
+        <h2>Say yes, and another site helps</h2>
+        <p>With your OK, we look for materials in Open Stack, our open library on its own site. That is the open web we mean: sites that help each other, with you in charge.</p>
+      </section>
+      <section class="tour-scene" hidden>
+        <div class="tour-stage" aria-hidden="true">
+          <ul class="tour-pack"><li>One small step</li><li>Materials, with their source</li><li>A way to tell if it helped</li></ul>
+        </div>
+        <p class="tour-count">4 / 4</p>
+        <h2>Try it in your next lesson</h2>
+        <p>Watch what your students do, then keep the change, adjust it or drop it.</p>
+      </section>
+    </div>
+    <div class="tour-actions">
+      <button class="btn" id="tour-back" type="button" hidden>Back</button>
+      <button class="btn btn-primary" id="tour-next" type="button">Next</button>
+      <button class="btn btn-primary" id="tour-start" type="button" hidden>Write my sentence</button>
+    </div>
+  </dialog>
   <footer class="site-footer">
     <div class="wrap footer-in">
       <div>
