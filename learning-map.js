@@ -85,10 +85,10 @@ export const PRESETS = {
   },
   vocabulary: {
     id: "vocabulary", needId: "vocabulary", shortTitle: "Remembering and using vocabulary",
-    chipLabel: "My students cannot remember vocabulary",
+    chipLabel: "My students forget words the day after learning them",
     badge: "",
     sourceLabel: "Example only — not your classroom data. Check these possible causes against your students.",
-    bottleneck: "My students cannot remember vocabulary",
+    bottleneck: "My students forget words the day after learning them",
     learnerContext: "Language lessons with vocabulary learning and practice.",
     teachingSetting: "group",
     aggregateEvidence: "No classroom measurements were supplied. Ask the teacher to add their own observations.",
@@ -122,11 +122,11 @@ export const PRESETS = {
     id: "speaking",
     needId: speakingNeed.id,
     shortTitle: "Silent pair work & speaking participation",
-    chipLabel: "My students won't speak in pair work",
+    chipLabel: "My students stay quiet in group work",
     badge: "",
     sourceLabel:
-      "Preset case (derived from NEEDS: students-not-speaking) · Prepared possible causes — edit to match your class.",
-    bottleneck: `My students won't speak in pair work — ${speakingNeed.detail}`,
+      "These are common causes we wrote in advance — no AI was called. You decide which fits your class.",
+    bottleneck: `My students stay quiet in group work — ${speakingNeed.detail}`,
     learnerContext: "Language group class where pair and group speaking stalls or relies on a few vocal learners.",
     teachingSetting: "group",
     aggregateEvidence:
@@ -212,11 +212,11 @@ export const PRESETS = {
     id: "feedback",
     needId: feedbackNeed.id,
     shortTitle: "Actionable feedback & learner revision",
-    chipLabel: "My feedback changes nothing",
+    chipLabel: "My students ignore my feedback",
     badge: "",
     sourceLabel:
-      "Preset case (derived from NEEDS: feedback-ignored) · Prepared possible causes — edit to match your class.",
-    bottleneck: `My feedback changes nothing — ${feedbackNeed.detail}`,
+      "These are common causes we wrote in advance — no AI was called. You decide which fits your class.",
+    bottleneck: `My students ignore my feedback — ${feedbackNeed.detail}`,
     learnerContext: "Language group class where marked assignments and written comments are returned to learners.",
     teachingSetting: "group",
     aggregateEvidence:
@@ -855,9 +855,9 @@ export function validateManifest(manifest) {
 }
 
 const MATERIAL_SYNONYMS = [
-  [/難度|太難|壓力|興趣|不想學|不喜歡|too hard|difficulty|pressure|interest|motivat/i, "程度落差 差異化 differentiation levels"],
-  [/背不|記不住|忘記|forget|memor/i, "單字 記憶 vocabulary"],
-  [/不開口|口說|speaking|silent/i, "口說 不開口 speaking"],
+  [/\u96e3\u5ea6|\u592a\u96e3|\u58d3\u529b|\u8208\u8da3|\u4e0d\u60f3\u5b78|\u4e0d\u559c\u6b61|too hard|difficulty|pressure|interest|motivat/i, "\u7a0b\u5ea6\u843d\u5dee \u5dee\u7570\u5316 differentiation levels"],
+  [/\u80cc\u4e0d|\u8a18\u4e0d\u4f4f|\u5fd8\u8a18|forget|memor/i, "\u55ae\u5b57 \u8a18\u61b6 vocabulary"],
+  [/\u4e0d\u958b\u53e3|\u53e3\u8aaa|speaking|silent/i, "\u53e3\u8aaa \u4e0d\u958b\u53e3 speaking"],
 ];
 export function searchOpenStackMaterials(catalog, summary = {}, presetId = "") {
   const entries = Array.isArray(catalog?.entries) ? catalog.entries : [];

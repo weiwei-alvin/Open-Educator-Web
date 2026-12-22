@@ -74,7 +74,7 @@ test("translateTree rewrites text, placeholders, and prefilled values only", () 
   translateTree(root);
   assert.equal(nodes[0].nodeValue, "  學院  ");
   assert.equal(nodes[1].nodeValue, "My own note");
-  assert.equal(textarea.value, "我的假設");
+  assert.equal(textarea.value, "我覺得問題可能出在");
   assert.equal(input.value, "teacher typed this");
   assert.equal(search.placeholder, "搜尋課程");
 });

@@ -1,6 +1,6 @@
 # Open Educator Web 進度
 
-更新：2026-12-22
+更新：2026-12-23
 
 ## 站址
 - 主站 https://open-educator-web.pages.dev/
@@ -13,7 +13,7 @@
 - 課程播放模組 15 門，誠實標 Community，未經專家審查。
 - AI 設定三步引導，BYOK 使用者實測 key 通過。
 - 官方檢查：檔案檢查雙站全過、互叫通過；頁面實測待自己電腦補跑。
-- 測試 242/242。
+- 測試 242/242（2026-12-23，Node 24，本機）。
 
 ## 等主辦方回覆（2026-12-18 已貼）
 - GitHub Discussions #272：瀏覽器目錄比對算不算 agent 互通，要不要補 bridge 真送。
@@ -56,3 +56,13 @@
 ## 2026-12-23 首頁換回 Claude 版黃綠配色
 - 使用者核准：深綠大底、亮黃大色塊（填空句黃底黑字、一小步/同意區黃底、同意按鈕黃底）、白字標題；只換視覺配色與對比，不改流程、文案與誠實標示。黃底一律配近黑字（WCAG 對比），深綠底配白字。
 - 未驗證：本機測試待補跑；線上實抓見回報。
+
+## 2026-12-23 補跑驗證與測試修復（以 35835be 為底，Node 24.24.0）
+- 補跑結果（修復前）：242 項中 224 通過、18 失敗（13、74、77、78、94、106、110、133–137、140–142、161、163、206）。逐 commit 通過數：9ac02b2 242、7d0d92a 241、38771e9 226、517715c 226、b2f03b8 224、35835be 224。失敗主要始於首頁改版，測試沒有同步更新。
+- 修復後：242/242。
+- 程式修正：點首頁常見句，輸入框改為填入同一句（中英文）；speaking、feedback 兩句的說明改用既有的「預先寫好、沒有呼叫 AI」標示；learning-map.js 的中文關鍵詞改為跳脫碼；site.css 寫死的色碼移到 design/system/tokens.css，畫面不變。
+- 測試更新：比對文字改為現行文案；測試替身加入首頁輸入區；partner_rules 改為檢查 Open Stack 來源標示，不再要求舊 peer 的「alternative viewpoint」；新增常見句與填入文字一致的檢查。
+- 官方 build_network --check：釘選版 c664b0f 主站與 peer 皆 0 錯誤；「allowed_peers lists https://open-stack.pages.dev…」警告自 7d0d92a 起已消失。主站剩 1 則警告：partner_rules 與官方範本不同。
+- network.json：以官方工具重建，與 repo 現有檔案逐位元組一致。
+- 其他檢查：schemas、byok-session、public-origins --local 通過。mod-c01、record-lifecycle、inquiry、peer-fixture、experiment-designer 五支瀏覽器檢查失敗，在 9ac02b2 也失敗，尚未處理。
+- 未驗證：線上站、真實金鑰對話、check_partner。

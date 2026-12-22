@@ -106,7 +106,7 @@ test("consent preview uses buildPeerPayloadPreview with default peer URL, 14 mic
   const preview = buildConsentPreviewFromState(state);
 
   assert.equal(preview.destination, `${DEFAULT_PEER_URL}/`);
-  assert.match(preview.purpose, /Open Stack librarian/i);
+  assert.match(preview.purpose, /open materials library \(Open Stack\)/i);
   assert.match(preview.purpose, /source and licence/i);
   assert.equal(preview.payload.schemaVersion, "peer-viewpoint-request.v1");
   assert.equal(preview.payload.summary.teachingSetting, "group");
@@ -127,7 +127,7 @@ test("decline triggers zero network fetches and shows explicit declined state", 
   ]);
   const { fetchImpl, calls } = makeFakeFetch({ originAManifest, peerManifest, peerCatalog });
 
-  globalThis.document = new StubDocument();
+  globalThis.document = StubDocument.homepage();
   const root = new StubElement("div");
   const textarea = new StubElement("textarea");
   const cta = new StubElement("button");
@@ -149,6 +149,7 @@ test("decline triggers zero network fetches and shows explicit declined state", 
   const nextBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("Continue →"));
   nextBtn.dispatch("click");
   assert.equal(app.getState().step, 2);
+  assert.equal(globalThis.document.querySelector(".hero-form").hidden, true, "input block folds away after step 1");
 
   const declineBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("No, I'll look myself"));
   declineBtn.dispatch("click");
@@ -172,7 +173,7 @@ test("approve fetches peer manifest & public catalog, renders 3 cards, and expor
   const { fetchImpl, calls } = makeFakeFetch({ originAManifest, peerManifest, peerCatalog });
 
   const downloads = [];
-  globalThis.document = new StubDocument();
+  globalThis.document = StubDocument.homepage();
   const root = new StubElement("div");
   const chip = new StubElement("button");
   chip.dataset.presetId = "grammar";
@@ -243,7 +244,7 @@ test("fetch failure returns honest error state and preserves teacher draft", asy
   );
 
   // DOM flow preserves draft on error
-  globalThis.document = new StubDocument();
+  globalThis.document = StubDocument.homepage();
   const root = new StubElement("div");
   const app = mountLearningMap(root, { doc: globalThis.document, fetchImpl, presetButtons: [] });
   app.startFlow("My pair work goes silent fast.", "speaking");
@@ -278,7 +279,7 @@ test("Trust & Interop Inspector verifies Origin A/B manifests and Privacy Guard 
   assert.equal(report.originB.httpStatus, 200);
   assert.equal(report.originB.validation.networkName, "open_educator_peer");
 
-  globalThis.document = new StubDocument();
+  globalThis.document = StubDocument.homepage();
   const root = new StubElement("div");
   const inspectorRoot = new StubElement("div");
   const app = mountLearningMap(root, {
@@ -320,6 +321,9 @@ test("homepage contains zero Chinese characters and presets match homepage chips
   assert.doesNotMatch(home, /[\u4e00-\u9fff]/, "homepage must contain no Chinese characters");
   for (const preset of Object.values(PRESETS)) {
     assert.ok(home.includes(preset.chipLabel), `chip missing: ${preset.chipLabel}`);
+    if (preset.id !== "grammar")
+      assert.ok(preset.bottleneck.startsWith(preset.chipLabel), `clicking the chip fills in its own sentence: ${preset.id}`);
+    assert.equal(routeBottleneck(preset.bottleneck).presetId, preset.id, `the filled sentence keeps its topic: ${preset.id}`);
   }
 });
 
@@ -331,7 +335,7 @@ test("third card opens the keyless experiment designer from a typed challenge an
     { id: "speaking-pair-work", title: "學生不開口怎麼辦", titleEn: "Getting Students Speaking", keywords: "口說 speaking pair", objective: "Speak.", source: "Open Educator Web 原創教材", licence: "CC BY 4.0", tier: "Community", url: "materials/speaking-pair-work.md" },
   ] };
   const { fetchImpl, calls } = makeFakeFetch({ peerManifest, peerCatalog });
-  const doc = new StubDocument();
+  const doc = StubDocument.homepage();
   globalThis.document = doc;
   try {
     const root = new StubElement("div");
@@ -383,7 +387,7 @@ test("consent card two columns list note separately and librarian returns materi
     { id: "speaking-pair-work", title: "學生不開口怎麼辦", titleEn: "Getting Students Speaking", keywords: "口說 speaking pair", objective: "Speak.", source: "Open Educator Web 原創教材", licence: "CC BY 4.0", tier: "Community", url: "materials/speaking-pair-work.md" },
   ] };
   const { fetchImpl, calls } = makeFakeFetch({ peerManifest, peerCatalog });
-  globalThis.document = new StubDocument();
+  globalThis.document = StubDocument.homepage();
   try {
     const root = new StubElement("div");
     const app = mountLearningMap(root, { doc: globalThis.document, fetchImpl, presetButtons: [], storage: { getItem: () => null } });

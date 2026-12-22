@@ -30,7 +30,7 @@ const click = (root, value) => {
 };
 
 test("literal user sentence selects independent vocabulary tree, never grammar or invented class data", async () => {
-  const doc = new StubDocument(); globalThis.document = doc;
+  const doc = StubDocument.homepage(); globalThis.document = doc;
   const textarea = new StubElement("textarea"); textarea.value = "我的學生背不起來單字";
   const root = new StubElement("div"), submit = new StubElement("button"), draft = store();
   let calls = 0;
@@ -47,7 +47,7 @@ test("literal user sentence selects independent vocabulary tree, never grammar o
   assert.doesNotMatch(preview.previewText, /24\/28|86%|32%/);
   click(root, "Continue →");
   assert.match(collect(root), /Privacy check: passed. Your data has not been sent/);
-  assert.match(collect(root), /Open Stack Librarian/);
+  assert.match(collect(root), /Open Stack is our open materials library/);
   assert.equal(root.querySelectorAll("details").length, 1);
   assert.notEqual(root.querySelectorAll("details")[0].open, true);
   click(root, "Back to Step 1");
@@ -77,7 +77,7 @@ test("opt-in de-identified bounded cache, ranked similar candidates, expiry and 
 });
 
 test("UI candidate reuse is explicit and sends no AI requests", async () => {
-  const doc = new StubDocument(); globalThis.document = doc;
+  const doc = StubDocument.homepage(); globalThis.document = doc;
   const db = store(), draft = store();
   // Node's language is English by default; candidate uses the same site language.
   saveDiagnosisCandidate(db, { input, diagnosis:candidate, lang:getLang(), consent:true }, validateDiagnosisPayload);

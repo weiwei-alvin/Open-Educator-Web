@@ -335,6 +335,8 @@ export const ZH = {
   "Assign Speaker A / Listener-Summarizer B roles with a 2-minute switch and tally active target-language pairs.": "指派說話者 A／聆聽摘要者 B 角色，2 分鐘互換，統計主動使用目標語言的配對數。",
   "Count how many pairs sustain target-language turns for two full minutes without teacher prompting, then remove sentence starters on a fresh prompt in the next lesson — no AI needed.": "在新題目、移除句子開頭提示下，計算多少配對能在無教師提示下持續目標語言對話滿兩分鐘——不需要 AI。",
   "My feedback changes nothing — Learners check the grade and move on without revising.": "我的回饋沒有效果——學習者看完分數就走，不訂正。",
+  "My students stay quiet in group work — Silence in pair work, or the same few voices every time.": "分組活動時，學生不開口——配對時沉默，或每次都是同樣幾個人說話。",
+  "My students ignore my feedback — Learners check the grade and move on without revising.": "回饋沒人看——學習者看完分數就走，不訂正。",
   "Deterministic scaffold derived from NEEDS (feedback-ignored).": "由 NEEDS（feedback-ignored）衍生的確定性支架。",
   "Limit written feedback to one priority pattern with one action prompt and track accurate revisions.": "書面回饋限縮為一個優先模式加一個行動提示，追蹤正確訂正。",
   "Prewritten diagnosis tree (Lesson preparation & materials) · Deterministic local keyword matching, no AI called — change any of these to fit your class.": "預寫診斷樹（備課與教材）· 本機確定性關鍵詞比對，未呼叫 AI——都可以改成符合你班上的說法。",

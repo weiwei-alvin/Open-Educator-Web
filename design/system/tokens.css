@@ -17,6 +17,16 @@
   --oew-muted: #53615c;
   --oew-border-raw: #d5ddd7;
 
+  /* Homepage poster palette (user-approved 2026-12-23); used only under body.home-poster */
+  --poster-green: #1d4a38;
+  --poster-green-deep: #143628;
+  --poster-yellow: #f2e14c;
+  --poster-yellow-hover: #fff36b;
+  --poster-ink: #161a17;
+  --poster-placeholder: #3d4420;
+  --poster-on-yellow-muted: #333a1e;
+  --poster-on-green-muted: #e8f0ea;
+
   /* Semantic — light */
   --oew-bg: var(--oew-mist);
   --oew-surface: var(--oew-white);

@@ -51,7 +51,7 @@ test("Chinese keyword routing hits distinct trees, never the grammar default", (
     assert.equal(routed.presetId, expected, input);
     assert.equal(routed.routingMode, "keyword-routed");
     assert.ok(routed.matchedKeywords.length > 0);
-    assert.match(routed.routingLabel, /no AI called/i);
+    assert.match(routed.routingLabel, /no AI was called/i);
     seen.add(routed.preset.hypotheses[0].id);
   }
   assert.equal(seen.size, new Set(cases.map((c) => c[1])).size, "different trees give different diagnoses");
@@ -120,11 +120,11 @@ test("AI failure falls back to generic diagnosis with honest label and self-sele
   // Self-selected type re-routes deterministically.
   const picked = createLearningMapState(state.bottleneck, "classroom-management");
   assert.equal(picked.routingMode, "self-selected");
-  assert.match(picked.routingLabel, /You selected this diagnosis type/);
+  assert.match(picked.routingLabel, /no AI was called/i);
 });
 
 test("mount: unmatched input shows loading, then AI hypotheses and type picker", async () => {
-  globalThis.document = new StubDocument();
+  globalThis.document = StubDocument.homepage();
   try {
     const root = new StubElement("div");
     const input = new StubElement("textarea");
@@ -143,7 +143,7 @@ test("mount: unmatched input shows loading, then AI hypotheses and type picker",
     const text = collectText(root);
     assert.ok(text.includes(input.value), "step 1 quotes the typed bottleneck");
     assert.match(text, /Parents message daily/);
-    assert.match(text, /Not the right type\?/);
+    assert.match(text, /None of these fit\? Pick another type:/);
   } finally { delete globalThis.document; }
 });
 
