@@ -1,6 +1,6 @@
 # Open Educator Web 進度
 
-更新：2026-12-18
+更新：2026-12-22
 
 ## 站址
 - 主站 https://open-educator-web.pages.dev/
@@ -27,3 +27,8 @@
 
 ## 截止
 2027-01-12 00:00 台北時間。內部凍結 01-09，01-10 完成投稿。
+
+## 2026-12-22 主辦方回覆後修正
+- 互通：主 agent tools 加入 Open Stack librarian（https://open-stack.pages.dev/open_stack），instructions 明定教材檢索經同意卡交 librarian、回覆標來源與授權；network.json 同步。無金鑰首頁流程保留 catalog 比對並誠實標示。
+- Ollama proxy 改同源：訪客 key 只送主站 /api/ollama（Pages Function），只轉 ollama.com、不存不記、rate limit；舊 Worker 未刪。
+- 未驗證：本機測試與官方 build_network --check 因執行環境限制未跑，待補跑；線上部署後實測見回報。

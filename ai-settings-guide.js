@@ -31,7 +31,7 @@ export const SERVICES = [
   {
     id: "ollama",
     name: "Ollama Cloud",
-    router: "https://oew-ollama-proxy.alvinthisis.workers.dev/v1",
+    router: "https://open-educator-web.pages.dev/api/ollama/v1",
     model: "gpt-oss:120b",
     keyUrl: "https://ollama.com/settings/keys",
   },

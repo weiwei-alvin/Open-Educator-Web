@@ -214,7 +214,7 @@ export const ZH = {
   "Get an Otari key": "取得 Otari 金鑰",
   "One key for many models, with a free model option. Create a key, then paste it in Step 2.": "一把金鑰使用多種模型，並有免費模型選項。建立金鑰後到第 2 步貼上。",
   "Get an OpenRouter key": "取得 OpenRouter 金鑰",
-  "Use your Ollama Cloud key. Requests go through this site's proxy, which only forwards them to Ollama; your key is stored only in this tab's sessionStorage.": "使用你的 Ollama Cloud 金鑰。請求經本站 proxy 轉送，proxy 只會轉送到 Ollama；金鑰只存在這個分頁的 sessionStorage。",
+  "Use your Ollama Cloud key. Requests go through this site's own same-origin endpoint (/api/ollama), which only forwards them to Ollama; your key is stored only in this tab's sessionStorage.": "使用你的 Ollama Cloud 金鑰。請求經本站同源端點（/api/ollama）轉送，只會轉送到 Ollama；金鑰只存在這個分頁的 sessionStorage。",
   "Get an Ollama Cloud key": "取得 Ollama Cloud 金鑰",
   "Custom service": "自訂服務",
   "Any OpenAI-compatible service you already use. You will enter its address below.": "你已在使用的任何 OpenAI 相容服務，稍後在下方輸入它的地址。",

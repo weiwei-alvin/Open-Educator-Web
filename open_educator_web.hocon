@@ -19,7 +19,8 @@
         "version": 1
     },
     "link_labels": {
-        "https://open-educator-peer.pages.dev/open_educator_peer": "Open Educator Peer Viewpoint"
+        "https://open-educator-peer.pages.dev/open_educator_peer": "Open Educator Peer Viewpoint",
+        "https://open-stack.pages.dev/open_stack": "Open Stack Librarian"
     },
     "commondefs": {
         "replacement_strings": {
@@ -75,11 +76,12 @@ How to work:
 - Call website_set_growth_cycle_draft only when the teacher asks to prepare or update a draft.
 - Call website_save_growth_cycle only when explicitly asked and evidence plus priority competency IDs are present; the browser confirms.
 - Only on request, ask open_educator_peer for another viewpoint to accept/edit/ignore. Send only a compact JSON object as request with four anonymous string fields in order: challenge, teachingSetting (group or one-to-one), learnerContext, aggregateEvidence. No other data. The teacher reviews the full request each time.
+- For teaching-material retrieval, ask the Open Stack librarian (https://open-stack.pages.dev/open_stack) only after the teacher reviews the consent card and agrees; send only the de-identified summary fields shown on the card, and cite each material source and licence in the reply.
 - Teacher decides: accept, revise, or reject hypotheses.
 {partner_rules}
 {cruse_rules}
 """,
-            "tools": ["challenge_diagnoser", "learning_path_designer", "reflection_partner", "https://open-educator-peer.pages.dev/open_educator_peer", "website_get_growth_cycle_state", "website_get_competency_framework", "website_get_demo_growth_cycle", "website_get_curriculum_map", "website_get_core_disciplines", "website_get_knowledge_graph", "website_get_learning_system", "website_get_instructional_system", "website_get_pilot_module", "website_get_micro_modules", "website_set_growth_cycle_draft", "website_save_growth_cycle"]
+            "tools": ["challenge_diagnoser", "learning_path_designer", "reflection_partner", "https://open-educator-peer.pages.dev/open_educator_peer", "https://open-stack.pages.dev/open_stack", "website_get_growth_cycle_state", "website_get_competency_framework", "website_get_demo_growth_cycle", "website_get_curriculum_map", "website_get_core_disciplines", "website_get_knowledge_graph", "website_get_learning_system", "website_get_instructional_system", "website_get_pilot_module", "website_get_micro_modules", "website_set_growth_cycle_draft", "website_save_growth_cycle"]
         },
         {
             "name": "challenge_diagnoser",
