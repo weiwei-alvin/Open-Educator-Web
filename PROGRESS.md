@@ -44,3 +44,11 @@
 - 正式 peer 只留 Open Stack（https://open-stack.pages.dev/open_stack）；allowed_peers、hocon tools/link_labels、network.json、manifest、About/README/i18n 文案與相關測試已移除 open-educator-peer.pages.dev 參照；open-stack.alvinthisis.workers.dev 查無參照。
 - 同意卡改指向 Open Stack 圖書館員；workspace viewpoint 改本機預覽，不再送舊 peer。舊站本身未刪除，peer/ 原始碼與 research/ 歷史紀錄未動。
 - 未驗證：本機測試待補跑（見回報）。
+
+## 2026-12-23 Claude 版首頁採用
+- 首屏一句話填空「我的學生……」＋常見句 chips（單字隔天就忘／分組活動不開口／回饋沒人看），可編輯看得出來（鉛筆＋底線色），免費免註冊在副標，信念句在輸入區下方，三角色（成長夥伴／你／圖書館員）講人話。
+- 流程改 Claude 順序：哪一個最像你的班 → 下一堂課先試這一小步＋怎麼知道有沒有用 → 再問要不要去教材庫（同意卡先講用途、兩欄對照、摘要只在瀏覽器比對不送出，誠實文案未退步）→ 圖書館員找到的。
+- 免金鑰明說預先寫好的常見原因、沒有呼叫 AI；選項預選最常見並明說可改。
+- 掃掉首頁殘留術語 classroom bottleneck／de-identified input／Build my free learning map，中英同步白話；視覺維持 Modern Academic，黃金色只當重點。
+- 路由補「不喜歡英文」等關鍵詞，興趣問題對應動機樹，不再落入 AI 產生或文不對題。
+- 未驗證：本機測試與官方 build_network --check 因執行環境限制未跑，待補跑；線上實抓見回報。

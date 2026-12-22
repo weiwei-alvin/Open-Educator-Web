@@ -44,28 +44,33 @@
         <h1 id="hero-heading">Stuck in class? Tell us where, and try one small step in your next lesson.</h1>
         <p class="lede">No budget for training? That's fine. Describe one moment that isn't working, pick what might be behind it, and leave with a step you can actually try. Free, no sign-up.</p>
         <div class="hero-form">
-          <label class="hero-input-label" for="bottleneck-input">Describe one classroom bottleneck</label>
-          <p class="small muted">Avoid names and identifying information. Your de-identified input is kept in this browser when you return.</p>
-          <textarea id="bottleneck-input" rows="3" placeholder="e.g., My students pass grammar multiple-choice tests, but can't use the target grammar in free writing..."></textarea>
+          <label class="hero-input-label" for="bottleneck-input">✎ Finish this sentence: My students…</label>
+          <p class="small muted">Tap the sentence to change it to your situation (no student names). What you write stays in this browser.</p>
+          <textarea id="bottleneck-input" rows="3" placeholder="My students forget words the day after learning them."></textarea>
           <div class="hero-cta">
-            <button class="btn btn-primary btn-lg" type="button" id="build-map-btn">Build my free learning map</button>
+            <button class="btn btn-primary btn-lg" type="button" id="build-map-btn">Show me one small step</button>
           </div>
-          <div class="preset-chips" role="group" aria-label="Try a classroom bottleneck preset">
+          <div class="preset-chips" role="group" aria-label="Or start from a common sentence">
             <button class="preset-chip preset-chip--featured" type="button" data-preset-id="grammar">
               <span class="preset-chip-label">They pass the grammar test, but can't use it in writing</span>
               <span class="preset-chip-badge">Free · no sign-up needed</span>
             </button>
             <button class="preset-chip" type="button" data-preset-id="vocabulary">
-              <span class="preset-chip-label">My students cannot remember vocabulary</span>
+              <span class="preset-chip-label">My students forget words the day after learning them</span>
             </button>
             <button class="preset-chip" type="button" data-preset-id="speaking">
-              <span class="preset-chip-label">My students won't speak in pair work</span>
+              <span class="preset-chip-label">My students stay quiet in group work</span>
             </button>
             <button class="preset-chip" type="button" data-preset-id="feedback">
-              <span class="preset-chip-label">My feedback changes nothing</span>
+              <span class="preset-chip-label">My students ignore my feedback</span>
             </button>
           </div>
         </div>
+        <ol class="hero-roles">
+          <li><strong>Growth partner</strong><span>This site's assistant — helps sort out your problem</span></li>
+          <li><strong>You</strong><span>You see everything first; nothing is checked without your OK</span></li>
+          <li><strong>Librarian</strong><span>The assistant at our materials library — finds a ready-made resource</span></li>
+        </ol>
         <p class="belief-line">Not to make AI a better teacher — to give every teacher a real chance to become one.</p>
         <div id="learning-map-app" aria-live="polite"></div>
         <p class="small muted" id="privacy-line" hidden>Privacy check: passed. Your data has not been sent.</p>

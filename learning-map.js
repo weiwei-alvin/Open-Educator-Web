@@ -310,7 +310,7 @@ function makeTree({ id, shortTitle, keywords, matchedModuleId, domainId, hypothe
     shortTitle,
     chipLabel: shortTitle,
     badge: "",
-    sourceLabel: `Prewritten diagnosis tree (${shortTitle}) · Deterministic local keyword matching, no AI called — change any of these to fit your class.`,
+    sourceLabel: "These are common causes we wrote in advance — no AI was called. You decide which fits your class.",
     bottleneck: shortTitle,
     learnerContext: "Language class described by the teacher in their own words.",
     teachingSetting: "group",
@@ -400,7 +400,7 @@ export const EXTRA_TREES = {
     matchedModuleId: "micro-learner-context-cambridge-learning-and-learner",
     domainId: "d03-learning-sciences",
     keywords: ["motivation", "unmotivated", "bored", "boring", "not interested", "give up", "giving up", "confidence", "anxious", "anxiety", "afraid of mistakes",
-      "\u52d5\u6a5f", "\u6c92\u8208\u8da3", "\u7121\u804a", "\u4e0d\u60f3\u5b78", "\u653e\u68c4", "\u81ea\u4fe1", "\u7126\u616e", "\u5bb3\u6015\u72af\u932f"],
+      "\u52d5\u6a5f", "\u6c92\u8208\u8da3", "\u7121\u804a", "\u4e0d\u60f3\u5b78", "\u4e0d\u559c\u6b61\u5b78", "\u4e0d\u559c\u6b61\u82f1\u6587", "\u8a0e\u5acc\u5b78", "\u6c92\u52d5\u529b", "\u653e\u68c4", "\u81ea\u4fe1", "\u7126\u616e", "\u5bb3\u6015\u72af\u932f"],
     hypotheses: [
       ["mot-no-visible-progress", "Learners cannot see their own progress, so effort feels pointless even when they are improving.", "Show learners a before/after sample of their own work and ask what changed; note who re-engages."],
       ["mot-no-choice", "Tasks offer no choice of topic, product, or partner, so learners comply without investing.", "Offer a choice between two equivalent tasks and compare completion and quality."],
@@ -452,7 +452,7 @@ export function routeBottleneck(rawText = "", explicitPresetId = null) {
       routingMode: isChip ? "preset" : "self-selected",
       routingLabel: isChip
         ? preset.sourceLabel
-        : `You selected this diagnosis type (${preset.shortTitle}) · Prepared options, no AI called. Change any of these below to fit your class.`,
+        : "These are common causes we wrote in advance — no AI was called. You decide which fits your class.",
       bottleneck: trimmed || preset.bottleneck,
       preset,
       matchedKeywords: [],
@@ -496,7 +496,7 @@ export function routeBottleneck(rawText = "", explicitPresetId = null) {
   return {
     presetId: preset.id,
     routingMode: "keyword-routed",
-    routingLabel: `Keyword-routed to the prewritten "${preset.shortTitle}" tree (matched: ${bestKeywords.join(", ")}) — deterministic local matching, no AI called. Change any of these below to fit your class.`,
+    routingLabel: "These are common causes we wrote in advance — no AI was called. You decide which fits your class.",
     bottleneck: trimmed || preset.bottleneck,
     preset,
     matchedKeywords: bestKeywords,
@@ -982,7 +982,7 @@ export function formatLearningMapMarkdown(result) {
     `- Peer Origin: ${result.peerOrigin} (${result.peerManifest.brand} / ${result.peerManifest.networkName})`,
     `- Notice: ${AGENCY_NOTICE}`,
     "",
-    "## Classroom Bottleneck",
+    "## Your problem",
     result.bottleneck,
     ...(result.routingLabel ? ["", `Diagnosis source: ${result.routingLabel}`] : []),
     "",
@@ -1406,9 +1406,9 @@ export function mountLearningMap(root, {
   function renderStepBar() {
     const bar = el("ol", "workspace-steps");
     const labels = [
-      "1. Where is your class stuck?",
-      "2. Check before anything is sent",
-      "3. Your next steps",
+      "1. Which one sounds most like your class?",
+      "2. Try this next lesson",
+      "3. Materials from the library",
     ];
     labels.forEach((label, idx) => {
       const li = el("li", state.step === idx + 1 ? "is-current" : "", label);
@@ -1420,15 +1420,15 @@ export function mountLearningMap(root, {
   function renderStep1() {
     const card = el("section", "workspace-card lm-step-card");
     card.append(
-      el("p", "workspace-eyebrow", "Step 1 of 3 · Teacher ownership"),
-      el("h2", "", "Where do you think the problem might be?"),
+      el("p", "workspace-eyebrow", "Step 1 of 3"),
+      el("h2", "", "Which one sounds most like your class?"),
       el("p", "lm-routing-label", state.routingLabel),
       el("p", "lm-agency-notice", AGENCY_NOTICE),
     );
 
     const bottleneckBox = el("div", "lm-bottleneck-box");
     bottleneckBox.append(
-      el("strong", "", "Classroom bottleneck: "),
+      el("strong", "", "Your problem: "),
       el("span", "", state.bottleneck),
     );
     card.append(bottleneckBox);
@@ -1441,7 +1441,7 @@ export function mountLearningMap(root, {
       card.append(el("h3", "", "Evidence snapshot"), evList);
     }
 
-    const hypHeading = el("h3", "", "Pick the one that sounds most like your class");
+    const hypHeading = el("p", "small muted", "We picked the most common one first — change it if it does not sound like your class.");
     card.append(hypHeading);
 
     const hypList = el("div", "lm-hypothesis-list");
@@ -1478,7 +1478,7 @@ export function mountLearningMap(root, {
     });
     card.append(editLabel, editArea);
 
-    const noteLabel = el("label", "lm-field-label", "Initial classroom note (optional — de-identified only, no names or keys)");
+    const noteLabel = el("label", "lm-field-label", "Anything else about your class? (optional — no names)");
     const noteArea = el("textarea");
     noteArea.rows = 2;
     noteArea.placeholder = "e.g., 28 learners, 45-minute lesson, no tech in classroom";
@@ -1553,10 +1553,22 @@ export function mountLearningMap(root, {
 
   function renderStep2() {
     const card = el("section", "workspace-card lm-step-card");
+    const exp = state.tree?.experiment;
     card.append(
-      el("p", "workspace-eyebrow", "Step 2 of 3 · Before anything is sent"),
+      el("p", "workspace-eyebrow", "Step 2 of 3 · Try this next lesson"),
+      el("h2", "", "Try this one small step next lesson"),
+      el("p", "lm-bottleneck-box", `Your problem: "${state.bottleneck}"`),
+    );
+    if (exp) {
+      const steps = el("ol", "lm-experiment-steps");
+      for (const s of exp.steps) steps.append(el("li", "", s));
+      card.append(el("h3", "", exp.title), steps,
+        el("h3", "", "How will you know it helped?"),
+        el("p", "", exp.noAiTransferCheck));
+    }
+    card.append(
       el("h2", "", "Want us to look in our materials library for a ready-made resource?"),
-      el("p", "", "Check the two columns first. Nothing is sent until you say yes."),
+      el("p", "", "The librarian can find a resource you can use as-is, with its source and licence. Check the two columns first — nothing is checked until you say yes."),
     );
 
     card.append(el("p", "small muted", "Open Stack is our open materials library."));
@@ -1598,7 +1610,7 @@ export function mountLearningMap(root, {
       const left = el("section", "consent-col consent-send");
       left.append(
         el("h3", "", "What will be used to search the materials library"),
-        el("p", "small muted", `Why: find a ready-made resource for your problem. Your summary is matched against the public catalog in your browser — it is not sent out. (Library: Open Stack, ${preview.destination})`),
+        el("p", "small muted", `Your summary is matched against the public catalog in your browser — it is not sent out. (Our materials library is called Open Stack: ${preview.destination})`),
       );
       const list = el("ul", "lm-evidence-list");
       for (const [label, value] of [
@@ -1720,14 +1732,14 @@ export function mountLearningMap(root, {
     const { coreConcept, alternativeViewpoint, experiment } = result.cards;
     const section = el("section", "workspace-card lm-step-card");
     section.append(
-      el("p", "workspace-eyebrow", "Step 3 of 3 · Your next steps"),
-      el("h2", "", "Your next steps"),
+      el("p", "workspace-eyebrow", "Step 3 of 3 · Materials from the library"),
+      el("h2", "", "What the librarian found"),
       el("p", "small muted", AGENCY_NOTICE),
-      el("p", "lm-bottleneck-box", `For your bottleneck: "${result.bottleneck}"`),
+      el("p", "lm-bottleneck-box", `Your problem: "${result.bottleneck}"`),
       ...(result.routingLabel ? [el("p", "lm-routing-label", result.routingLabel)] : []),
       ...(Object.hasOwn(PRESETS, result.presetId) ? [el("p", "small muted", "Example only — not your classroom data.")] : []),
     );
-    const quoteLine = () => el("p", "small muted", `Your bottleneck: "${String(result.bottleneck).slice(0, 160)}"`);
+    const quoteLine = () => el("p", "small muted", `Your problem: "${String(result.bottleneck).slice(0, 160)}"`);
 
     const grid = el("div", "grid-3 lm-cards-grid");
 

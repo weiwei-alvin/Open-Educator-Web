@@ -77,18 +77,18 @@ test("preset routing maps grammar to GUIDED_DEMO (86% vs 32%), speaking, feedbac
   assert.equal(speaking.presetId, "speaking");
   assert.equal(speaking.preset.needId, "students-not-speaking");
   assert.equal(speaking.preset.hypotheses.length, 3);
-  assert.match(speaking.routingLabel, /Deterministic/i);
+  assert.match(speaking.routingLabel, /no AI was called/i);
 
   const feedback = routeBottleneck("", "feedback");
   assert.equal(feedback.presetId, "feedback");
   assert.equal(feedback.preset.needId, "feedback-ignored");
   assert.equal(feedback.preset.hypotheses.length, 3);
-  assert.match(feedback.routingLabel, /Deterministic/i);
+  assert.match(feedback.routingLabel, /no AI was called/i);
 
   const freeSpeak = routeBottleneck("My class is totally silent during pair discussion.");
   assert.equal(freeSpeak.presetId, "speaking");
   assert.equal(freeSpeak.routingMode, "keyword-routed");
-  assert.match(freeSpeak.routingLabel, /Keyword-routed.*deterministic/i);
+  assert.match(freeSpeak.routingLabel, /no AI was called/i);
 
   const freeFeedback = routeBottleneck("Students ignore my written comments and only look at the grade.");
   assert.equal(freeFeedback.presetId, "feedback");

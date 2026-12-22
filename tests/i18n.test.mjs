@@ -33,7 +33,7 @@ test("zh-Hant covers nav, main flow, consent card, three cards, experiment desig
   const cases = {
     "Home": "首頁", "Academy": "學院", "Knowledge": "知識庫", "My Growth": "我的成長",
     "AI Settings": "AI 設定",
-    "Build my free learning map": "建立我的免費教學建議",
+    "Show me one small step": "給我下一堂課的一小步",
     "Stuck in class? Tell us where, and try one small step in your next lesson.":
       "課卡住了？說說卡在哪，下一堂課先試這一小步。",
     "Step 2 of 3 · Before anything is sent": "第 2／3 步 · 送出前先確認",

@@ -11,7 +11,7 @@ test("Modern Academic shell: tokens, fonts, page nav, 60-second hero", async () 
     "Source+Sans+3", "Noto+Sans+TC", "IBM+Plex+Mono",
     "Stuck in class? Tell us where, and try one small step in your next lesson.",
     "Empowering every educator to become a better educator.",
-    "Build my free learning map",
+    "Show me one small step",
     'id="menuBtn"', 'aria-controls="siteNav"', 'class="skip"',
     'src="learning-map.js"',
   ]) assert.ok(page.includes(needle), needle);
@@ -62,14 +62,14 @@ test("hero: 60-second learning map prompt, CTA, 4 preset chips, and scroll paddi
   const hero = page.slice(page.indexOf('class="hero"'), page.indexOf('class="site-footer"'));
   for (const needle of [
     "Stuck in class? Tell us where, and try one small step in your next lesson.",
-    "For teachers without a training budget: tell us where your class is stuck, and get one clear next step to try in your next lesson. Free, no sign-up.",
-    "e.g., My students pass grammar multiple-choice tests, but can't use the target grammar in free writing...",
-    "Build my free learning map",
+    "No budget for training? That's fine. Describe one moment that isn't working, pick what might be behind it, and leave with a step you can actually try. Free, no sign-up.",
+    "My students forget words the day after learning them.",
+    "Show me one small step",
     "They pass the grammar test, but can't use it in writing",
     "Free · no sign-up needed",
-    "My students cannot remember vocabulary",
-    "My students won't speak in pair work",
-    "My feedback changes nothing",
+    "My students forget words the day after learning them",
+    "My students stay quiet in group work",
+    "My students ignore my feedback",
     'id="learning-map-app"',
     'id="privacy-line"',
   ]) assert.ok(hero.includes(needle), needle);
