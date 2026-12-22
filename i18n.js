@@ -6,14 +6,123 @@
 // designer. Teacher-entered text is never rewritten (it matches no entry).
 export const LANG_KEY = "oew-lang";
 export const ZH = {
+  "Open Educator Web helps teachers work through one classroom problem at a time.": "Open Educator Web 陪老師一次解決一個課堂問題。",
+  "See how it works": "看看怎麼用",
+  "How Open Educator Web works": "Open Educator Web 怎麼用",
+  "Start with one sentence": "先寫一句話",
+  "Say what happens in your class. You don’t need an account, an AI key or the right teaching term.": "說說課堂上發生什麼事。不用註冊、不用 AI 金鑰，也不必懂教學術語。",
+  "Pick the cause that fits": "選出符合的原因",
+  "You see common causes and one small step for your next lesson. You know your class, so you decide.": "你會看到常見原因，和下一堂課可以試的一小步。最懂這班學生的是你，所以由你決定。",
+  "This site": "這個網站",
+  "Your OK": "你同意",
+  "Open Stack": "Open Stack",
+  "Say yes, and another site helps": "你同意，另一個網站才來幫忙",
+  "With your OK, we look for materials in Open Stack, our open library on its own site. That is the open web we mean: sites that help each other, with you in charge.": "你同意後，我們才去 Open Stack 找教材，那是我們另外架設的開放書庫。這就是我們說的開放網路：網站互相幫忙，由你作主。",
+  "One small step": "一個小步驟",
+  "Materials, with their source": "標明出處的教材",
+  "A way to tell if it helped": "判斷有沒有效的方法",
+  "Try it in your next lesson": "下一堂課就試試看",
+  "Watch what your students do, then keep the change, adjust it or drop it.": "看學生的反應，再決定保留、調整或放棄。",
+  "Write my sentence": "寫下我的句子",
+  "Next": "下一步",
+  "Close": "關閉",
+  "This material is written in Chinese.": "這份教材以中文撰寫。",
+  "They know the rule but can't recall it while writing.": "認得文法，但寫的時候想不起來。",
+  "Writing gives them no cues, so they avoid the grammar.": "寫作時沒有線索，乾脆避開這個文法。",
+  "They practice choosing answers, not writing and revising.": "平常只練選，很少練寫和改。",
+  "Swap five minutes of multiple choice for combining sentences with this grammar.": "拿掉五分鐘選擇題，改成用這個文法合併句子。",
+  "Before writing, give one minute to plan and two optional sentence frames.": "寫作前先給一分鐘想，再給兩句可用可不用的句型框架。",
+  "After writing, leave time to fix just this one grammar point.": "寫完留一點時間，只改這一個文法。",
+  "On a new topic, count how often students try this grammar and how often they get it right.": "換個新題目，數一數學生用了幾次這個文法、用對幾次。",
+  "They reread the list but rarely recall words from memory.": "一直看單字表，很少遮住答案自己想。",
+  "They study words once and don't come back to them.": "背過一次，之後沒有再碰。",
+  "They memorize translations, not words in real sentences.": "只背翻譯，沒有放進真正的句子裡。",
+  "Hide the word list. Ask students to recall five words first.": "遮住單字表，請學生先回想五個字，再對答案。",
+  "Quiz the same five words tomorrow, then again in a week.": "同樣五個字，明天考一次，一週後再考一次。",
+  "Ask each student to write five new sentences about their own life.": "請每位學生寫五個跟自己生活有關的新句子。",
+  "Count how many words they recall now, then again in a week. Use your own class's numbers.": "數一數現在記得幾個字，一週後再數一次。請用自己班上的數字。",
+  "They can finish the task without saying anything.": "不說話也能完成任務。",
+  "They have to speak before they've had time to think.": "還沒想好，就要開口。",
+  "They're afraid of being corrected in front of everyone.": "怕在大家面前被糾正。",
+  "Make one student the speaker and one the summarizer. Swap after two minutes.": "一個人說，一個人摘要，兩分鐘後交換。",
+  "Give 30 quiet seconds for notes and two optional sentence starters.": "先給 30 秒安靜寫筆記，附兩個可用可不用的句子開頭。",
+  "Let pairs rehearse one line together before you call on anyone.": "點人發表前，先讓兩人一起練一句話。",
+  "Count the pairs who keep talking for two minutes without your help.": "數一數有幾組不用你幫忙，就能說滿兩分鐘。",
+  "The work is already graded, so there's no time to use the comments.": "作業已經打完分數，沒有時間用上評語。",
+  "There are too many corrections, so they don't know where to start.": "一次改太多錯，不知道從哪裡開始。",
+  "They see the grade and stop reading.": "看到分數，就不往下讀了。",
+  "Set aside eight minutes in class to rewrite two sentences before you grade.": "打分數前，課堂上留八分鐘，請學生改寫兩個句子。",
+  "Mark one thing to fix, and say how to fix it.": "只標一個要改的地方，並說明怎麼改。",
+  "Return comments first. Share grades after students revise.": "先發評語，等學生改完再公布分數。",
+  "Count how many students fix it correctly, then check the next draft for the same mistake.": "數一數有幾個人改對，再看下一份草稿有沒有同樣的錯。",
+  "My students pass grammar tests but slip up in writing": "我的學生文法考得好，寫作卻用不出來",
+  "pass grammar tests but slip up in writing": "文法考得好，寫作卻用不出來",
+  "My students forget new words by the next day": "我的學生背了單字，隔天就忘",
+  "forget new words by the next day": "背了單字，隔天就忘",
+  "Get one small step for your next lesson. If you agree, we’ll look for ready-made materials too. Free, no sign-up.": "先帶走下一堂課能試的一小步。你同意後，再去教材庫找現成教材。免費，不用註冊。",
+  "Make it sound like your class. Leave out student names. Your words stay in this browser.": "改成你班上的情況。別寫學生姓名。你寫的只留在這個瀏覽器。",
+  "Or start with a common one": "或選一個常見情況",
+  "This site’s assistant. It helps you name the problem.": "這個網站的助理，幫你整理問題",
+  "You see it all first. Nothing runs without your OK.": "你先看過內容，同意了才查",
+  "Our library’s assistant. It finds ready-made materials.": "教材庫的助理，幫你找現成教材",
+  "Which sounds like your class?": "哪一個最像你的班？",
+  "Try this next lesson": "下一堂課，先試這一小步",
+  "How to tell if it helped": "怎麼知道有沒有用？",
+  "Find ready-made materials": "去教材庫找現成教材",
+  "Talk it through with an assistant": "和助理聊聊你的課",
+  "The conversation runs on your own AI. No AI connected? This page still works, using advice written in advance and our public materials list.": "助理對話要接上你自己的 AI。還沒接也能用：這一頁用的是預先寫好的建議和公開教材目錄。",
+  "Go deeper": "想多學一點",
+  "Short courses, each marked with its review status.": "短課，每門都標明審查狀態。",
+  "The reasons behind good teaching choices.": "查教學背後的道理。",
+  "Plan a unit backward from the result you want.": "從成果倒推，排好一個單元。",
+  "None of these? Pick another topic": "都不像？換一個類型看看",
+  "May we check our library for you?": "要我們去教材庫幫你找一份現成教材嗎？",
+  "We’ll look for something you can use as is, with its source and license. Nothing runs until you say yes.": "圖書館員能幫你找一份能直接用的教材，附上來源和授權。你說好之前，什麼都不會查。",
+  "No, thanks": "不用了",
+  "Yes, check the library": "好，去教材庫找",
+  "1. Your next step": "1. 你的下一小步",
+  "3. What we found": "3. 教材庫找到的教材",
+  "Swap five minutes of multiple-choice for joining short sentences with the target grammar.": "拿掉五分鐘選擇題，改成用這個文法合併句子。",
+  "Give a minute to plan and two sentence frames students can drop, then let them write.": "寫作前先給一點時間想，再給兩句可以拿掉的句型框架。",
+  "Leave time after writing to fix this one grammar point only.": "寫完留一點時間，只改這一個文法。",
+  "On a new topic without the frames, count how many times students try this grammar and how many are right.": "換個新題目、不給框架，數一數學生用了幾次這個文法、用對幾次。",
+  "Stuck in class?": "課卡住了？",
+  "Finish this sentence.": "把這句話填完。",
+  "Leave with one small step for your next lesson. Then, only if you agree, we look for ready-made materials. Free, no sign-up.": "先帶走下一堂課能試的一小步。你同意後，再去教材庫找現成教材。免費，不用註冊。",
+  "My students": "我的學生",
+  "write what happens in your class": "在這裡寫下你班上的情況",
+  "Tap the box and change it to your class. No student names. What you write stays in this browser.": "點一下框框，改成你班上的情況。別寫學生姓名。你寫的只留在這個瀏覽器。",
+  "Or pick a common one:": "或選一個常見情況：",
+  "forget words the day after learning them": "背了單字，隔天就忘",
+  "pass the grammar test, but can't use it in writing": "文法考得好，寫作卻用不出來",
+  "stay quiet in group work": "分組活動時不開口",
+  "ignore my feedback": "不看我寫的評語",
+  "My students pass the grammar test, but can't use it in writing": "我的學生文法考得好，寫作卻用不出來",
+  "Who your problem passes through": "你的問題會經過誰",
+  "Your next small step": "你的下一小步",
+  "Want to talk it through with an assistant?": "想和助理聊聊你的課？",
+  "The conversation runs on your own AI. Not connected yet? This page still works: it uses suggestions written in advance and checks the public materials list in your browser.": "助理對話要接上你自己的 AI。還沒接也能用：這一頁用的是預先寫好的建議，並在你的瀏覽器裡比對公開教材目錄。",
+  "Connect my AI": "接上我的 AI",
+  "Want to go further? Start here": "想多學一點，從這裡走",
+  "Short courses, each showing its review status.": "短課，每門都標明審查狀態。",
+  "Look up the reasons behind a teaching choice.": "查教學背後的道理。",
+  "Plan a unit backwards from the result you want.": "從成果倒推，排好一個單元。",
+  "Change the wording or add a note": "用自己的話改，或補充班上情況",
+  "See the full activity": "看完整做法",
+  "Look for ready-made materials →": "去教材庫找現成教材 →",
+  "e.g., 28 learners, 45-minute lesson, no tech in classroom": "例如：28 人、一堂 45 分鐘、教室沒有設備",
+  "Step 2 of 3 · Your OK comes first": "第 2／3 步 · 先經過你同意",
+  "Materials library: Open Stack": "教材庫：Open Stack",
+  "1. Your next small step": "1. 你的下一小步",
+  "2. Your OK": "2. 你同意",
   "✎ Finish this sentence: My students…": "✎ 把這句話填完：我的學生……",
   "Tap the sentence to change it to your situation (no student names). What you write stays in this browser.": "點這裡改成你的情況（別寫學生姓名）。你寫的只留在這個瀏覽器。",
   "My students forget words the day after learning them.": "我的學生背了單字，隔天就忘。",
   "My students forget words the day after learning them": "我的學生背了單字，隔天就忘",
   "Show me one small step": "給我下一堂課的一小步",
   "Or start from a common sentence": "或從一句常見的開始",
-  "My students stay quiet in group work": "分組活動時，學生不開口",
-  "My students ignore my feedback": "回饋沒人看",
+  "My students stay quiet in group work": "我的學生分組活動時不開口",
+  "My students ignore my feedback": "我的學生不看我寫的評語",
   "Growth partner": "成長夥伴",
   "This site's assistant — helps sort out your problem": "這個網站的助理，幫你整理問題",
   "You": "你",
@@ -325,18 +434,20 @@ export const ZH = {
   "My students pass grammar multiple-choice tests (24/28, 86%), but accurate use of the target grammar drops to 32% in free writing.": "我的學生文法選擇題考得很好（24/28，86%），但自由寫作中目標文法的正確使用降到 32%。",
   "24/28 learners (86%) answered grammar multiple-choice items correctly.": "24/28 位學習者（86%）答對文法選擇題。",
   "9/28 attempted the target structure more than once; most avoided it.": "9/28 位學習者嘗試該結構超過一次；多數人迴避。",
-  "The free-writing task removes the cues present in multiple-choice items and provides no planning or language scaffold, so cognitive load and avoidance suppress accurate target-grammar use.": "自由寫作任務拿掉了選擇題的線索，也沒有規劃或語言支架，認知負荷與迴避壓低了目標文法的正確使用。",
+  "The free-writing task removes the cues present in multiple-choice items and provides no planning or language scaffold, so cognitive load and avoidance suppress accurate target-grammar use.": "寫作時沒有線索，乾脆避開：選擇題有選項可看，寫作時沒有提示，也沒有時間先想。",
   "Keep the writing goal, add brief planning time and a removable sentence-frame scaffold, then compare attempt rate and accurate use with the baseline.": "保留寫作目標，加入短暫規劃時間與可移除的句子框架支架，再與基線比較嘗試率與正確使用率。",
   "Guided sentence-combining with a removable writing frame": "引導式合併句子，附可移除的寫作框架",
   "Offer a removable two-sentence frame during a 10-minute free-writing task so learners plan content and form together.": "在 10 分鐘自由寫作任務中提供可移除的兩句框架，讓學習者同時規劃內容與形式。",
   "Compare baseline (24/28 = 86% multiple-choice vs. 32% free writing) against next-lesson attempt rate and accurate-use rate on a fresh prompt with the frame removed — no AI needed.": "在新題目、移除框架下，比較基線（24/28＝86% 選擇題對 32% 自由寫作）與下一堂課的嘗試率和正確使用率——不需要 AI。",
   "My students won't speak in pair work — Silence in pair work, or the same few voices every time.": "我的學生配對練習不開口——配對時沉默，或每次都是同樣幾個人說話。",
   "Deterministic scaffold derived from NEEDS (students-not-speaking).": "由 NEEDS（students-not-speaking）衍生的確定性支架。",
-  "Assign Speaker A / Listener-Summarizer B roles with a 2-minute switch and tally active target-language pairs.": "指派說話者 A／聆聽摘要者 B 角色，2 分鐘互換，統計主動使用目標語言的配對數。",
-  "Count how many pairs sustain target-language turns for two full minutes without teacher prompting, then remove sentence starters on a fresh prompt in the next lesson — no AI needed.": "在新題目、移除句子開頭提示下，計算多少配對能在無教師提示下持續目標語言對話滿兩分鐘——不需要 AI。",
+  "Assign Speaker A / Listener-Summarizer B roles with a 2-minute switch and tally active target-language pairs.": "分成說的人和摘要的人，兩分鐘後交換，數一數有幾組真的用英語說。",
+  "Count how many pairs sustain target-language turns for two full minutes without teacher prompting, then remove sentence starters on a fresh prompt in the next lesson — no AI needed.": "數一數有幾組不用老師提醒，就能用英語說滿兩分鐘。下一堂換新題目、拿掉句子開頭，再數一次。不需要 AI。",
   "My feedback changes nothing — Learners check the grade and move on without revising.": "我的回饋沒有效果——學習者看完分數就走，不訂正。",
+  "My students stay quiet in group work — Silence in pair work, or the same few voices every time.": "分組活動時，學生不開口——配對時沉默，或每次都是同樣幾個人說話。",
+  "My students ignore my feedback — Learners check the grade and move on without revising.": "回饋沒人看——學習者看完分數就走，不訂正。",
   "Deterministic scaffold derived from NEEDS (feedback-ignored).": "由 NEEDS（feedback-ignored）衍生的確定性支架。",
-  "Limit written feedback to one priority pattern with one action prompt and track accurate revisions.": "書面回饋限縮為一個優先模式加一個行動提示，追蹤正確訂正。",
+  "Limit written feedback to one priority pattern with one action prompt and track accurate revisions.": "每份只寫一個最該改的地方，說明怎麼改，再看幾個人改對。",
   "Prewritten diagnosis tree (Lesson preparation & materials) · Deterministic local keyword matching, no AI called — change any of these to fit your class.": "預寫診斷樹（備課與教材）· 本機確定性關鍵詞比對，未呼叫 AI——都可以改成符合你班上的說法。",
   "Language class described by the teacher in their own words.": "老師以自己的話描述的語言班級。",
   "Teacher-described bottleneck only; no classroom measurements were supplied with this input.": "僅有老師描述的瓶頸；此輸入未附課堂量測資料。",
@@ -521,7 +632,7 @@ export const ZH = {
   "Most learners avoided the target structure or fell back on simpler patterns.":
     "多數學習者避開目標結構，或退回較簡單的句型。",
   "Learners have declarative recognition knowledge of the target grammar, but practice has not yet converted it into procedural knowledge they can retrieve while writing.":
-    "學習者對目標文法有陳述性的辨識知識，但練習尚未把它轉化為寫作時能提取的程序性知識。",
+    "認得文法，但寫的時候想不起來：平常的練習，還沒讓學生練到能在寫作時用出來。",
   "Free writing also adds planning demands, so the gap may partly reflect task load rather than knowledge type alone.":
     "自由寫作也增加了規劃負荷，所以落差可能部分來自任務負荷，而不只是知識類型。",
   "Some attempted structures were inaccurate even in short sentences, which support alone may not explain.":
@@ -536,24 +647,12 @@ export const ZH = {
     "全班開放分享時，只有同樣幾位有自信的學習者自願發言。",
   "Pairs stall or fall silent after the first exchange.": "配對在第一次交換後就停滯或沉默。",
   "The same few voices carry whole-class turns.": "全班發言總是由同樣幾位學習者承擔。",
-  "Pair tasks lack clear turn-taking roles and a real information gap, so learners can finish or stay silent without needing to speak.":
-    "配對任務缺乏明確的輪流角色與真正的資訊差，學習者不開口也能結束或保持沉默。",
-  "Learners lack silent formulation time and optional sentence starters before speaking, so processing load and hesitation suppress oral output.":
-    "學習者在開口前缺乏靜默組織語言的時間與可選的句型開頭，處理負荷與遲疑抑制了口說產出。",
-  "Anticipating public whole-class correction raises speaking anxiety, causing learners to avoid rehearsing aloud with partners.":
-    "預期會被全班公開糾正提高了口說焦慮，使學習者避免與夥伴出聲預演。",
   "Quiet pairs may be unsure about task instructions rather than anxious about whole-class sharing.":
     "安靜的配對可能是不確定任務指示，而不是害怕全班分享。",
   "Learners check the final grade when work is returned, rarely act on written margin comments, and repeat the same error patterns on the next assignment.":
     "作業發回時學習者只看最後成績，很少依書面評語行動，下一次作業又重複同樣的錯誤型態。",
   "Learners check the grade and move on without revising.": "學習者看完成績就翻過去，沒有修改。",
   "Recurring error patterns persist across consecutive tasks.": "重複的錯誤型態在連續任務中持續出現。",
-  "Comments flag too many errors at once or stay too general, so learners cannot identify one concrete next action.":
-    "評語一次標出太多錯誤，或太籠統，學習者找不出一個具體的下一步。",
-  "Feedback arrives at the end of a graded task with no dedicated in-class revision window, so learners have no immediate use for the comments.":
-    "回饋在已評分的任務結束時才到，沒有專門的課堂修改時間，學習者當下用不上這些評語。",
-  "Displaying a numerical score alongside comments draws learner attention to the grade instead of the diagnostic next step.":
-    "數字分數與評語同時出現，會把學習者的注意力引向成績，而不是診斷性的下一步。",
   "Some learners check grades due to school reporting pressure rather than indifference to comments.":
     "有些學習者看成績是因為學校報告的壓力，而不是不在乎評語。",
   "These are falsifiable hypotheses, not a verdict on the teacher. Accept, edit, or reject each one.":
@@ -1019,7 +1118,7 @@ export const ZH = {
   "Free writing may overload planning and language control, so learners avoid the target structure.":
     "自由寫作可能讓規劃與語言控制負荷過重，學習者因此避開目標結構。",
   "Reserve 8 minutes of class time to revise two targeted sentences before recording a final score.":
-    "保留 8 分鐘課堂時間修改兩個目標句子，再記錄最終分數。",
+    "課堂上留八分鐘，請學生改兩個句子，改完再打最後的分數。",
   "Sharing blocked. Only a de-identified OEW peer summary is supported. Decline to continue locally.":
     "分享已被阻擋。只支援去識別化的 OEW 同儕摘要。拒絕即可在本機繼續。",
   "Example case with illustrative aggregate data — not measured results and not current student data.":
@@ -1045,7 +1144,7 @@ export const ZH = {
   "In a 15-minute free-writing task, accurate use of the target grammar was 32% of attempted target structures.":
     "在 15 分鐘自由寫作任務中，目標文法的正確使用占嘗試目標結構的 32%。",
   "Return comment-only drafts for one lesson cycle and release grades after learners log one concrete revision.":
-    "一個教學循環只發回評語版草稿，學習者記錄一次具體修改後再公布成績。",
+    "這次先只發評語，等學生寫下自己改了什麼，再公布分數。",
   "The baseline does not show what feedback learners actually received or whether they revised earlier writing.":
     "基準資料未顯示學習者實際收到什麼回饋，或是否修改了先前的寫作。",
   "Your draft is preserved. Try again later with a new consent preview, or continue without the peer viewpoint.":
@@ -1053,7 +1152,7 @@ export const ZH = {
   "Common aggregate error patterns were verb-form errors after time markers and missing agreement in longer sentences.":
     "常見的整體錯誤型態是時間標記後的動詞形式錯誤，以及長句中缺少一致性。",
   "Let pairs rehearse one shared summary line before nominating any report and note whether quieter pairs participate.":
-    "點名報告前，讓配對預演一句共同摘要，並記下較安靜的配對是否參與。",
+    "點人發表前，先讓兩人一起練一句摘要，留意平常安靜的組有沒有參與。",
   "Preset case (derived from NEEDS: feedback-ignored) · Deterministic classroom hypotheses — edit to match your class.":
     "預設個案（源自需求：回饋被忽略）· 規則式課堂假設——請修改以符合你的班級。",
   "Multiple-choice items supplied four options; free writing required simultaneous content planning and language control.":
@@ -1067,7 +1166,7 @@ export const ZH = {
   "Only 9 of 28 learners attempted the target structure more than once; most others avoided it or used a simpler known pattern.":
     "28 位學習者中只有 9 位嘗試目標結構超過一次；多數其他人避開它，或使用較簡單的已知句型。",
   "Add 30 seconds of silent keyword jotting plus two optional starters, then compare speaking duration with the previous lesson.":
-    "加 30 秒靜默寫關鍵字與兩個可選開頭，再與上一堂課比較口說時長。",
+    "先給 30 秒安靜寫關鍵字，附兩個可用可不用的句子開頭，再和上一堂比說了多久。",
   "Read a short course here, then do its practice task in your next lesson. Further-reading links are at the end of each course.":
     "在這裡讀一門短課程，再到你的下一堂課做它的練習任務。延伸閱讀連結在每門課的結尾。",
   "Teacher now separates selected-response accuracy from free-writing accurate use instead of treating the test score as mastery.":
@@ -1079,7 +1178,7 @@ export const ZH = {
   "Fetch the peer public catalog (14 approved micro-modules) and request one alternative diagnostic viewpoint using only the de-identified summary below.":
     "取得同儕公開目錄（14 個核准短課程），並只用下方去識別化摘要請求一個替代診斷觀點。",
   "Tally how many learners produce an accurate targeted revision in class and check whether the same error drops on the next ungraded draft — no AI needed.":
-    "統計有多少學習者在課堂中做出正確的目標修改，並檢查同樣錯誤在下一份未評分草稿中是否減少——不需要 AI。",
+    "數一數課堂上有幾個人改對，再看下一份還沒評分的草稿，同樣的錯有沒有變少。不需要 AI。",
   "Return drafts with a single actionable comment, hold the numerical grade until after an 8-minute in-class revision, and have learners underline their change.":
     "發回草稿時只給一個可行動評語，數字成績延到 8 分鐘課堂修改後，並讓學習者劃出自己的修改。",
   "For structured output from a model: paste the challenge, de-identified evidence, and the structured diagnosis. Invalid output is rejected and your draft is kept.":
@@ -1095,7 +1194,7 @@ export const ZH = {
   "Parallel free-writing sample (illustrative): accurate target-grammar use rose from 32% to 54% of attempted structures, and 17 of 28 learners attempted the structure more than once.":
     "平行自由寫作樣本（示意）：目標文法正確使用從嘗試結構的 32% 上升到 54%，28 位學習者中有 17 位嘗試該結構超過一次。",
   "Practice and feedback design mainly train and reward selected-response recognition, with too little productive retrieval, revision, and feedback on accurate grammar use in writing.":
-    "練習與回饋設計主要訓練並獎勵選擇題辨識，產出型提取、修改，以及針對寫作中文法正確使用的回饋太少。",
+    "平常只練選，很少練寫和改：練習和回饋多半針對選擇題，很少針對寫作裡的文法。",
   "Compare the same learners on multiple-choice, guided sentence-combining, and short free writing; if guided production is much stronger than free writing, procedural retrieval under writing load is implicated.":
     "比較同一批學習者在選擇題、引導式合併句子與短自由寫作的表現；若引導產出遠強於自由寫作，問題可能在寫作負荷下的程序性提取。",
   "24 of 28 learners (86%) answered target-grammar multiple-choice items correctly; accurate use in 15-minute free writing was 32% of attempted structures; only 9 of 28 attempted the target structure more than once.":
@@ -1118,16 +1217,13 @@ Object.assign(ZH, {
   "No classroom measurements were supplied. Ask the teacher to add their own observations.": "尚未提供課堂數據，請加入自己的觀察。",
   "No classroom measurements were supplied. Add a classroom observation below.": "你尚未提供課堂數據，請在下方加入自己的課堂觀察。",
   "No classroom measurements supplied; example data is not the teacher's classroom data.": "尚未提供課堂數據；示範數據不是你的班級。",
-  "Too little retrieval practice: learners reread words but rarely recall meanings or forms without looking.": "提取練習不足：學生反覆看單字，卻很少遮住答案、主動回想字義或拼法。",
-  "Missing spaced review: learners cram words in one lesson but have few opportunities to recall them on later days.": "間隔複習缺失：學生在一堂課集中背誦，後幾天卻很少再次回想。",
-  "Weak links to context: learners memorize isolated translations but do not connect the words to meaningful sentences or situations.": "情境連結弱：學生只背孤立的中英對照，沒有把單字連結到有意義的句子或生活情境。",
   "Possible cause, not an observed result.": "可能原因，尚未經課堂觀察證實。",
   "Check whether learners already recall words independently.": "檢查學生是否已能獨立回想單字。",
   "Check how often learners already review across days.": "檢查學生是否已跨日複習。",
   "Check whether learners can use the words in unfamiliar sentences.": "檢查學生能否在陌生句子中運用單字。",
   "Hide the word list and ask learners to recall five meanings or forms before showing the answers.": "遮住單字表，先讓學生回想五個字義或拼法，再公布答案。",
-  "Repeat a short closed-list recall check the next day and one week later.": "隔天及一週後再做一次不看單字表的短測。",
-  "Ask learners to use five target words in new personal sentences without copying the textbook.": "請學生不抄課本，用五個目標單字寫出新的個人化句子。",
+  "Repeat a short closed-list recall check the next day and one week later.": "隔天考一次，一週後再考一次，都不看單字表。",
+  "Ask learners to use five target words in new personal sentences without copying the textbook.": "選五個單字，請學生不抄課本，各寫一句跟自己有關的句子。",
   "A word may be familiar when students see it but unavailable when they need it. Compare recognition, unaided recall, and use in a new sentence before choosing a remedy.": "學生看到單字可能認得，真正需要時卻想不起來。先比較辨識、不看答案回想及新句子運用，再決定如何教。",
   "Recall, space, and use": "回想、間隔複習、情境運用",
   "Use five target words: recall without the list, check answers, then use the words in a meaningful sentence. Repeat on later days.": "挑選五個目標單字，不看表回想、核對答案，再放進有意義的句子。隔幾天重做。",
@@ -1136,7 +1232,7 @@ Object.assign(ZH, {
   "Choose five target words and check unaided recall before practice.": "挑選五個目標單字，先檢查學生不看答案能記得多少。",
   "Use each word in a meaningful new sentence, then check against the list.": "用每個單字造一個有意義的新句子，再核對單字表。",
   "Repeat an unaided recall check the next day and one week later; record actual counts.": "隔天與一週後重做不看答案的回想練習，記錄實際答對數。",
-  "Compare your own initial recall count with the delayed recall and use in new sentences. Do not use example numbers as your baseline.": "比較自己班級最初與延後回想的答對數，以及新句子的運用情況。不要用示範數字當基準。",
+  "Compare your own initial recall count with the delayed recall and use in new sentences. Do not use example numbers as your baseline.": "記下第一次想得起幾個字，再和之後幾次比，也看看新句子裡用不用得出來。請用自己班上的數字。",
   "This is not my problem / describe it again": "這不是我的問題／重新描述",
   "Choose how to get teaching suggestions": "選擇如何取得教學建議",
   "Similar saved suggestions — check whether they fit before reuse.": "相似的已存建議（候選池）——先確認是否適合你的班級再使用。",
@@ -1385,6 +1481,7 @@ Object.assign(ZH, {
   "Decide, with limits": "在證據限制內做決定"
 });
 export const ZH_PATTERNS = [
+  [/^Source: (.+) · Licen[cs]e: (.+)$/, (m) => '來源：' + translateText(m[1]) + ' · 授權：' + m[2]],
   [/^(Request|Load network|Agent|Model call|Tool|Load peer network|Peer delegation|MCP request|Service request|External authorization|Website action review|Website action) · (.+)$/, (m) => [translateText(m[1]), ...m[2].split(" · ").map(translateText)].join(" · ")],
   [/^Unit (\d+) of (\d+)$/, "第 $1／$2 單元"],
   [/^← Previous unit: (.+)$/, (m) => "← 上一單元：" + translateText(m[1])],
@@ -1436,8 +1533,8 @@ export const ZH_PATTERNS = [
   [/^Essential question: (.+)$/, (m) => `核心問題：${translateText(m[1])}`],
   [/^Estimated Time: (\d+) min$/, "預估時間：$1 分鐘"],
   [/^License: (.+)$/, (m) => `授權：${translateText(m[1])}`],
+  [/^Your summary is matched against the public catalog in your browser — it is not sent out\. \(Our materials library is called Open Stack: (.+)\)$/, (m) => "你的摘要只在瀏覽器裡和公開目錄比對，不會送出。（我們的教材庫叫 Open Stack："+m[1]+"）"],
   [/^Why: find a ready-made resource for your problem\. Your summary is matched against the public catalog in your browser — it is not sent out\. \(Library: Open Stack, (.+)\)$/, (m) => '為什麼查：幫你找一份現成教材。你的摘要只在瀏覽器裡和公開目錄比對，不會送出。（教材庫：Open Stack，' + m[1] + '）'],
-  [/^Source: (.+) · Licence: (.+)$/, (m) => '來源：' + translateText(m[1]) + ' · 授權：' + m[2]],
   [/^Focus skills: (.+)$/, (m) => "重點教學能力：" + m[1].split(", ").map(translateText).join("、")],
   [/^(\d+)\. (.+)$/, (m) => `${m[1]}. ${translateText(m[2])}`],
   [/^Will send: (.+) \/ (.+)$/, (m) => `將送出：${translateText(m[1])}／${translateText(m[2])}`],

@@ -13,6 +13,7 @@
   --oew-pale-sage: #e5ebe2;
   --oew-sage: #789b89;
   --oew-gold: #b49a68;
+  --oew-highlighter: #f3e075; /* marker behind text only, never a surface */
   --oew-ink: #252c28;
   --oew-muted: #53615c;
   --oew-border-raw: #d5ddd7;
@@ -31,6 +32,7 @@
   --oew-on-action: var(--oew-white);
   --oew-accent: var(--oew-gold);        /* large/graphic only on light */
   --oew-graphic: var(--oew-sage);       /* decorative/large only on light */
+  --oew-marker: var(--oew-highlighter);
   --oew-border: var(--oew-border-raw);  /* decorative hairline only */
   --oew-border-strong: var(--oew-muted);/* essential boundaries (inputs) */
   --oew-focus: var(--oew-pine-700);
@@ -101,6 +103,7 @@
     --oew-on-action: #12211b;
     --oew-accent: #c9a86a;
     --oew-graphic: #9ab8a8;
+    --oew-marker: #5f5320;
     --oew-border: #3a4a43;
     --oew-border-strong: #b7c2bc;
     --oew-focus: #a9cdbb;
@@ -120,7 +123,7 @@
   --oew-text: #eef2ef; --oew-text-muted: #b7c2bc; --oew-heading: #eef2ef;
   --oew-link: #a9cdbb; --oew-link-hover: #c4e0d1;
   --oew-action: #a9cdbb; --oew-action-hover: #c4e0d1; --oew-on-action: #12211b;
-  --oew-accent: #c9a86a; --oew-graphic: #9ab8a8;
+  --oew-accent: #c9a86a; --oew-graphic: #9ab8a8; --oew-marker: #5f5320;
   --oew-border: #3a4a43; --oew-border-strong: #b7c2bc;
   --oew-focus: #a9cdbb; --oew-focus-offset: #121a17;
   --oew-success: #8fc7a6; --oew-success-fill: #1d2f26;

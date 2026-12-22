@@ -35,6 +35,7 @@ Source Sans 3 / Noto Serif TC / Noto Sans TC.
 | Pale Sage | `#E5EBE2` | Quiet fills, selected/quiet panels |
 | Sage | `#789B89` | Decorative/large/graphic only — never body text |
 | Gold | `#B49A68` | Sparing accent, rules, large display, focus companion — never body text |
+| Marker | `#F3E075` | Highlighter behind the one line that matters — never a surface or text colour |
 | Ink | `#252C28` | Body text |
 | Muted | `#53615C` | Secondary text, essential boundaries |
 | Border | `#D5DDD7` | Decorative hairlines only |
@@ -46,6 +47,9 @@ results: Ink on Mist 13.08:1, Academy Green on Mist 8.70:1, Muted on Mist
 fail body text and are restricted accordingly.
 
 ## Typography
+
+English is the reference language for layout: size columns, labels and
+line breaks for English first, then check Traditional Chinese.
 
 - Display/headings: **Source Serif 4**, **Noto Serif TC** fallback for 繁中.
 - UI/body: **Source Sans 3**, **Noto Sans TC** fallback.

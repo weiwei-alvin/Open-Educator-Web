@@ -12,6 +12,8 @@
 .workspace-actions{display:flex;flex-wrap:wrap;gap:var(--oew-space-2);margin:var(--oew-space-4) 0}
 .workspace-actions button,#workspace-tools button{min-height:var(--oew-target-min);padding:.5rem 1rem;border:1px solid var(--oew-action);border-radius:var(--oew-radius-sm);background:var(--oew-surface);color:var(--oew-link);font:inherit;font-weight:600;cursor:pointer}
 .workspace-actions button:hover,#workspace-tools button:hover{background:var(--oew-surface-quiet)}
+.workspace-actions .btn-primary{background:var(--oew-action);color:var(--oew-on-action)}
+.workspace-actions .btn-primary:hover{background:var(--oew-action-hover);color:var(--oew-on-action)}
 .workspace-actions button:disabled,#workspace-tools button:disabled{cursor:not-allowed;opacity:.55}
 .primary-choice{align-items:center;display:flex;gap:.4rem;min-height:var(--oew-target-min)}
 .primary-choice input{width:20px;height:20px;accent-color:var(--oew-action)}
