@@ -35,6 +35,7 @@ Source Sans 3 / Noto Serif TC / Noto Sans TC.
 | Pale Sage | `#E5EBE2` | Quiet fills, selected/quiet panels |
 | Sage | `#789B89` | Decorative/large/graphic only — never body text |
 | Gold | `#B49A68` | Sparing accent, rules, large display, focus companion — never body text |
+| Marker | `#F3E075` | Highlighter behind the one line that matters — never a surface or text colour |
 | Ink | `#252C28` | Body text |
 | Muted | `#53615C` | Secondary text, essential boundaries |
 | Border | `#D5DDD7` | Decorative hairlines only |

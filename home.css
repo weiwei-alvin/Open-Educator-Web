@@ -1,0 +1,71 @@
+/* Homepage only. Semantic tokens only; yellow is a marker behind text, never a surface. */
+.hero{padding:var(--oew-space-7) 0;border-bottom:0}
+.hero h1{max-width:none;color:var(--oew-link)}
+.hero .lede{max-width:none;margin-bottom:0}
+.hero[hidden]{display:none}
+
+/* Fill-in-the-blank sentence */
+.hero .hero-form{margin-top:var(--oew-space-6);border-top:1px solid var(--oew-border);padding:clamp(1.125rem,2.2vw,2rem)}
+.sentence{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.1rem}
+.sentence-start,.sentence-field textarea{font-family:var(--oew-font-display);font-size:clamp(1.45rem,2.7vw,2.375rem);font-weight:600;line-height:1.4}
+.sentence-start{flex:none;color:var(--oew-heading)}
+.sentence-field{flex:1 1 20rem;min-width:0;display:flex;align-items:center;border:2px solid var(--oew-action);border-radius:var(--oew-radius-sm);background:var(--oew-surface)}
+.sentence-field:focus-within{outline:3px solid var(--oew-focus);outline-offset:3px}
+.hero .sentence-field textarea{flex:1;min-width:0;margin:0;padding:.6rem 0 .7rem 1rem;border:0;outline:0;box-shadow:none;resize:none;background:none;color:var(--oew-text);font-family:var(--oew-font-display);font-size:clamp(1.45rem,2.7vw,2.375rem);font-weight:600;line-height:1.4;field-sizing:content}
+.sentence-edit{flex:none;display:inline-flex;align-items:center;gap:.5rem;min-height:var(--oew-target-min);margin:.5rem;padding:0 .875rem;border-radius:var(--oew-radius-sm);background:var(--oew-surface-quiet);color:var(--oew-link);font-weight:700;cursor:text}
+.sentence-help{margin:var(--oew-space-3) 0 0}
+.hero .preset-chips{align-items:center}
+.preset-chips-label{margin-right:.25rem}
+.hero .preset-chip{border-radius:var(--oew-radius-sm);background:var(--oew-surface);color:var(--oew-link);font-size:var(--oew-text-body)}
+.hero .preset-chip:hover,.hero .preset-chip[aria-pressed="true"]{background:var(--oew-surface-quiet);border-color:var(--oew-action)}
+
+.hero .belief-line{margin-top:var(--oew-space-6);font-family:var(--oew-font-display);font-size:clamp(1.25rem,1.8vw,1.625rem);font-weight:600;line-height:1.55;color:var(--oew-heading)}
+
+/* Route: growth partner, you, librarian */
+.hero .hero-roles{grid-template-columns:repeat(3,1fr);gap:0;margin-top:var(--oew-space-6)}
+.hero .hero-roles li{position:relative;border:0;padding:1.6rem .9rem 0 0}
+.hero .hero-roles li::before{content:"";position:absolute;z-index:1;top:0;left:0;width:14px;height:14px;box-sizing:border-box;border:2px solid var(--oew-action);border-radius:50%;background:var(--oew-action)}
+.hero .hero-roles li:nth-child(2)::before{background:var(--oew-marker)}
+.hero .hero-roles li:nth-child(3)::before{background:var(--oew-bg)}
+.hero .hero-roles li:not(:last-child)::after{content:"";position:absolute;top:6px;left:14px;right:0;height:1px;background:var(--oew-graphic)}
+.hero .hero-roles strong{font-family:var(--oew-font-display);font-size:1.1875rem;font-weight:600;color:var(--oew-heading)}
+.hero .hero-roles span{display:block;font-size:.9375rem;line-height:1.55}
+
+/* Causes beside the next small step */
+.home-flow{padding-bottom:var(--oew-space-7)}
+.home-flow #privacy-line{margin:var(--oew-space-4) 0 0}
+.lm-first-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--oew-space-6) clamp(2rem,5vw,5rem);align-items:start;padding-top:var(--oew-space-7);border-top:1px solid var(--oew-border);scroll-margin-top:80px}
+.lm-hypothesis-list{margin-top:var(--oew-space-5);border-bottom:1px solid var(--oew-border)}
+.lm-cause{display:flex;align-items:center;gap:1rem;min-height:4rem;padding:.75rem 0;border-top:1px solid var(--oew-border);font-size:1.0625rem;line-height:1.5;font-weight:400;cursor:pointer}
+.lm-cause input{flex:none;width:1.5rem;height:1.5rem;margin:0;accent-color:var(--oew-action)}
+.lm-cause:has(input:checked){font-weight:700}
+.lm-first-step .lm-routing-label,.lm-first-step .lm-agency-notice{margin:var(--oew-space-3) 0 0;padding:0;border:0;background:none;font-size:.9375rem;font-weight:400;color:var(--oew-text-muted)}
+.lm-first-step .lm-agency-notice{margin-top:0;font-weight:700}
+.lm-more{margin-top:var(--oew-space-3)}
+.lm-more>summary{min-height:var(--oew-target-min);padding:.6rem 0;color:var(--oew-link);font-weight:600;cursor:pointer}
+.lm-next-step{background:var(--oew-surface);border:1px solid var(--oew-border);border-radius:var(--oew-radius-md);padding:clamp(1.375rem,2.8vw,2.5rem)}
+.lm-next-step>h2{font-family:var(--oew-font-ui);font-size:1.0625rem;font-weight:700;color:var(--oew-link)}
+.lm-main-step{margin:0 0 var(--oew-space-5);font-family:var(--oew-font-display);font-size:clamp(1.4rem,2.1vw,1.875rem);font-weight:600;line-height:1.6}
+.lm-main-step span{background:linear-gradient(transparent 62%,var(--oew-marker) 62%,var(--oew-marker) 94%,transparent 94%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lm-next-step h3{font-family:var(--oew-font-ui);font-size:1rem;font-weight:700;margin-bottom:.25rem}
+.lm-main-step+h3{padding-top:var(--oew-space-4);border-top:1px solid var(--oew-border)}
+
+.home-assistant{background:var(--oew-surface-quiet);padding:var(--oew-space-7) 0}
+.home-assistant-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--oew-space-4) var(--oew-space-7)}
+.home-assistant-in>div{flex:1 1 22rem;max-width:44rem}
+.home-assistant p{margin:0}
+.home-more{padding:var(--oew-space-7) 0}
+.home-more-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:var(--oew-space-5) var(--oew-space-7);margin:var(--oew-space-5) 0 0;padding:0;list-style:none}
+.home-more-list a{display:block;padding-top:var(--oew-space-4);border-top:1px solid var(--oew-graphic);color:var(--oew-text);text-decoration:none}
+.home-more-list strong{display:block;font-family:var(--oew-font-display);font-size:1.4rem;font-weight:600;color:var(--oew-link)}
+.home-more-list a:hover strong{text-decoration:underline;text-underline-offset:4px}
+
+@media(max-width:900px){.lm-first-step{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+  .hero{padding:var(--oew-space-6) 0}
+  .hero .hero-roles li{padding-right:.6rem}
+  .hero .preset-chip{padding:.45rem .8rem;font-size:.9375rem}
+  .sentence-field{flex-basis:100%}
+  .sentence-edit{padding:0 .7rem}
+  .home-assistant .btn{width:100%}
+}

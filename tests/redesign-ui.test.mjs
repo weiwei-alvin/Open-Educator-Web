@@ -9,7 +9,7 @@ test("Modern Academic shell: tokens, fonts, page nav, 60-second hero", async () 
   for (const needle of [
     "design/system/tokens.css", "site.css", "Source+Serif+4", "Noto+Serif+TC",
     "Source+Sans+3", "Noto+Sans+TC", "IBM+Plex+Mono",
-    "Stuck in class? Tell us where, and try one small step in your next lesson.",
+    "Stuck in class? Finish this sentence.",
     "Empowering every educator to become a better educator.",
     "Show me one small step",
     'id="menuBtn"', 'aria-controls="siteNav"', 'class="skip"',
@@ -61,15 +61,14 @@ test("hero: 60-second learning map prompt, CTA, 4 preset chips, and scroll paddi
   const page = await read("index.html");
   const hero = page.slice(page.indexOf('class="hero"'), page.indexOf('class="site-footer"'));
   for (const needle of [
-    "Stuck in class? Tell us where, and try one small step in your next lesson.",
-    "No budget for training? That's fine. Describe one moment that isn't working, pick what might be behind it, and leave with a step you can actually try. Free, no sign-up.",
-    "My students forget words the day after learning them.",
+    "Stuck in class? Finish this sentence.",
+    "Leave with one small step for your next lesson. Then, only if you agree, we look for ready-made materials. Free, no sign-up.",
+    'data-sentence-start="My students"',
     "Show me one small step",
-    "They pass the grammar test, but can't use it in writing",
-    "Free · no sign-up needed",
-    "My students forget words the day after learning them",
-    "My students stay quiet in group work",
-    "My students ignore my feedback",
+    ">pass the grammar test, but can't use it in writing<",
+    ">forget words the day after learning them<",
+    ">stay quiet in group work<",
+    ">ignore my feedback<",
     'id="learning-map-app"',
     'id="privacy-line"',
   ]) assert.ok(hero.includes(needle), needle);

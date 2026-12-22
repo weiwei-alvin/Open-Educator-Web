@@ -12,12 +12,13 @@
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="workspace.css">
   <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="home.css">
   <script type="module" src="i18n.js"></script>
   <script type="module" src="nav.js"></script>
   <script type="module" src="views.js"></script>
   <script type="module" src="learning-map.js"></script>
 </head>
-<body class="home-poster">
+<body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-in">
@@ -39,44 +40,65 @@
   </header>
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-heading">
-      <div class="wrap hero-stack">
-        <p class="hero-mission">Empowering every educator to become a better educator.</p>
-        <h1 id="hero-heading">Stuck in class? Tell us where, and try one small step in your next lesson.</h1>
-        <p class="lede">No budget for training? That's fine. Describe one moment that isn't working, pick what might be behind it, and leave with a step you can actually try. Free, no sign-up.</p>
+      <div class="wrap">
+        <h1 id="hero-heading">Stuck in class? Finish this sentence.</h1>
+        <p class="lede">Leave with one small step for your next lesson. Then, only if you agree, we look for ready-made materials. Free, no sign-up.</p>
         <div class="hero-form">
-          <label class="hero-input-label" for="bottleneck-input">✎ Finish this sentence: My students…</label>
-          <p class="small muted">Tap the sentence to change it to your situation (no student names). What you write stays in this browser.</p>
-          <textarea id="bottleneck-input" rows="3" placeholder="My students forget words the day after learning them."></textarea>
+          <div class="sentence">
+            <label class="sentence-start" for="bottleneck-input">My students</label>
+            <div class="sentence-field">
+              <textarea id="bottleneck-input" rows="1" data-sentence-start="My students" data-example-preset="vocabulary" aria-describedby="sentence-help" placeholder="write what happens in your class"></textarea>
+              <label class="sentence-edit" for="bottleneck-input">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5l3 3L8 19z"/><path d="M14 7l3 3"/></svg>
+                <span>Edit</span>
+              </label>
+            </div>
+          </div>
+          <p class="sentence-help muted" id="sentence-help">Tap the box and change it to your class. No student names. What you write stays in this browser.</p>
+          <div class="preset-chips" role="group" aria-label="Or start from a common sentence">
+            <span class="preset-chips-label">Or pick a common one:</span>
+            <button class="preset-chip" type="button" data-preset-id="vocabulary">forget words the day after learning them</button>
+            <button class="preset-chip" type="button" data-preset-id="grammar">pass the grammar test, but can't use it in writing</button>
+            <button class="preset-chip" type="button" data-preset-id="speaking">stay quiet in group work</button>
+            <button class="preset-chip" type="button" data-preset-id="feedback">ignore my feedback</button>
+          </div>
           <div class="hero-cta">
             <button class="btn btn-primary btn-lg" type="button" id="build-map-btn">Show me one small step</button>
           </div>
-          <div class="preset-chips" role="group" aria-label="Or start from a common sentence">
-            <button class="preset-chip preset-chip--featured" type="button" data-preset-id="grammar">
-              <span class="preset-chip-label">They pass the grammar test, but can't use it in writing</span>
-              <span class="preset-chip-badge">Free · no sign-up needed</span>
-            </button>
-            <button class="preset-chip" type="button" data-preset-id="vocabulary">
-              <span class="preset-chip-label">My students forget words the day after learning them</span>
-            </button>
-            <button class="preset-chip" type="button" data-preset-id="speaking">
-              <span class="preset-chip-label">My students stay quiet in group work</span>
-            </button>
-            <button class="preset-chip" type="button" data-preset-id="feedback">
-              <span class="preset-chip-label">My students ignore my feedback</span>
-            </button>
-          </div>
         </div>
-        <ol class="hero-roles">
+        <p class="belief-line">Not to make AI a better teacher — to give every teacher a real chance to become one.</p>
+        <ol class="hero-roles" aria-label="Who your problem passes through">
           <li><strong>Growth partner</strong><span>This site's assistant — helps sort out your problem</span></li>
           <li><strong>You</strong><span>You see everything first; nothing is checked without your OK</span></li>
           <li><strong>Librarian</strong><span>The assistant at our materials library — finds a ready-made resource</span></li>
         </ol>
-        <p class="belief-line">Not to make AI a better teacher — to give every teacher a real chance to become one.</p>
+      </div>
+    </section>
+    <section class="home-flow" aria-label="Your next small step">
+      <div class="wrap">
         <div id="learning-map-app" aria-live="polite"></div>
         <p class="small muted" id="privacy-line" hidden>Privacy check: passed. Your data has not been sent.</p>
       </div>
     </section>
-
+    <section class="home-assistant" aria-labelledby="home-assistant-heading">
+      <div class="wrap home-assistant-in">
+        <div>
+          <h2 id="home-assistant-heading">Want to talk it through with an assistant?</h2>
+          <p>The conversation runs on your own AI. Not connected yet? This page still works: it uses suggestions written in advance and checks the public materials list in your browser.</p>
+        </div>
+        <a class="btn" href="settings.html">Connect my AI</a>
+      </div>
+    </section>
+    <section class="home-more" aria-labelledby="home-more-heading">
+      <div class="wrap">
+        <h2 id="home-more-heading">Want to go further? Start here</h2>
+        <ul class="home-more-list">
+          <li><a href="academy.html"><strong>Academy</strong><span>Short courses, each showing its review status.</span></a></li>
+          <li><a href="knowledge.html"><strong>Knowledge</strong><span>Look up the reasons behind a teaching choice.</span></a></li>
+          <li><a href="studio.html"><strong>Studio</strong><span>Plan a unit backwards from the result you want.</span></a></li>
+        </ul>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-in">

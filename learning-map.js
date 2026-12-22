@@ -35,15 +35,22 @@ const feedbackNeed = NEEDS.find((n) => n.id === "feedback-ignored") || {
   detail: "Learners check the grade and move on without revising.",
 };
 
+// The guided case's test methods compare measurements; the homepage needs one
+// thing a teacher can do next lesson for each cause, in the same order.
+const GRAMMAR_NEXT_STEPS = [
+  "Swap five minutes of multiple-choice for joining short sentences with the target grammar.",
+  "Give a minute to plan and two sentence frames students can drop, then let them write.",
+  "Leave time after writing to fix this one grammar point only.",
+];
 export const PRESETS = {
   grammar: {
     id: "grammar",
     needId: "grammar-not-transferring",
     shortTitle: "Grammar transfer to free writing",
-    chipLabel: "They pass the grammar test, but can't use it in writing",
+    chipLabel: "My students pass the grammar test, but can't use it in writing",
     badge: "Free · no sign-up needed",
     sourceLabel:
-      "Preset case (GUIDED_DEMO) · Illustrative aggregate evidence: 24/28 (86%) multiple-choice accuracy vs. 32% free-writing accuracy.",
+      "These are common causes we wrote in advance — no AI was called. You decide which fits your class.",
     bottleneck:
       "My students pass grammar multiple-choice tests (24/28, 86%), but accurate use of the target grammar drops to 32% in free writing.",
     learnerContext: GUIDED_DEMO.context,
@@ -55,8 +62,9 @@ export const PRESETS = {
       "32% accurate use of attempted target structures in 15-minute free writing.",
       "9/28 attempted the target structure more than once; most avoided it.",
     ],
-    hypotheses: GUIDED_DEMO.hypotheses.map((h) => ({
+    hypotheses: GUIDED_DEMO.hypotheses.map((h, i) => ({
       id: h.id,
+      nextStep: GRAMMAR_NEXT_STEPS[i],
       statement: h.statement,
       supportingEvidence: [...h.supportingEvidence],
       opposingEvidence: [...h.opposingEvidence],
@@ -79,6 +87,7 @@ export const PRESETS = {
         "Offer a removable two-sentence frame during a 10-minute free-writing task so learners plan content and form together.",
         "Collect one short exit paragraph and tally both attempt rate and accurate-use rate.",
       ],
+      quickCheck: "On a new topic without the frames, count how many times students try this grammar and how many are right.",
       noAiTransferCheck:
         "Compare baseline (24/28 = 86% multiple-choice vs. 32% free writing) against next-lesson attempt rate and accurate-use rate on a fresh prompt with the frame removed — no AI needed.",
     },
@@ -1261,6 +1270,9 @@ export function mountLearningMap(root, {
   let experimentDraft = null;
   let experimentOpen = false;
   let experimentEntry = null;
+  let ownWordsOpen = false;
+  let shownScreen = null;
+  let chosenCause = null;
 
   const flowContainer = el("div", "learning-map-flow");
   root.replaceChildren(flowContainer);
@@ -1276,10 +1288,47 @@ export function mountLearningMap(root, {
   const lang = getLang();
   const tr = text => lang === "zh-Hant" ? translateText(text) : text;
   const restored = readLocal(draftStorage, LEARNING_DRAFT_KEY, null);
+  // Fill-in-the-blank input: the page shows "My students" as fixed text, so the
+  // field holds the rest while the flow always works on the whole sentence.
+  const sentenceStart = tr(inputEl?.dataset?.sentenceStart || "");
+  const glue = /[a-z]$/i.test(sentenceStart) ? " " : "";
+  function readSentence() {
+    const text = String(inputEl?.value || "").trim();
+    if (!text || !sentenceStart || text.startsWith(sentenceStart) || /^(\u6211|my |i )/i.test(text)) return text;
+    return `${sentenceStart}${glue}${text}`;
+  }
+  function showSentence(text) {
+    if (!inputEl) return;
+    const full = String(text || "");
+    inputEl.value = sentenceStart && full.startsWith(sentenceStart) ? full.slice(sentenceStart.length).trimStart() : full;
+    markChip();
+  }
+  function markChip() {
+    for (const chip of chipEls) {
+      const preset = PRESETS[chip.dataset?.presetId];
+      chip.setAttribute?.("aria-pressed", String(Boolean(preset) && readSentence() === tr(preset.chipLabel)));
+    }
+  }
+  const heroShell = doc?.getElementById?.("top");
+  function setHeroHidden(hidden) {
+    const heroForm = doc?.querySelector?.(".hero-form");
+    if (heroForm) heroForm.hidden = hidden;
+    if (heroShell) heroShell.hidden = hidden;
+  }
+  function describeAgain() {
+    state = null;
+    experimentOpen = false;
+    flowContainer.replaceChildren();
+    if (privacyLine) privacyLine.hidden = true;
+    setHeroHidden(false);
+    persistInput();
+    inputEl?.focus?.();
+    inputEl?.scrollIntoView?.({ block: "center" });
+  }
   inputEl?.setAttribute?.("data-no-i18n", "");
   function persistInput() {
     try {
-      const input = String(inputEl?.value || state?.bottleneck || "");
+      const input = readSentence() || String(state?.bottleneck || "");
       const draft = { input, presetId: state?.presetId || null, routingMode: state?.routingMode || "",
         hypothesis: state?.editedHypothesisText || "", note: state?.initialNote || "",
         selectedHypothesisId: state?.selectedHypothesisId || "" };
@@ -1293,6 +1342,7 @@ export function mountLearningMap(root, {
     if (privacyLine) privacyLine.hidden = true;
     diagnosisRequest?.abort();
     flowContainer.replaceChildren();
+    markChip();
     persistInput();
   });
   let diagnosisRequest = null;
@@ -1303,14 +1353,14 @@ export function mountLearningMap(root, {
     diagnosisRequest?.abort();
     const routed = routeBottleneck(rawText, presetId);
     if (privacyLine) privacyLine.hidden = true;
-    if (inputEl) inputEl.value = rawText || routed.bottleneck;
+    showSentence(rawText || routed.bottleneck);
     inputEl?.setAttribute?.("data-no-i18n", "");
     persistInput();
     if (routed.preset) {
       state = createLearningMapState(rawText, presetId);
       state.editedHypothesisText = tr(state.editedHypothesisText);
       if (inputEl && !String(inputEl.value || "").trim()) {
-        inputEl.value = state.bottleneck;
+        showSentence(state.bottleneck);
       }
       render();
       flowContainer.scrollIntoView?.({ behavior: "smooth", block: "start" });
@@ -1406,8 +1456,8 @@ export function mountLearningMap(root, {
   function renderStepBar() {
     const bar = el("ol", "workspace-steps");
     const labels = [
-      "1. Which one sounds most like your class?",
-      "2. Try this next lesson",
+      "1. Your next small step",
+      "2. Your OK",
       "3. Materials from the library",
     ];
     labels.forEach((label, idx) => {
@@ -1418,57 +1468,38 @@ export function mountLearningMap(root, {
   }
 
   function renderStep1() {
-    const card = el("section", "workspace-card lm-step-card");
-    card.append(
-      el("p", "workspace-eyebrow", "Step 1 of 3"),
-      el("h2", "", "Which one sounds most like your class?"),
-      el("p", "lm-routing-label", state.routingLabel),
-      el("p", "lm-agency-notice", AGENCY_NOTICE),
-    );
-
-    const bottleneckBox = el("div", "lm-bottleneck-box");
-    bottleneckBox.append(
-      el("strong", "", "Your problem: "),
-      el("span", "", state.bottleneck),
-    );
-    card.append(bottleneckBox);
-
-    if (state.evidenceHighlights.length) {
-      const evList = el("ul", "lm-evidence-list");
-      for (const item of state.evidenceHighlights) {
-        evList.append(el("li", "", item));
-      }
-      card.append(el("h3", "", "Evidence snapshot"), evList);
-    }
-
-    const hypHeading = el("p", "small muted", "We picked the most common one first — change it if it does not sound like your class.");
-    card.append(hypHeading);
+    const card = el("section", "lm-step-card lm-first-step");
+    const causes = el("div", "lm-causes");
+    causes.append(el("h2", "", "Which one sounds most like your class?"));
 
     const hypList = el("div", "lm-hypothesis-list");
     for (const hyp of state.hypotheses) {
-      const item = el("div", "hypothesis-card");
-      const label = el("label", "primary-choice");
+      const label = el("label", "lm-cause");
       const radio = el("input");
       radio.type = "radio";
       radio.name = "lm-primary-hypothesis";
       radio.value = hyp.id;
       radio.checked = state.selectedHypothesisId === hyp.id;
+      if (radio.checked) chosenCause = radio;
       radio.addEventListener("change", () => {
         state.selectedHypothesisId = hyp.id;
         state.editedHypothesisText = tr(hyp.statement);
         render();
+        chosenCause?.focus?.({ preventScroll: true });
       });
       label.append(radio, el("span", "", hyp.statement));
-      item.append(label);
-      if (hyp.competencyIds?.length) {
-        item.append(el("p", "small muted", `Focus skills: ${hyp.competencyIds.join(", ")}`));
-      }
-      hypList.append(item);
+      hypList.append(label);
     }
-    card.append(hypList);
+    causes.append(hypList,
+      el("p", "lm-routing-label", state.routingLabel),
+      el("p", "lm-agency-notice", AGENCY_NOTICE));
 
+    const own = el("details", "lm-more");
+    own.open = ownWordsOpen;
+    own.addEventListener("toggle", () => { ownWordsOpen = own.open; });
     const editLabel = el("label", "lm-field-label", "Say it in your own words");
     const editArea = el("textarea");
+    editLabel.htmlFor = editArea.id = "lm-own-words";
     editArea.rows = 3;
     editArea.value = state.editedHypothesisText;
     editArea.setAttribute("data-no-i18n", "");
@@ -1476,40 +1507,51 @@ export function mountLearningMap(root, {
       state.editedHypothesisText = editArea.value;
       persistInput();
     });
-    card.append(editLabel, editArea);
-
     const noteLabel = el("label", "lm-field-label", "Anything else about your class? (optional — no names)");
     const noteArea = el("textarea");
+    noteLabel.htmlFor = noteArea.id = "lm-class-note";
     noteArea.rows = 2;
-    noteArea.placeholder = "e.g., 28 learners, 45-minute lesson, no tech in classroom";
+    noteArea.placeholder = tr("e.g., 28 learners, 45-minute lesson, no tech in classroom");
     noteArea.value = state.initialNote;
     noteArea.setAttribute("data-no-i18n", "");
     noteArea.addEventListener("input", () => {
       state.initialNote = noteArea.value;
       persistInput();
     });
-    card.append(noteLabel, noteArea);
+    own.append(el("summary", "", "Change the wording or add a note"), editLabel, editArea, noteLabel, noteArea);
 
-    {
-      const picker = el("div", "lm-type-picker");
-      picker.append(el("p", "small muted",
-        state.routingMode === "generic-fallback"
-          ? "Pick the closest type yourself:"
-          : "None of these fit? Pick another type:"));
-      const row = el("div", "workspace-actions");
-      for (const id of TREE_ORDER) {
-        if (id === state.presetId) continue;
-        const btn = el("button", "btn", TREES[id].shortTitle);
-        btn.type = "button";
-        btn.addEventListener("click", () => startFlow(state.bottleneck, id));
-        row.append(btn);
-      }
-      picker.append(row);
-      card.append(picker);
+    const picker = el("details", "lm-more");
+    picker.open = state.routingMode === "generic-fallback";
+    const row = el("div", "workspace-actions");
+    for (const id of TREE_ORDER) {
+      if (id === state.presetId) continue;
+      const btn = el("button", "btn", TREES[id].shortTitle);
+      btn.type = "button";
+      btn.addEventListener("click", () => startFlow(state.bottleneck, id));
+      row.append(btn);
+    }
+    picker.append(el("summary", "", state.routingMode === "generic-fallback"
+      ? "Pick the closest type yourself:"
+      : "None of these fit? Pick another type:"), row);
+    causes.append(own, picker);
+
+    const step = el("div", "lm-next-step");
+    const chosen = state.hypotheses.find((hyp) => hyp.id === state.selectedHypothesisId) || state.hypotheses[0];
+    const exp = state.tree?.experiment;
+    const mainStep = el("p", "lm-main-step");
+    mainStep.append(el("span", "", chosen?.nextStep || chosen?.testMethod || exp?.steps?.[0] || ""));
+    step.append(el("h2", "", "Try this one small step next lesson"), mainStep);
+    if (exp) {
+      step.append(el("h3", "", "How will you know it helped?"), el("p", "", exp.quickCheck || exp.noAiTransferCheck));
+      const full = el("details", "lm-more");
+      const steps = el("ol", "lm-experiment-steps");
+      for (const s of exp.steps) steps.append(el("li", "", s));
+      full.append(el("summary", "", "See the full activity"), el("h3", "", exp.title), steps);
+      step.append(full);
     }
 
     const actions = el("div", "workspace-actions");
-    const nextBtn = el("button", "btn btn-primary", "Continue →");
+    const nextBtn = el("button", "btn btn-primary btn-lg", "Look for ready-made materials →");
     nextBtn.type = "button";
     nextBtn.addEventListener("click", () => {
       state.declined = false;
@@ -1517,13 +1559,7 @@ export function mountLearningMap(root, {
       state.step = 2;
       render();
     });
-    const rephrase = el("button", "btn", "This is not my problem / describe it again");
-    rephrase.type = "button";
-    rephrase.addEventListener("click", () => {
-      state = null; flowContainer.replaceChildren(); if (privacyLine) privacyLine.hidden = true; persistInput(); inputEl?.focus?.();
-      inputEl?.scrollIntoView?.({ block: "center" });
-    });
-    actions.append(rephrase, nextBtn);
+    actions.append(nextBtn);
     if (["byok-ai", "free-ai"].includes(state.routingMode)) {
       const save = el("button", "btn", "Review and save this suggestion on this device");
       save.type = "button";
@@ -1543,37 +1579,28 @@ export function mountLearningMap(root, {
           } catch { detail.replaceChildren(el("p", "", "Privacy check failed. Nothing was saved.")); }
         });
         no.addEventListener("click", () => detail.remove?.());
-        detail.append(yes, no); save.disabled = true; card.append(detail);
+        detail.append(yes, no); save.disabled = true; step.append(detail);
       });
       actions.append(save);
     }
-    card.append(actions);
+    step.append(actions);
+    card.append(causes, step);
     return card;
   }
 
   function renderStep2() {
     const card = el("section", "workspace-card lm-step-card");
-    const exp = state.tree?.experiment;
     card.append(
-      el("p", "workspace-eyebrow", "Step 2 of 3 · Try this next lesson"),
-      el("h2", "", "Try this one small step next lesson"),
-      el("p", "lm-bottleneck-box", `Your problem: "${state.bottleneck}"`),
-    );
-    if (exp) {
-      const steps = el("ol", "lm-experiment-steps");
-      for (const s of exp.steps) steps.append(el("li", "", s));
-      card.append(el("h3", "", exp.title), steps,
-        el("h3", "", "How will you know it helped?"),
-        el("p", "", exp.noAiTransferCheck));
-    }
-    card.append(
+      el("p", "workspace-eyebrow", "Step 2 of 3 · Your OK comes first"),
       el("h2", "", "Want us to look in our materials library for a ready-made resource?"),
+      el("p", "lm-bottleneck-box", `Your problem: "${state.bottleneck}"`),
       el("p", "", "The librarian can find a resource you can use as-is, with its source and licence. Check the two columns first — nothing is checked until you say yes."),
     );
 
-    card.append(el("p", "small muted", "Open Stack is our open materials library."));
+    const address = el("details", "advanced-check");
     const urlLabel = el("label", "lm-field-label", "Materials library address (advanced)");
     const urlInput = el("input");
+    urlLabel.htmlFor = urlInput.id = "lm-library-address";
     urlInput.type = "text";
     urlInput.disabled = busy;
     urlInput.value = state.peerUrl;
@@ -1584,7 +1611,8 @@ export function mountLearningMap(root, {
     urlInput.addEventListener("input", () => {
       state.peerUrl = urlInput.value.trim();
     });
-    card.append(urlLabel, urlInput);
+    address.append(el("summary", "", "Materials library: Open Stack"),
+      el("p", "small muted", "Open Stack is our open materials library."), urlLabel, urlInput);
 
     let preview = null;
     let guardError = "";
@@ -1636,6 +1664,8 @@ export function mountLearningMap(root, {
       details.append(el("summary", "", "Technical details (you can skip this)"), el("pre", "peer-preview", preview.previewText));
       card.append(el("p", "decision-status", "Privacy check: passed. Your data has not been sent."), cols, details);
     }
+
+    card.append(address);
 
     if (state.declined) {
       const declinedBox = el("div", "notice");
@@ -1721,7 +1751,7 @@ export function mountLearningMap(root, {
 
     const againBtn = el("button", "btn", "Describe it again");
     againBtn.type = "button";
-    againBtn.addEventListener("click", () => { state = null; flowContainer.replaceChildren(); const hf = doc?.querySelector?.(".hero-form"); if (hf) hf.hidden = false; inputEl?.focus?.(); });
+    againBtn.addEventListener("click", describeAgain);
     actions.append(backBtn, againBtn, declineBtn, approveBtn);
     card.append(actions);
     return card;
@@ -1827,16 +1857,18 @@ export function mountLearningMap(root, {
 
     const againBtn3 = el("button", "btn", "Describe it again");
     againBtn3.type = "button";
-    againBtn3.addEventListener("click", () => { state = null; flowContainer.replaceChildren(); const hf = doc?.querySelector?.(".hero-form"); if (hf) hf.hidden = false; inputEl?.focus?.(); });
+    againBtn3.addEventListener("click", describeAgain);
     actions.append(mdBtn, jsonBtn, editBtn, againBtn3);
     section.append(actions);
     return section;
   }
 
-  function render() {
-    persistInput();
-    const heroForm = doc?.querySelector?.(".hero-form");
-    if (heroForm) heroForm.hidden = Boolean(state && (state.step >= 2 || experimentOpen));
+  function render({ save = true } = {}) {
+    if (save) persistInput();
+    setHeroHidden(Boolean(state && (state.step >= 2 || experimentOpen)));
+    const screen = state ? (experimentOpen ? "experiment" : state.step) : null;
+    const moved = shownScreen !== null && screen !== null && screen !== shownScreen;
+    shownScreen = screen;
     if (privacyLine) {
       privacyLine.hidden = true;
       if (state?.step === 1 && !externalSent) {
@@ -1859,21 +1891,22 @@ export function mountLearningMap(root, {
       const summaryBar = el("p", "lm-bottleneck-box", `Your problem: "${state.bottleneck}"`);
       const again = el("button", "btn", "Describe it again");
       again.type = "button";
-      again.addEventListener("click", () => { experimentOpen = false; state = null; if (heroForm) heroForm.hidden = false; flowContainer.replaceChildren(); inputEl?.focus?.(); });
+      again.addEventListener("click", describeAgain);
       flowContainer.append(summaryBar, again, view.section);
       view.heading.focus?.();
       return;
     }
-    flowContainer.append(renderStepBar());
+    if (state.step > 1) flowContainer.append(renderStepBar());
     if (state.step === 1) flowContainer.append(renderStep1());
     else if (state.step === 2) flowContainer.append(renderStep2());
     else if (state.step === 3 && state.result) flowContainer.append(renderStep3());
+    if (moved) flowContainer.scrollIntoView?.({ block: "start" });
   }
 
   if (ctaBtn) {
     ctaBtn.addEventListener("click", (event) => {
       event?.preventDefault?.();
-      startFlow(inputEl?.value || "", null);
+      startFlow(readSentence(), null);
     });
   }
 
@@ -1881,15 +1914,12 @@ export function mountLearningMap(root, {
     chip.addEventListener("click", () => {
       const presetId = chip.dataset?.presetId || chip.getAttribute?.("data-preset-id");
       const preset = PRESETS[presetId];
-      if (inputEl && preset) {
-        inputEl.value = tr(preset.bottleneck);
-      }
-      startFlow(preset ? tr(preset.bottleneck) : "", presetId);
+      startFlow(preset ? tr(preset.chipLabel) : "", presetId);
     });
   }
 
   if (restored?.input && inputEl) {
-    inputEl.value = restored.input;
+    showSentence(restored.input);
     if (Object.hasOwn(TREES, restored.presetId)) {
       state = createLearningMapState(restored.input, restored.routingMode === "keyword-routed" ? null : restored.presetId);
       if (state.hypotheses.some(h => h.id === restored.selectedHypothesisId)) state.selectedHypothesisId = restored.selectedHypothesisId;
@@ -1897,6 +1927,14 @@ export function mountLearningMap(root, {
       state.initialNote = restored.note || "";
       render();
     }
+  } else if (Object.hasOwn(PRESETS, inputEl?.dataset?.examplePreset || "")) {
+    // First visit: open on a worked example so the answer is visible before typing.
+    const example = PRESETS[inputEl.dataset.examplePreset];
+    showSentence(tr(example.chipLabel));
+    state = createLearningMapState(tr(example.chipLabel), example.id);
+    state.editedHypothesisText = tr(state.editedHypothesisText);
+    render({ save: false });
+    inputEl.addEventListener("focus", () => inputEl.select?.(), { once: true });
   }
 
   return {
