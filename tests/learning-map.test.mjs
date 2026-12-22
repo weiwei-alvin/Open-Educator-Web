@@ -146,12 +146,12 @@ test("decline triggers zero network fetches and shows explicit declined state", 
   assert.equal(app.getState().step, 1);
   assert.match(collectText(root), new RegExp(AGENCY_NOTICE));
 
-  const nextBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("Look for ready-made materials →"));
+  const nextBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("Find ready-made materials"));
   nextBtn.dispatch("click");
   assert.equal(app.getState().step, 2);
   assert.equal(globalThis.document.querySelector(".hero-form").hidden, true, "input block folds away after step 1");
 
-  const declineBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("No, I'll look myself"));
+  const declineBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("No, thanks"));
   declineBtn.dispatch("click");
 
   assert.equal(calls.length, 0, "Decline must make zero network fetches");
@@ -187,8 +187,8 @@ test("approve fetches peer manifest & public catalog, renders 3 cards, and expor
   });
 
   chip.dispatch("click");
-  root.querySelectorAll("button").find((b) => b.textContent.includes("Look for ready-made materials →")).dispatch("click");
-  const approveBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, look in the library"));
+  root.querySelectorAll("button").find((b) => b.textContent.includes("Find ready-made materials")).dispatch("click");
+  const approveBtn = root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, check the library"));
   approveBtn.dispatch("click");
 
   // Wait for async fetch completion
@@ -202,9 +202,11 @@ test("approve fetches peer manifest & public catalog, renders 3 cards, and expor
 
   const rendered = collectText(root);
   assert.match(rendered, /Card 1 · A ready-made resource/);
-  assert.match(rendered, /文法不是規則，是選擇/);
-  assert.match(rendered, /Source: Open Educator Web 原創教材/);
-  assert.match(rendered, /Licence: CC BY 4\.0/);
+  assert.match(rendered, /Grammar as a Choice/);
+  assert.match(rendered, /This material is written in Chinese/);
+  assert.match(rendered, /Source: Open Educator Web original/);
+  assert.doesNotMatch(rendered, /[\u4e00-\u9fff]/, "English results carry no Chinese text");
+  assert.match(rendered, /License: CC BY 4\.0/);
 
   assert.match(rendered, /Card 2 · From our materials library/);
 
@@ -248,8 +250,8 @@ test("fetch failure returns honest error state and preserves teacher draft", asy
   const root = new StubElement("div");
   const app = mountLearningMap(root, { doc: globalThis.document, fetchImpl, presetButtons: [] });
   app.startFlow("My pair work goes silent fast.", "speaking");
-  root.querySelectorAll("button").find((b) => b.textContent.includes("Look for ready-made materials →")).dispatch("click");
-  root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, look in the library")).dispatch("click");
+  root.querySelectorAll("button").find((b) => b.textContent.includes("Find ready-made materials")).dispatch("click");
+  root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, check the library")).dispatch("click");
   await new Promise((resolve) => setTimeout(resolve, 10));
 
   assert.equal(app.getState().step, 2, "stays on Step 2 when fetch fails");
@@ -359,8 +361,8 @@ test("third card opens the keyless experiment designer from a typed challenge an
     const edited = root.querySelectorAll("textarea")[0];
     edited.value = "Pairs need more time to rehearse";
     edited.dispatch("input");
-    click("Look for ready-made materials →");
-    click("Yes, look in the library");
+    click("Find ready-made materials");
+    click("Yes, check the library");
     await new Promise(resolve => setTimeout(resolve, 10));
     click("Open experiment designer");
     const fields = root.querySelectorAll("textarea");
@@ -395,7 +397,7 @@ test("consent card two columns list note separately and librarian returns materi
     const app = mountLearningMap(root, { doc: globalThis.document, fetchImpl, presetButtons: [], storage: { getItem: () => null } });
     app.startFlow("我的學生背不起來單字", "vocabulary");
     app.getState().initialNote = "每週小考一次";
-    root.querySelectorAll("button").find((b) => b.textContent.includes("Look for ready-made materials →")).dispatch("click");
+    root.querySelectorAll("button").find((b) => b.textContent.includes("Find ready-made materials")).dispatch("click");
     const text = collectText(root);
     assert.match(text, /What will be used to search the materials library/);
     assert.match(text, /matched against the public catalog in your browser — it is not sent out/);
@@ -404,11 +406,11 @@ test("consent card two columns list note separately and librarian returns materi
     assert.match(text, /Your note : 每週小考一次/);
     assert.match(text, /Your AI key/);
     assert.equal(calls.length, 0);
-    root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, look in the library")).dispatch("click");
+    root.querySelectorAll("button").find((b) => b.textContent.includes("Yes, check the library")).dispatch("click");
     await new Promise((resolve) => setTimeout(resolve, 10));
     assert.equal(app.getState().step, 3);
     assert.ok(app.getState().result.librarianMaterials.some((m) => m.url === "https://open-stack.pages.dev/materials/vocabulary-retrieval.md"));
-    assert.match(collectText(root), /背不起來的單字，怎麼記/);
+    assert.match(collectText(root), /Remembering Vocabulary/);
   } finally { delete globalThis.document; }
 });
 
@@ -425,17 +427,17 @@ test("fill-in-the-blank: the page opens on an example, chips fill their own word
     chip.dataset.presetId = "speaking";
     const app = mountLearningMap(root, { doc, textarea: input, submitBtn: submit, presetButtons: [chip],
       fetchImpl: () => assert.fail("no request before consent") });
-    assert.equal(input.value, "forget words the day after learning them");
-    assert.match(collectText(root), /Hide the word list/);
+    assert.equal(input.value, "forget new words by the next day");
+    assert.match(collectText(root), /Hide the word list\./);
 
     chip.dispatch("click");
     assert.equal(input.value, "stay quiet in group work");
     assert.equal(app.getState().bottleneck, "My students stay quiet in group work");
     const steps = new Set();
-    for (const { id, testMethod } of app.getState().hypotheses) {
+    for (const { id, nextStep } of app.getState().hypotheses) {
       root.querySelectorAll("input").find((el) => el.value === id).dispatch("change");
-      assert.ok(collectText(root).includes(testMethod), `the step follows the chosen cause: ${id}`);
-      steps.add(testMethod);
+      assert.ok(collectText(root).includes(nextStep), `the step follows the chosen cause: ${id}`);
+      steps.add(nextStep);
     }
     assert.equal(steps.size, 3);
 

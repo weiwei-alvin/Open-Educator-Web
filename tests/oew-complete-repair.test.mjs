@@ -45,7 +45,7 @@ test("literal user sentence selects independent vocabulary tree, never grammar o
   assert.doesNotMatch(collect(root), /24\/28|86%|32%/);
   const preview = buildConsentPreviewFromState(app.getState());
   assert.doesNotMatch(preview.previewText, /24\/28|86%|32%/);
-  click(root, "Look for ready-made materials →");
+  click(root, "Find ready-made materials");
   assert.match(collect(root), /Privacy check: passed. Your data has not been sent/);
   assert.match(collect(root), /Open Stack is our open materials library/);
   assert.equal(root.querySelectorAll("details").length, 2);

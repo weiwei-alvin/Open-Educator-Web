@@ -143,7 +143,7 @@ test("mount: unmatched input shows loading, then AI hypotheses and type picker",
     const text = collectText(root);
     assert.ok(text.includes(input.value), "step 1 quotes the typed bottleneck");
     assert.match(text, /Parents message daily/);
-    assert.match(text, /None of these fit\? Pick another type:/);
+    assert.match(text, /None of these\? Pick another topic/);
   } finally { delete globalThis.document; }
 });
 

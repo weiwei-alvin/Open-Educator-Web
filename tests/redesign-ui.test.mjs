@@ -9,7 +9,7 @@ test("Modern Academic shell: tokens, fonts, page nav, 60-second hero", async () 
   for (const needle of [
     "design/system/tokens.css", "site.css", "Source+Serif+4", "Noto+Serif+TC",
     "Source+Sans+3", "Noto+Sans+TC", "IBM+Plex+Mono",
-    "Stuck in class? Finish this sentence.",
+    "<span>Stuck in class?</span> <span>Finish this sentence.</span>",
     "Empowering every educator to become a better educator.",
     "Show me one small step",
     'id="menuBtn"', 'aria-controls="siteNav"', 'class="skip"',
@@ -61,12 +61,12 @@ test("hero: 60-second learning map prompt, CTA, 4 preset chips, and scroll paddi
   const page = await read("index.html");
   const hero = page.slice(page.indexOf('class="hero"'), page.indexOf('class="site-footer"'));
   for (const needle of [
-    "Stuck in class? Finish this sentence.",
-    "Leave with one small step for your next lesson. Then, only if you agree, we look for ready-made materials. Free, no sign-up.",
+    "<span>Stuck in class?</span> <span>Finish this sentence.</span>",
+    "Get one small step for your next lesson. If you agree, we’ll look for ready-made materials too. Free, no sign-up.",
     'data-sentence-start="My students"',
     "Show me one small step",
-    ">pass the grammar test, but can't use it in writing<",
-    ">forget words the day after learning them<",
+    ">pass grammar tests but slip up in writing<",
+    ">forget new words by the next day<",
     ">stay quiet in group work<",
     ">ignore my feedback<",
     'id="learning-map-app"',

@@ -35,19 +35,12 @@ const feedbackNeed = NEEDS.find((n) => n.id === "feedback-ignored") || {
   detail: "Learners check the grade and move on without revising.",
 };
 
-// The guided case's test methods compare measurements; the homepage needs one
-// thing a teacher can do next lesson for each cause, in the same order.
-const GRAMMAR_NEXT_STEPS = [
-  "Swap five minutes of multiple-choice for joining short sentences with the target grammar.",
-  "Give a minute to plan and two sentence frames students can drop, then let them write.",
-  "Leave time after writing to fix this one grammar point only.",
-];
 export const PRESETS = {
   grammar: {
     id: "grammar",
     needId: "grammar-not-transferring",
     shortTitle: "Grammar transfer to free writing",
-    chipLabel: "My students pass the grammar test, but can't use it in writing",
+    chipLabel: "My students pass grammar tests but slip up in writing",
     badge: "Free · no sign-up needed",
     sourceLabel:
       "These are common causes we wrote in advance — no AI was called. You decide which fits your class.",
@@ -62,9 +55,8 @@ export const PRESETS = {
       "32% accurate use of attempted target structures in 15-minute free writing.",
       "9/28 attempted the target structure more than once; most avoided it.",
     ],
-    hypotheses: GUIDED_DEMO.hypotheses.map((h, i) => ({
+    hypotheses: GUIDED_DEMO.hypotheses.map((h) => ({
       id: h.id,
-      nextStep: GRAMMAR_NEXT_STEPS[i],
       statement: h.statement,
       supportingEvidence: [...h.supportingEvidence],
       opposingEvidence: [...h.opposingEvidence],
@@ -87,17 +79,16 @@ export const PRESETS = {
         "Offer a removable two-sentence frame during a 10-minute free-writing task so learners plan content and form together.",
         "Collect one short exit paragraph and tally both attempt rate and accurate-use rate.",
       ],
-      quickCheck: "On a new topic without the frames, count how many times students try this grammar and how many are right.",
       noAiTransferCheck:
         "Compare baseline (24/28 = 86% multiple-choice vs. 32% free writing) against next-lesson attempt rate and accurate-use rate on a fresh prompt with the frame removed — no AI needed.",
     },
   },
   vocabulary: {
     id: "vocabulary", needId: "vocabulary", shortTitle: "Remembering and using vocabulary",
-    chipLabel: "My students forget words the day after learning them",
+    chipLabel: "My students forget new words by the next day",
     badge: "",
-    sourceLabel: "Example only — not your classroom data. Check these possible causes against your students.",
-    bottleneck: "My students forget words the day after learning them",
+    sourceLabel: "These are common causes we wrote in advance — no AI was called. You decide which fits your class.",
+    bottleneck: "My students forget new words by the next day",
     learnerContext: "Language lessons with vocabulary learning and practice.",
     teachingSetting: "group",
     aggregateEvidence: "No classroom measurements were supplied. Ask the teacher to add their own observations.",
@@ -115,7 +106,7 @@ export const PRESETS = {
     ],
     matchedModuleId: "micro-learner-context-cambridge-learning-and-learner", domainId: "d03-learning-sciences",
     keywords: [
-      "vocabulary", "vocab", "memorize", "memorise", "forget words", "word retention",
+      "vocabulary", "vocab", "memorize", "memorise", "forget words", "forget new words", "word retention",
       "\u55ae\u5b57", "\u8a5e\u5f59", "\u5b57\u5f59", "\u751f\u5b57", "\u80cc\u55ae\u5b57", "\u80cc\u4e0d\u8d77\u4f86", "\u80cc\u8aa6", "\u8a18\u4e0d\u4f4f", "\u5fd8\u8a18\u55ae\u5b57", "\u55ae\u5b57\u91cf",
       "\u55ae\u8a5e", "\u55ae\u5b57\u8a18\u61b6", "\u55ae\u5b57\u80cc\u4e0d\u8d77\u4f86", "\u80cc\u55ae\u8a5e", "\u55ae\u5b57\u80cc\u4e0d\u719f", "spelling", "recall words",
     ],
@@ -308,6 +299,67 @@ export const PRESETS = {
     },
   },
 };
+
+// Plain wording for the homepage: each common cause, the one thing to try for
+// it, and one way to see if it helped. Causes follow the order above.
+const PLAIN_WORDING = {
+  grammar: {
+    causes: [
+      "They know the rule but can't recall it while writing.",
+      "Writing gives them no cues, so they avoid the grammar.",
+      "They practice choosing answers, not writing and revising.",
+    ],
+    steps: [
+      "Swap five minutes of multiple choice for combining sentences with this grammar.",
+      "Before writing, give one minute to plan and two optional sentence frames.",
+      "After writing, leave time to fix just this one grammar point.",
+    ],
+    check: "On a new topic, count how often students try this grammar and how often they get it right.",
+  },
+  vocabulary: {
+    causes: [
+      "They reread the list but rarely recall words from memory.",
+      "They study words once and don't come back to them.",
+      "They memorize translations, not words in real sentences.",
+    ],
+    steps: [
+      "Hide the word list. Ask students to recall five words first.",
+      "Quiz the same five words tomorrow, then again in a week.",
+      "Ask each student to write five new sentences about their own life.",
+    ],
+    check: "Count how many words they recall now, then again in a week. Use your own class's numbers.",
+  },
+  speaking: {
+    causes: [
+      "They can finish the task without saying anything.",
+      "They have to speak before they've had time to think.",
+      "They're afraid of being corrected in front of everyone.",
+    ],
+    steps: [
+      "Make one student the speaker and one the summarizer. Swap after two minutes.",
+      "Give 30 quiet seconds for notes and two optional sentence starters.",
+      "Let pairs rehearse one line together before you call on anyone.",
+    ],
+    check: "Count the pairs who keep talking for two minutes without your help.",
+  },
+  feedback: {
+    causes: [
+      "The work is already graded, so there's no time to use the comments.",
+      "There are too many corrections, so they don't know where to start.",
+      "They see the grade and stop reading.",
+    ],
+    steps: [
+      "Set aside eight minutes in class to rewrite two sentences before you grade.",
+      "Mark one thing to fix, and say how to fix it.",
+      "Return comments first. Share grades after students revise.",
+    ],
+    check: "Count how many students fix it correctly, then check the next draft for the same mistake.",
+  },
+};
+for (const [id, { causes, steps, check }] of Object.entries(PLAIN_WORDING)) {
+  PRESETS[id].hypotheses.forEach((hyp, i) => Object.assign(hyp, { statement: causes[i], nextStep: steps[i] }));
+  PRESETS[id].experiment.quickCheck = check;
+}
 
 
 // Additional prewritten diagnosis trees. Keyword routing (Chinese + English)
@@ -964,6 +1016,7 @@ export async function fetchPeerLearningMap({
       coreConcept: coreConcept ? {
         id: coreConcept.id,
         title: coreConcept.title,
+        titleEn: coreConcept.titleEn || "",
         domainId: coreConcept.domainId,
         competencyIds: coreConcept.competencyIds || [],
         estimatedMinutes: coreConcept.estimatedMinutes,
@@ -1006,7 +1059,7 @@ export function formatLearningMapMarkdown(result) {
     ] : ["No matching material in our library yet — we would rather say so than hand you something off-topic."]),
     "",
     ...(result.librarianMaterials?.length ? ["## From our materials library (Open Stack)",
-      ...result.librarianMaterials.map((m) => `- [${m.title}](${m.url}) — Source: ${m.source}; Licence: ${m.licence}`), ""] : []),
+      ...result.librarianMaterials.map((m) => `- [${m.title}](${m.url}) — Source: ${m.source}; License: ${m.licence}`), ""] : []),
     "## 2. Another way to look at it",
     `- Mode: ${alternativeViewpoint.modeBadge}`,
     `- Viewpoint: ${alternativeViewpoint.alternativeViewpoint}`,
@@ -1456,9 +1509,9 @@ export function mountLearningMap(root, {
   function renderStepBar() {
     const bar = el("ol", "workspace-steps");
     const labels = [
-      "1. Your next small step",
+      "1. Your next step",
       "2. Your OK",
-      "3. Materials from the library",
+      "3. What we found",
     ];
     labels.forEach((label, idx) => {
       const li = el("li", state.step === idx + 1 ? "is-current" : "", label);
@@ -1470,7 +1523,7 @@ export function mountLearningMap(root, {
   function renderStep1() {
     const card = el("section", "lm-step-card lm-first-step");
     const causes = el("div", "lm-causes");
-    causes.append(el("h2", "", "Which one sounds most like your class?"));
+    causes.append(el("h2", "", "Which sounds like your class?"));
 
     const hypList = el("div", "lm-hypothesis-list");
     for (const hyp of state.hypotheses) {
@@ -1532,7 +1585,7 @@ export function mountLearningMap(root, {
     }
     picker.append(el("summary", "", state.routingMode === "generic-fallback"
       ? "Pick the closest type yourself:"
-      : "None of these fit? Pick another type:"), row);
+      : "None of these? Pick another topic"), row);
     causes.append(own, picker);
 
     const step = el("div", "lm-next-step");
@@ -1540,9 +1593,9 @@ export function mountLearningMap(root, {
     const exp = state.tree?.experiment;
     const mainStep = el("p", "lm-main-step");
     mainStep.append(el("span", "", chosen?.nextStep || chosen?.testMethod || exp?.steps?.[0] || ""));
-    step.append(el("h2", "", "Try this one small step next lesson"), mainStep);
+    step.append(el("h2", "", "Try this next lesson"), mainStep);
     if (exp) {
-      step.append(el("h3", "", "How will you know it helped?"), el("p", "", exp.quickCheck || exp.noAiTransferCheck));
+      step.append(el("h3", "", "How to tell if it helped"), el("p", "", exp.quickCheck || exp.noAiTransferCheck));
       const full = el("details", "lm-more");
       const steps = el("ol", "lm-experiment-steps");
       for (const s of exp.steps) steps.append(el("li", "", s));
@@ -1551,7 +1604,7 @@ export function mountLearningMap(root, {
     }
 
     const actions = el("div", "workspace-actions");
-    const nextBtn = el("button", "btn btn-primary btn-lg", "Look for ready-made materials →");
+    const nextBtn = el("button", "btn btn-primary btn-lg", "Find ready-made materials");
     nextBtn.type = "button";
     nextBtn.addEventListener("click", () => {
       state.declined = false;
@@ -1591,10 +1644,9 @@ export function mountLearningMap(root, {
   function renderStep2() {
     const card = el("section", "workspace-card lm-step-card");
     card.append(
-      el("p", "workspace-eyebrow", "Step 2 of 3 · Your OK comes first"),
-      el("h2", "", "Want us to look in our materials library for a ready-made resource?"),
+      el("h2", "", "May we check our library for you?"),
       el("p", "lm-bottleneck-box", `Your problem: "${state.bottleneck}"`),
-      el("p", "", "The librarian can find a resource you can use as-is, with its source and licence. Check the two columns first — nothing is checked until you say yes."),
+      el("p", "", "We’ll look for something you can use as is, with its source and license. Nothing runs until you say yes."),
     );
 
     const address = el("details", "advanced-check");
@@ -1694,7 +1746,7 @@ export function mountLearningMap(root, {
       render();
     });
 
-    const declineBtn = el("button", "btn", "No, I'll look myself");
+    const declineBtn = el("button", "btn", "No, thanks");
     declineBtn.type = "button";
     declineBtn.disabled = busy;
     declineBtn.addEventListener("click", () => {
@@ -1703,7 +1755,7 @@ export function mountLearningMap(root, {
       render();
     });
 
-    const approveBtn = el("button", "btn btn-primary", busy ? "Looking in the library…" : "Yes, look in the library");
+    const approveBtn = el("button", "btn btn-primary", busy ? "Looking in the library…" : "Yes, check the library");
     approveBtn.type = "button";
     approveBtn.disabled = busy || Boolean(guardError);
     approveBtn.addEventListener("click", async () => {
@@ -1752,7 +1804,7 @@ export function mountLearningMap(root, {
     const againBtn = el("button", "btn", "Describe it again");
     againBtn.type = "button";
     againBtn.addEventListener("click", describeAgain);
-    actions.append(backBtn, againBtn, declineBtn, approveBtn);
+    actions.append(approveBtn, declineBtn, backBtn, againBtn);
     card.append(actions);
     return card;
   }
@@ -1762,27 +1814,32 @@ export function mountLearningMap(root, {
     const { coreConcept, alternativeViewpoint, experiment } = result.cards;
     const section = el("section", "workspace-card lm-step-card");
     section.append(
-      el("p", "workspace-eyebrow", "Step 3 of 3 · Materials from the library"),
       el("h2", "", "What the librarian found"),
       el("p", "small muted", AGENCY_NOTICE),
       el("p", "lm-bottleneck-box", `Your problem: "${result.bottleneck}"`),
       ...(result.routingLabel ? [el("p", "lm-routing-label", result.routingLabel)] : []),
-      ...(Object.hasOwn(PRESETS, result.presetId) ? [el("p", "small muted", "Example only — not your classroom data.")] : []),
     );
-    const quoteLine = () => el("p", "small muted", `Your problem: "${String(result.bottleneck).slice(0, 160)}"`);
+    // Library titles and sources are Chinese; English readers get the English
+    // title plus a note that the material itself is not in English yet.
+    const inEnglish = lang !== "zh-Hant";
+    const isChinese = (item) => /[\u4e00-\u9fff]/.test(item.title);
+    const materialTitle = (item) => (inEnglish && item.titleEn) || item.title;
+    const sourceName = (name) => inEnglish ? name.replace(/\s*\u539f\u5275\u6559\u6750/, " original") : name;
+    const languageNote = (item) => inEnglish && isChinese(item) ? [el("p", "small muted", "This material is written in Chinese.")] : [];
 
     const grid = el("div", "grid-3 lm-cards-grid");
 
     // Card 1: ready-made resource (honest when none matches)
     const card1 = el("article", "panel lm-result-card");
-    card1.append(el("p", "workspace-eyebrow", "Card 1 · A ready-made resource"), quoteLine());
+    card1.append(el("p", "workspace-eyebrow", "Card 1 · A ready-made resource"));
     if (coreConcept) {
       const openLink = el("a", "btn", "Open this resource");
       openLink.href = coreConcept.source?.url || `academy.html#course=${coreConcept.id}`;
       if (/^https?:/.test(openLink.href)) { openLink.target = "_blank"; openLink.rel = "noopener"; }
       card1.append(
-        el("h3", "", coreConcept.title),
-        el("p", "small", `Source: ${coreConcept.source?.publisher || "Open Educator Web"}`),
+        el("h3", "", materialTitle(coreConcept)),
+        ...languageNote(coreConcept),
+        el("p", "small", `Source: ${sourceName(coreConcept.source?.publisher || "Open Educator Web")}`),
         el("p", "small", `License: ${coreConcept.license?.name || coreConcept.license?.status || "Approved"}`),
         ...(coreConcept.estimatedMinutes ? [el("p", "small", `Estimated Time: ${coreConcept.estimatedMinutes} min`)] : []),
         openLink,
@@ -1796,13 +1853,12 @@ export function mountLearningMap(root, {
     card2.append(
       el("p", "workspace-eyebrow", "Card 2 · From our materials library"),
       el("p", "small muted", "Open Stack is our open materials library."),
-      quoteLine(),
     );
     if ((result.librarianMaterials || []).length) {
       for (const m of result.librarianMaterials) {
-        const link = el("a", "btn", m.title);
+        const link = el("a", "lm-material-link", materialTitle(m));
         link.href = m.url; link.target = "_blank"; link.rel = "noopener";
-        card2.append(link, el("p", "small muted", `Source: ${m.source} · Licence: ${m.licence}`));
+        card2.append(link, el("p", "small muted", `Source: ${sourceName(m.source)} · License: ${m.licence}`));
       }
     } else {
       card2.append(el("p", "", "We looked, and there is no matching material yet. Nothing was made up to fill this card."));
@@ -1816,7 +1872,6 @@ export function mountLearningMap(root, {
     }
     card3.append(
       el("p", "workspace-eyebrow", "Card 3 · Try this next lesson"),
-      quoteLine(),
       el("h3", "", experiment.title),
       stepList,
       el("p", "lm-transfer-check", `No-AI Transfer Check: ${experiment.noAiTransferCheck}`),

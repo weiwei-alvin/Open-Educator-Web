@@ -48,6 +48,9 @@ fail body text and are restricted accordingly.
 
 ## Typography
 
+English is the reference language for layout: size columns, labels and
+line breaks for English first, then check Traditional Chinese.
+
 - Display/headings: **Source Serif 4**, **Noto Serif TC** fallback for 繁中.
 - UI/body: **Source Sans 3**, **Noto Sans TC** fallback.
 - Data/code/IDs only: **IBM Plex Mono**. Mono is never a decorative label
