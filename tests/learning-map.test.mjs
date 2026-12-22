@@ -449,3 +449,37 @@ test("fill-in-the-blank: the page opens on an example, chips fill their own word
     assert.equal(input.value, "forget vocabulary by Friday");
   } finally { delete globalThis.document; }
 });
+
+test("English readers open the English edition of a library book when Open Stack has one", async () => {
+  const peerManifest = await readJson("peer/agent-manifest.json");
+  const book = { id: "vocabulary-retrieval", title: "背不起來的單字，怎麼記", titleEn: "Remembering Vocabulary", keywords: "單字 記憶 vocabulary", objective: "Recall words.", source: "Open Educator Web 原創教材", licence: "CC BY 4.0", tier: "Community", url: "materials/vocabulary-retrieval.md" };
+  const english = { ...book, urlEn: "materials/en/vocabulary-retrieval.md", sourceEn: "Open Educator Web original" };
+  for (const [entry, address, noted] of [
+    [english, "https://open-stack.pages.dev/?book=vocabulary-retrieval&lang=en", false],
+    [book, "https://open-stack.pages.dev/materials/vocabulary-retrieval.md", true],
+  ]) {
+    const peerCatalog = { schemaVersion: "open-stack-catalog.v1", entries: [entry] };
+    const { fetchImpl } = makeFakeFetch({ peerManifest, peerCatalog });
+    const doc = StubDocument.homepage();
+    globalThis.document = doc;
+    try {
+      const root = new StubElement("div");
+      const chip = new StubElement("button");
+      chip.dataset.presetId = "vocabulary";
+      const app = mountLearningMap(root, { doc, fetchImpl, storage: { getItem: () => null }, download: () => {}, presetButtons: [chip] });
+      const click = (label) => root.querySelectorAll("button").find((b) => b.textContent.includes(label)).dispatch("click");
+      chip.dispatch("click");
+      click("Find ready-made materials");
+      click("Yes, check the library");
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      assert.equal(app.getState().step, 3);
+      const links = root.querySelectorAll("a").filter((a) => String(a.href).startsWith("https://open-stack.pages.dev/"));
+      assert.equal(links.length, 2);
+      assert.ok(links.every((a) => a.href === address));
+      assert.equal(root.querySelectorAll("p").some((p) => p.textContent === "This material is written in Chinese."), noted);
+      assert.ok(formatLearningMapMarkdown(app.getState().result).includes(address));
+    } finally {
+      delete globalThis.document;
+    }
+  }
+});

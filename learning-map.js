@@ -978,18 +978,21 @@ export async function fetchPeerLearningMap({
   let librarianMaterials = [];
   if (isOpenStack || catalog?.schemaVersion === "open-stack-catalog.v1") {
     librarianMaterials = searchOpenStackMaterials(catalog, preview.payload.summary, preset.id);
+    // Open Stack's reader opens the English edition of a book from this address.
+    const englishEdition = (m) => m.urlEn
+      ? { urlEn: `${base}/?book=${encodeURIComponent(m.id)}&lang=en`, sourceEn: m.sourceEn || "" } : {};
     const top = librarianMaterials[0] || null;
     coreConcept = top ? {
       id: top.id, title: top.title, titleEn: top.titleEn || "", domainId: preset.domainId,
       competencyIds: [], estimatedMinutes: null, status: top.tier || "Community",
       source: { publisher: top.source || "Open Stack", url: `${base}/${top.url}` },
       license: { name: top.licence || top.license || "CC BY 4.0" },
-      objective: top.objective || "", url: `${base}/${top.url}`,
+      objective: top.objective || "", url: `${base}/${top.url}`, ...englishEdition(top),
     } : null;
     librarianMaterials = librarianMaterials.slice(0, 3).map((m) => ({
       id: m.id, title: m.title, titleEn: m.titleEn || "", objective: m.objective || "",
       source: m.source || "Open Stack", licence: m.licence || m.license || "CC BY 4.0",
-      tier: m.tier || "Community", url: `${base}/${m.url}`,
+      tier: m.tier || "Community", url: `${base}/${m.url}`, ...englishEdition(m),
     }));
   }
   if (!coreConcept && !(isOpenStack || catalog?.schemaVersion === "open-stack-catalog.v1")) {
@@ -1017,6 +1020,7 @@ export async function fetchPeerLearningMap({
         id: coreConcept.id,
         title: coreConcept.title,
         titleEn: coreConcept.titleEn || "",
+        ...(coreConcept.urlEn ? { urlEn: coreConcept.urlEn, sourceEn: coreConcept.sourceEn } : {}),
         domainId: coreConcept.domainId,
         competencyIds: coreConcept.competencyIds || [],
         estimatedMinutes: coreConcept.estimatedMinutes,
@@ -1037,6 +1041,11 @@ export async function fetchPeerLearningMap({
 
 export function formatLearningMapMarkdown(result) {
   const { coreConcept, alternativeViewpoint, experiment } = result.cards;
+  // English readers get the English edition's title, source and address when there is one.
+  const edition = (item, own) => getLang() !== "zh-Hant" && item.urlEn
+    ? { title: item.titleEn || item.title, source: item.sourceEn || own.source, url: item.urlEn } : { title: item.title, ...own };
+  const core = coreConcept && edition(coreConcept,
+    { source: coreConcept.source?.publisher || "Open Educator Web", url: coreConcept.source?.url || "" });
   const lines = [
     "# Open Educator Web — Your next steps",
     "",
@@ -1053,13 +1062,16 @@ export function formatLearningMapMarkdown(result) {
     "",
     "## 1. A ready-made resource",
     ...(coreConcept ? [
-      `- Title: ${coreConcept.title}`,
-      `- Source: ${coreConcept.source?.publisher || "Open Educator Web"} (${coreConcept.source?.url || ""})`,
+      `- Title: ${core.title}`,
+      `- Source: ${core.source} (${core.url})`,
       `- License: ${coreConcept.license?.name || coreConcept.license?.status || "Approved"}`,
     ] : ["No matching material in our library yet — we would rather say so than hand you something off-topic."]),
     "",
     ...(result.librarianMaterials?.length ? ["## From our materials library (Open Stack)",
-      ...result.librarianMaterials.map((m) => `- [${m.title}](${m.url}) — Source: ${m.source}; License: ${m.licence}`), ""] : []),
+      ...result.librarianMaterials.map((m) => {
+        const shown = edition(m, { source: m.source, url: m.url });
+        return `- [${shown.title}](${shown.url}) — Source: ${shown.source}; License: ${m.licence}`;
+      }), ""] : []),
     "## 2. Another way to look at it",
     `- Mode: ${alternativeViewpoint.modeBadge}`,
     `- Viewpoint: ${alternativeViewpoint.alternativeViewpoint}`,
@@ -1820,12 +1832,13 @@ export function mountLearningMap(root, {
       ...(result.routingLabel ? [el("p", "lm-routing-label", result.routingLabel)] : []),
     );
     // Library titles and sources are Chinese; English readers get the English
-    // title plus a note that the material itself is not in English yet.
+    // title and edition, or a note when a book has no English edition yet.
     const inEnglish = lang !== "zh-Hant";
     const isChinese = (item) => /[\u4e00-\u9fff]/.test(item.title);
     const materialTitle = (item) => (inEnglish && item.titleEn) || item.title;
-    const sourceName = (name) => inEnglish ? name.replace(/\s*\u539f\u5275\u6559\u6750/, " original") : name;
-    const languageNote = (item) => inEnglish && isChinese(item) ? [el("p", "small muted", "This material is written in Chinese.")] : [];
+    const materialUrl = (item, url) => (inEnglish && item.urlEn) || url;
+    const sourceName = (name, item) => inEnglish ? item.sourceEn || name.replace(/\s*\u539f\u5275\u6559\u6750/, " original") : name;
+    const languageNote = (item) => inEnglish && !item.urlEn && isChinese(item) ? [el("p", "small muted", "This material is written in Chinese.")] : [];
 
     const grid = el("div", "grid-3 lm-cards-grid");
 
@@ -1834,12 +1847,12 @@ export function mountLearningMap(root, {
     card1.append(el("p", "workspace-eyebrow", "Card 1 · A ready-made resource"));
     if (coreConcept) {
       const openLink = el("a", "btn", "Open this resource");
-      openLink.href = coreConcept.source?.url || `academy.html#course=${coreConcept.id}`;
+      openLink.href = materialUrl(coreConcept, coreConcept.source?.url) || `academy.html#course=${coreConcept.id}`;
       if (/^https?:/.test(openLink.href)) { openLink.target = "_blank"; openLink.rel = "noopener"; }
       card1.append(
         el("h3", "", materialTitle(coreConcept)),
         ...languageNote(coreConcept),
-        el("p", "small", `Source: ${sourceName(coreConcept.source?.publisher || "Open Educator Web")}`),
+        el("p", "small", `Source: ${sourceName(coreConcept.source?.publisher || "Open Educator Web", coreConcept)}`),
         el("p", "small", `License: ${coreConcept.license?.name || coreConcept.license?.status || "Approved"}`),
         ...(coreConcept.estimatedMinutes ? [el("p", "small", `Estimated Time: ${coreConcept.estimatedMinutes} min`)] : []),
         openLink,
@@ -1857,8 +1870,8 @@ export function mountLearningMap(root, {
     if ((result.librarianMaterials || []).length) {
       for (const m of result.librarianMaterials) {
         const link = el("a", "lm-material-link", materialTitle(m));
-        link.href = m.url; link.target = "_blank"; link.rel = "noopener";
-        card2.append(link, el("p", "small muted", `Source: ${sourceName(m.source)} · License: ${m.licence}`));
+        link.href = materialUrl(m, m.url); link.target = "_blank"; link.rel = "noopener";
+        card2.append(link, el("p", "small muted", `Source: ${sourceName(m.source, m)} · License: ${m.licence}`));
       }
     } else {
       card2.append(el("p", "", "We looked, and there is no matching material yet. Nothing was made up to fill this card."));
