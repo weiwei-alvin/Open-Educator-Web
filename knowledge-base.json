@@ -1,0 +1,1632 @@
+{
+ "id": "oew-knowledge-base-teacher-layer",
+ "version": "0.1.0",
+ "note": "Teacher-facing plain-language layer over knowledge-graph.json. Drafted 2026-12-24 by Claude for the /knowledge page; not yet reviewed by an expert or tried by teachers.",
+ "status": "draft-not-expert-reviewed",
+ "teacherReports": 0,
+ "licensing": "Original Open Educator Web wording (proposed CC BY 4.0), same as knowledge-graph.json.",
+ "startHere": [
+  "KN-RETRIEVAL-PRACTICE",
+  "KN-DECLARATIVE-PROCEDURAL",
+  "KN-PARTICIPATION-STRUCTURES",
+  "KN-ACTIONABLE-FEEDBACK",
+  "KN-SCAFFOLDING",
+  "KN-LEARNER-MOTIVATION"
+ ],
+ "entries": [
+  {
+   "id": "KN-EDUCATION-PURPOSE",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "你希望學生學完以後變成什麼樣的人，這個答案會決定你教什麼、怎麼教。",
+    "example": "同一課閱讀，有的老師要學生考到分數，有的要學生敢自己讀英文新聞，兩人設計的活動就完全不同。",
+    "tryNext": "挑下一堂課的一個活動，寫一句「這個活動是為了讓學生能……」，寫不出來就考慮換掉或縮短。",
+    "says": [
+     "不知道為什麼要教這個",
+     "教學方向",
+     "教這個有什麼用"
+    ]
+   },
+   "en": {
+    "plain": "What you want students to become shapes what you teach and how.",
+    "example": "Two teachers use the same reading unit. One aims at the test score, the other wants students who'll pick up an English news story on their own — and they end up running very different lessons.",
+    "tryNext": "Pick one activity in your next lesson and finish the sentence \"This is here so students can…\". If you can't, cut it or shorten it.",
+    "says": [
+     "why am I teaching this",
+     "what's the point of this lesson",
+     "teaching goals"
+    ]
+   }
+  },
+  {
+   "id": "KN-EDUCATIONAL-EQUITY",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "給每個學生真的跟得上、真的能進步的機會，不是每個人拿一樣的東西就算公平。",
+    "example": "全班同一份閱讀，有兩個學生字彙量差很多，給他們一張重點字表，他們才能跟大家一起討論。",
+    "tryNext": "找出最常跟不上的一兩位學生，下一堂課事先給他們一個小支援，例如字表或句型框，看他們能不能加入討論。",
+    "says": [
+     "有學生一直跟不上",
+     "程度差很多",
+     "不公平"
+    ]
+   },
+   "en": {
+    "plain": "Fairness means every student gets a real chance to take part and improve — not that everyone gets exactly the same thing.",
+    "example": "Two students in a class reading are far behind on vocabulary. A short word list lets them join the same discussion as everyone else.",
+    "tryNext": "Pick the one or two students who fall behind most often and give them one small support before the activity starts, like a word list or a sentence frame. Watch whether they join in.",
+    "says": [
+     "some students always fall behind",
+     "huge gap in levels",
+     "is this fair"
+    ]
+   }
+  },
+  {
+   "id": "KN-TEACHER-AGENCY",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "你可以根據自己對班級的了解做決定，包括不採用別人（或 AI）給的建議。",
+    "example": "教材建議每課都要小組討論，但你知道這班剛重新分班還不熟，就先改成兩人一組。",
+    "tryNext": "下一堂課照常備課，但刻意改掉一個你覺得不適合這班的步驟，課後記一句改了什麼、結果如何。",
+    "says": [
+     "只能照課本教",
+     "被規定綁住",
+     "AI 建議不適合我的班"
+    ]
+   },
+   "en": {
+    "plain": "You get to decide based on what you know about your class — including saying no to advice from others, or from AI.",
+    "example": "The textbook wants group discussion every unit. You know this class was just reshuffled and barely know each other, so you start with pairs instead.",
+    "tryNext": "Plan as usual, but deliberately change one step you think doesn't suit this class. Afterwards, note in one line what you changed and how it went.",
+    "says": [
+     "I have to follow the textbook",
+     "stuck with the rules",
+     "the suggestion doesn't fit my class"
+    ]
+   }
+  },
+  {
+   "id": "KN-LEARNER-MOTIVATION",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "學生願不願意開始、撐下去、失敗了再試一次，跟任務本身和課堂氣氛都有關。",
+    "example": "學生對課本對話沒興趣，改成讓他們用同樣句型介紹自己喜歡的遊戲，舉手的人變多了。",
+    "tryNext": "下一堂課讓學生在兩個題目裡選一個做，選項都練同一個句型，看參與的人數有沒有變。",
+    "says": [
+     "學生沒興趣",
+     "學生不喜歡英文",
+     "上課很無聊",
+     "學生不想學"
+    ]
+   },
+   "en": {
+    "plain": "Whether students start, keep going and try again after failing depends on the task and the room, not just on the student.",
+    "example": "Students shrug at the textbook dialogue. Let them use the same pattern to describe a game they like, and more hands go up.",
+    "tryNext": "Next lesson, let students pick one of two topics for the same activity, both practising the same pattern. See whether more of them take part.",
+    "says": [
+     "students aren't interested",
+     "they don't like English",
+     "class is boring",
+     "students don't want to learn"
+    ]
+   }
+  },
+  {
+   "id": "KN-SELF-EFFICACY",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "學生相信「我努力就做得到」的程度，會影響他願不願意嘗試。",
+    "example": "一直考不好的學生會說「我英文就是爛」，連題目都不看。先給他一題確定做得出來的，他才開始動筆。",
+    "tryNext": "下一堂課開頭放一題大多數學生都答得出來的小題，讓每個人先成功一次，再進到比較難的部分。",
+    "says": [
+     "學生覺得自己不行",
+     "我英文就是爛",
+     "學生直接放棄",
+     "不敢嘗試"
+    ]
+   },
+   "en": {
+    "plain": "How much a student believes \"I can do this if I try\" affects whether they try at all.",
+    "example": "A student who keeps failing says \"I'm just bad at English\" and won't read the question. Give them one item they can definitely do, and the pencil starts moving.",
+    "tryNext": "Open the next lesson with one small task almost everyone can get right, so every student succeeds once before the harder part.",
+    "says": [
+     "students think they can't",
+     "I'm bad at English",
+     "students give up straight away",
+     "afraid to try"
+    ]
+   }
+  },
+  {
+   "id": "KN-PSYCHOLOGICAL-SAFETY",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "學生敢問問題、敢講錯，不怕被笑或被罵，才會真的開口。",
+    "example": "學生講錯被同學笑之後，那一整週都不舉手了。老師先示範自己講錯並修正，氣氛慢慢回來。",
+    "tryNext": "下一堂課先讓學生跟旁邊的人講一次答案，再請願意的人分享，比較兩種方式有幾個人開口。",
+    "says": [
+     "學生不敢開口",
+     "怕講錯",
+     "被同學笑",
+     "學生不舉手"
+    ]
+   },
+   "en": {
+    "plain": "Students only really speak up when they can ask, or get it wrong, without being laughed at or told off.",
+    "example": "A student was laughed at for a mistake and didn't raise a hand for the rest of the week. The teacher started making — and fixing — mistakes out loud, and the room slowly warmed up again.",
+    "tryNext": "Next lesson, have students say their answer to a partner first, then invite volunteers to share. Count how many speak compared with asking the whole class directly.",
+    "says": [
+     "students are afraid to speak",
+     "scared of mistakes",
+     "classmates laugh",
+     "nobody raises their hand"
+    ]
+   }
+  },
+  {
+   "id": "KN-COGNITIVE-LOAD",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "一次要學生處理太多新東西，他們只能應付表面，記不住也學不會。",
+    "example": "一份學習單同時有新單字、新文法、新題型，學生只好亂猜。拆成三段一次一樣，正確率就上來了。",
+    "tryNext": "下一堂課把最難的那個活動拆成兩步：先只練新單字，再把單字放進句子裡。",
+    "says": [
+     "學生聽不懂",
+     "學生一下子就亂了",
+     "內容太多",
+     "學生跟不上進度"
+    ]
+   },
+   "en": {
+    "plain": "Pile too much new material on students at once and they can only skim the surface — nothing sticks.",
+    "example": "One worksheet mixes new words, a new grammar point and a new question type, so students guess. Split into three short parts, one new thing each, and accuracy goes up.",
+    "tryNext": "Split the hardest activity in your next lesson into two steps: practise only the new words first, then put them into sentences.",
+    "says": [
+     "students get lost",
+     "too much at once",
+     "they can't keep up",
+     "overwhelmed"
+    ]
+   }
+  },
+  {
+   "id": "KN-RETRIEVAL-PRACTICE",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "讓學生自己從腦中把學過的東西叫出來，比再讀一次更記得住。",
+    "example": "與其上課前帶全班再念一次單字，不如給三分鐘蓋住中文自己寫英文，寫不出來的再看答案。",
+    "tryNext": "下一堂課開頭用三分鐘小考上次的五個單字（不計分），隔一週再考一次同樣的字，看記得的人有沒有變多。",
+    "says": [
+     "學生背了就忘",
+     "單字隔天就忘",
+     "記憶提取",
+     "記不住",
+     "複習了還是忘",
+     "背單字"
+    ]
+   },
+   "en": {
+    "plain": "Getting students to pull something back out of memory helps it stick better than reading it again.",
+    "example": "Instead of chanting the word list once more, give three minutes to cover the Chinese and write the English. Check answers only after trying.",
+    "tryNext": "Start the next lesson with a three-minute, ungraded quiz on five words from last time. Repeat the same words a week later and see whether more students remember them.",
+    "says": [
+     "students forget words the next day",
+     "they can't remember vocabulary",
+     "memory recall",
+     "they forget everything",
+     "revision doesn't stick"
+    ]
+   }
+  },
+  {
+   "id": "KN-TRANSFER",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "學生能把學到的東西用在新的題目、新的文章或真實生活裡，才算真的學會。",
+    "example": "學生會做課本上的過去式練習題，但寫日記時還是全用現在式，這就是還沒遷移。",
+    "tryNext": "下一堂課練完一個句型後，給一個課本沒出現過的情境，請學生用同一個句型說或寫一句。",
+    "says": [
+     "考試會但不會用",
+     "換個題目就不會",
+     "學了用不出來"
+    ]
+   },
+   "en": {
+    "plain": "Students have really learned something when they can use it on a new task, a new text or in real life.",
+    "example": "Students ace the past-tense exercises in the book, then write their diary entirely in the present tense. The learning hasn't carried over yet.",
+    "tryNext": "After practising a pattern, give one situation the textbook never showed and ask students to use the same pattern for it.",
+    "says": [
+     "they pass the test but can't use it",
+     "new question and they're lost",
+     "can't apply it"
+    ]
+   }
+  },
+  {
+   "id": "KN-LEARNER-DIGNITY",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "上課和打分數都不該讓學生覺得被羞辱、被貼標籤或被拿來排名。",
+    "example": "把考卷分數由高到低念出來，低分的學生之後更不想來上課。改成私下發還並寫一句下一步。",
+    "tryNext": "下一次發考卷時不公布排名，每張只寫一個具體的下一步，觀察學生看考卷的反應。",
+    "says": [
+     "公布成績",
+     "學生被貼標籤",
+     "排名",
+     "學生覺得丟臉"
+    ]
+   },
+   "en": {
+    "plain": "Teaching and grading should never leave a student humiliated, labelled or ranked against others.",
+    "example": "Reading scores aloud from highest to lowest made the low scorers even less willing to come. Returning papers privately with one next step changed the mood.",
+    "tryNext": "Next time you hand back a test, skip the ranking and write one specific next step on each paper. Watch how students react.",
+    "says": [
+     "reading out marks",
+     "students get labelled",
+     "ranking the class",
+     "students feel embarrassed"
+    ]
+   }
+  },
+  {
+   "id": "KN-TEACHER-POWER",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "老師決定分數、誰能發言、誰拿到機會，這些權力要用得公開、可以被質疑。",
+    "example": "老師總是點同幾位學生回答，其他人慢慢覺得自己不重要。改用抽籤或輪流就公平很多。",
+    "tryNext": "下一堂課記下你點了哪些人回答，課後看看有沒有人整節沒被點到。",
+    "says": [
+     "評分公平嗎",
+     "都點同樣的學生",
+     "學生不服分數"
+    ]
+   },
+   "en": {
+    "plain": "Teachers decide marks, who speaks and who gets chances. That power should be used openly and be open to challenge.",
+    "example": "The same few students always get called on, and the rest gradually feel they don't count. Drawing names or taking turns feels much fairer.",
+    "tryNext": "Next lesson, jot down who you call on. Afterwards, check whether anyone went the whole lesson without being asked.",
+    "says": [
+     "is my grading fair",
+     "I always call the same students",
+     "students dispute their marks"
+    ]
+   }
+  },
+  {
+   "id": "KN-VALUES-IN-CURRICULUM",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "選什麼教、不教什麼、怎麼呈現，背後都有價值判斷，要說得出理由。",
+    "example": "課本例句全是「爸爸上班、媽媽煮飯」，老師換成多元的家庭例句，學生也比較有共鳴。",
+    "tryNext": "翻一下下一課的例句和圖片，挑一個你覺得只代表單一族群的，換成更貼近你學生生活的版本。",
+    "says": [
+     "課本內容有偏見",
+     "教材很過時",
+     "要不要教這個"
+    ]
+   },
+   "en": {
+    "plain": "What you teach, what you leave out and how you present it are all value choices — you should be able to say why.",
+    "example": "Every example in the book has dad going to work and mum cooking. Swapping in a range of families makes the examples land better with students.",
+    "tryNext": "Skim the examples and pictures in your next unit. Pick one that only shows one kind of person and swap in something closer to your students' lives.",
+    "says": [
+     "the textbook is biased",
+     "outdated materials",
+     "should I teach this"
+    ]
+   }
+  },
+  {
+   "id": "KN-FORM-MEANING-USE",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "教文法要同時教長什麼樣子、表達什麼意思、什麼時候用，缺一個學生就用不出來。",
+    "example": "學生背得出現在完成式公式，卻不知道什麼時候該用。給兩句對比「I lived here」和「I've lived here」，問差在哪，學生才懂。",
+    "tryNext": "下一堂課教文法時，先給兩句意思不同的例句請學生說差別，再講規則。",
+    "says": [
+     "文法考會但寫不出來",
+     "學生會公式但不會用",
+     "文法教不起來"
+    ]
+   },
+   "en": {
+    "plain": "Grammar has three parts — what it looks like, what it means and when people use it. Skip one and students can't use it.",
+    "example": "Students can recite the present perfect formula but don't know when to use it. Put \"I lived here\" next to \"I've lived here\" and ask what's different — that's when it clicks.",
+    "tryNext": "Next time you teach a grammar point, start with two sentences that mean different things and ask students what the difference is. Give the rule after.",
+    "says": [
+     "they pass grammar tests but can't write it",
+     "they know the rule but can't use it",
+     "grammar won't stick"
+    ]
+   }
+  },
+  {
+   "id": "KN-PHONOLOGY-CONTRAST",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "先讓學生聽得出會改變意思的聲音差別，發音和聽力才教得起來。",
+    "example": "學生把 ship 念成 sheep，自己卻聽不出差別。先做「聽到哪個舉哪隻手」的遊戲，再練說。",
+    "tryNext": "下一堂課挑一組學生常混的音，念十個字請學生分辨是哪一個，先練聽再練說。",
+    "says": [
+     "發音不準",
+     "聽不出差別",
+     "學生念錯音",
+     "聽力很差"
+    ]
+   },
+   "en": {
+    "plain": "Students need to hear the sound differences that change meaning before pronunciation and listening can improve.",
+    "example": "Students say \"sheep\" for \"ship\" and can't hear the difference. A quick game — left hand for one sound, right hand for the other — comes before speaking practice.",
+    "tryNext": "Next lesson, pick one pair of sounds students mix up, read ten words aloud and have them signal which sound they hear. Listening first, speaking second.",
+    "says": [
+     "pronunciation is off",
+     "they can't hear the difference",
+     "mispronouncing words",
+     "poor listening"
+    ]
+   }
+  },
+  {
+   "id": "KN-DISCOURSE-STRUCTURE",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "句子怎麼串成段落和文章：用什麼連接詞、怎麼接話題、不同文體有什麼習慣寫法。",
+    "example": "學生作文每句文法都對，讀起來卻跳來跳去。教他們用 first、however、as a result 接句子，段落就順了。",
+    "tryNext": "下一堂課給一段打亂順序的短文，請學生排回正確順序並說出是哪些字幫他們判斷的。",
+    "says": [
+     "作文沒有條理",
+     "寫作很亂",
+     "段落不通順",
+     "閱讀抓不到重點"
+    ]
+   },
+   "en": {
+    "plain": "How sentences join up into paragraphs and texts: linking words, how a topic moves on, and how different kinds of writing are usually laid out.",
+    "example": "Every sentence in a student's essay is correct, but it jumps around. Teaching first, however and as a result makes the paragraph hang together.",
+    "tryNext": "Next lesson, give out a short text with the sentences shuffled. Students put it back in order and point to the words that helped them decide.",
+    "says": [
+     "essays are disorganised",
+     "writing is messy",
+     "paragraphs don't flow",
+     "can't find the main idea"
+    ]
+   }
+  },
+  {
+   "id": "KN-DECLARATIVE-PROCEDURAL",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "知道規則不等於用得出來；要從「知道」變成「會用」，學生需要真的拿來表達意思的練習。",
+    "example": "學生文法選擇題全對，但寫作文時還是錯。加一個「用這個文法寫一句關於自己的事」的練習，錯誤就慢慢變少。",
+    "tryNext": "下一堂課練完選擇題後，留五分鐘請學生用同一個文法寫兩句跟自己有關的句子。",
+    "says": [
+     "考試會但寫不出來",
+     "文法選擇題會但作文錯",
+     "知道但用不出來",
+     "學生會考試不會說"
+    ]
+   },
+   "en": {
+    "plain": "Knowing a rule isn't the same as using it. To get from one to the other, students need practice where they use it to say something real.",
+    "example": "Students get every grammar multiple-choice item right, then make the same mistake in their essays. Adding \"write one sentence about yourself with it\" slowly cuts the errors.",
+    "tryNext": "After the multiple-choice practice next lesson, keep five minutes for students to write two sentences about themselves using the same grammar.",
+    "says": [
+     "they pass the grammar test but can't use it in writing",
+     "they know it but can't say it",
+     "good at tests, bad at speaking"
+    ]
+   }
+  },
+  {
+   "id": "KN-COMPREHENSIBLE-INPUT",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "讓學生大量接觸比目前程度高一點、但靠圖片和情境猜得懂的英文。",
+    "example": "全英文上課學生聽不懂就放空；老師邊講邊指圖、放慢、重複關鍵字，學生就跟得上了。",
+    "tryNext": "下一堂課講一段兩分鐘的英文小故事，配三張圖並重複關鍵字，最後問三個簡單問題看大家懂多少。",
+    "says": [
+     "全英上課學生聽不懂",
+     "閱讀太難",
+     "聽力材料太難",
+     "學生聽不懂我在講什麼"
+    ]
+   },
+   "en": {
+    "plain": "Lots of English that's a little above students' level but that they can follow thanks to pictures and context.",
+    "example": "In an all-English lesson students tune out when they're lost. Pointing at pictures, slowing down and repeating key words keeps them with you.",
+    "tryNext": "Next lesson, tell a two-minute story in English with three pictures and repeated key words, then ask three easy questions to see how much landed.",
+    "says": [
+     "they don't understand all-English lessons",
+     "readings are too hard",
+     "listening is too hard",
+     "they can't follow me"
+    ]
+   }
+  },
+  {
+   "id": "KN-INTERLANGUAGE",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "學生的英文是一步步在長的系統，很多錯誤代表他正在學新規則，不是粗心。",
+    "example": "學生寫 goed、eated，其實是他已經學到「過去式加 ed」，只是還沒學到例外。",
+    "tryNext": "下一次改作業時，把同一個錯誤歸類，挑一種最常見的在課堂上講，而不是每個錯都改。",
+    "says": [
+     "學生一直犯同樣的錯",
+     "錯誤很多",
+     "教過還是錯"
+    ]
+   },
+   "en": {
+    "plain": "A learner's English is a system that grows step by step. Many mistakes mean they're working out a new rule, not that they're careless.",
+    "example": "A student writes \"goed\" and \"eated\". They've actually learned \"add -ed for the past\" — they just haven't met the exceptions yet.",
+    "tryNext": "Next time you mark work, group the errors by type and teach the most common one in class instead of correcting every single slip.",
+    "says": [
+     "they keep making the same mistake",
+     "so many errors",
+     "I taught it and they still get it wrong"
+    ]
+   }
+  },
+  {
+   "id": "KN-TASK-BASED-LEARNING",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "讓學生為了完成一件有意義的事而使用英文，語言在過程中被需要、被注意、被修正。",
+    "example": "與其練「問路句型」，不如給一張地圖請兩人合作規劃校外教學路線，學生自然得用問路句型。",
+    "tryNext": "下一堂課設計一個要兩人交換資訊才能完成的小任務（例如找出兩張圖的五個不同），完成後再講他們用到的句子。",
+    "says": [
+     "學生只會背句型",
+     "對話練習很假",
+     "學生不會實際用"
+    ]
+   },
+   "en": {
+    "plain": "Students use English to get something real done, so the language is needed, noticed and fixed along the way.",
+    "example": "Instead of drilling \"asking for directions\", give pairs a map and ask them to plan a class trip route. They need the phrases to get it done.",
+    "tryNext": "Next lesson, set a short task partners can only finish by swapping information — like spotting five differences between two pictures. Go over the language they used afterwards.",
+    "says": [
+     "they only memorise patterns",
+     "dialogue practice feels fake",
+     "they can't use it for real"
+    ]
+   }
+  },
+  {
+   "id": "KN-SCAFFOLDING",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "先給學生暫時的幫忙，再一步一步拿掉，最後讓他們自己完成。",
+    "example": "寫作文時先給句型框和範文，第二次只給句型框，第三次什麼都不給，學生一步步能自己寫。",
+    "tryNext": "下一堂課做一個「我先示範、我們一起做、你們自己做」的三段練習，每段之間檢查有幾個人跟得上。",
+    "says": [
+     "學生不會寫",
+     "學生不知道怎麼開始",
+     "作業太難",
+     "學生一直需要幫忙"
+    ]
+   },
+   "en": {
+    "plain": "Give students temporary help, then take it away step by step until they can do it on their own.",
+    "example": "For writing, students first get a sentence frame and a model, then just the frame, then nothing. By the third time most can write alone.",
+    "tryNext": "Next lesson, run one activity in three rounds — I do, we do, you do — and check between rounds how many are keeping up.",
+    "says": [
+     "they can't write",
+     "they don't know how to start",
+     "the task is too hard",
+     "they always need help"
+    ]
+   }
+  },
+  {
+   "id": "KN-QUESTIONING",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "問什麼問題、問完等多久，決定誰有時間想、誰能回答、能想得多深。",
+    "example": "老師問完馬上點第一個舉手的，其他人就不想了。改成問完默數五秒再點人，舉手的人多了一倍。",
+    "tryNext": "下一堂課每次提問後默數五秒才點人，數一數舉手的人數跟平常比有沒有變。",
+    "says": [
+     "問問題沒人回答",
+     "學生不舉手",
+     "只有固定幾個人回答",
+     "冷場"
+    ]
+   },
+   "en": {
+    "plain": "Which questions you ask, and how long you wait after asking, decide who gets time to think, who answers and how deep they go.",
+    "example": "The teacher took the first hand every time, so everyone else stopped thinking. Waiting a silent five seconds before choosing doubled the hands.",
+    "tryNext": "Next lesson, count five seconds in your head after every question before you call on anyone. Compare the number of hands with usual.",
+    "says": [
+     "nobody answers my questions",
+     "no hands go up",
+     "only the same few answer",
+     "awkward silence"
+    ]
+   }
+  },
+  {
+   "id": "KN-PEDAGOGICAL-CONTENT-KNOWLEDGE",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "把你懂的英文，變成學生聽得懂的例子、比喻和活動的那種本事。",
+    "example": "解釋冠詞時講規則學生聽不懂，改用「第一次提到用 a，大家都知道是哪個用 the」的故事例子，學生就懂了。",
+    "tryNext": "下一堂課挑一個你常被問的觀念，準備一個生活例子和一個學生常見的錯誤，用這兩個來解釋。",
+    "says": [
+     "不知道怎麼解釋",
+     "學生聽不懂我的解釋",
+     "很難講清楚"
+    ]
+   },
+   "en": {
+    "plain": "The skill of turning what you know about English into examples, comparisons and activities your students can follow.",
+    "example": "Explaining articles with rules went nowhere. A little story — \"a\" when you first mention something, \"the\" once everyone knows which one — did the job.",
+    "tryNext": "Pick a point students often ask about. For next lesson, prepare one everyday example and one typical student mistake, and explain it using those two.",
+    "says": [
+     "I don't know how to explain it",
+     "they don't get my explanation",
+     "hard to make it clear"
+    ]
+   }
+  },
+  {
+   "id": "KN-ERROR-TREATMENT",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "看錯誤種類、時機和學生狀態，決定要直接改、給提示還是晚點再處理。",
+    "example": "學生口說練習時每個錯都被打斷，最後乾脆不講。改成先讓他講完，最後挑一個最重要的錯一起改。",
+    "tryNext": "下一堂口說活動時，先記下學生的錯不打斷，活動結束後挑兩個最常見的全班一起看。",
+    "says": [
+     "要不要糾正",
+     "學生一直講錯",
+     "改錯學生就不講了",
+     "怎麼改錯"
+    ]
+   },
+   "en": {
+    "plain": "Depending on the kind of mistake, the moment and the student, you correct it now, give a hint, or come back to it later.",
+    "example": "Interrupting every mistake during speaking practice made one student stop talking altogether. Letting them finish and fixing one key mistake at the end worked better.",
+    "tryNext": "In your next speaking activity, note mistakes without interrupting. At the end, go over the two most common ones with the whole class.",
+    "says": [
+     "should I correct them",
+     "they keep making mistakes when speaking",
+     "they stop talking when corrected",
+     "how to correct errors"
+    ]
+   }
+  },
+  {
+   "id": "KN-TEACHER-LANGUAGE",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "老師說的話本身就是學生聽到的英文、看到的示範和互動工具，要準確也要聽得懂。",
+    "example": "老師下指令講太長，學生只聽到最後幾個字。改成短句加動作「Open your book. Page ten.」，大家就照做了。",
+    "tryNext": "下一堂課把三個常用指令改成五個字以內的短句加手勢，看學生是不是比較快照做。",
+    "says": [
+     "學生聽不懂指令",
+     "上課講太多話",
+     "我的英文指令學生不懂"
+    ]
+   },
+   "en": {
+    "plain": "What you say in class is itself the English students hear, a model they copy and a tool for interaction — it needs to be accurate and easy to follow.",
+    "example": "Long instructions meant students only caught the last few words. \"Open your book. Page ten.\" with a gesture got everyone moving.",
+    "tryNext": "Rewrite three instructions you use often as short phrases of five words or fewer, add a gesture, and see whether students follow faster.",
+    "says": [
+     "they don't understand my instructions",
+     "I talk too much",
+     "my classroom English goes over their heads"
+    ]
+   }
+  },
+  {
+   "id": "KN-BACKWARD-DESIGN",
+   "type": "practice",
+   "level": "advanced",
+   "zh": {
+    "plain": "先想好學生最後要會什麼、你要看到什麼才知道他會了，再回頭設計活動。",
+    "example": "老師先決定「學生要能用英文點餐」，再設計角色扮演當作最後檢查，最後才排前面要練的單字和句型。",
+    "tryNext": "下一個單元開始前，先寫一句「學完後學生能……」和你要怎麼看出來，再挑活動。",
+    "says": [
+     "活動很多但學生沒學會",
+     "不知道怎麼備課",
+     "課程設計"
+    ]
+   },
+   "en": {
+    "plain": "Decide first what students should be able to do and what you'd need to see to know they can — then plan the activities.",
+    "example": "The teacher starts with \"students can order food in English\", designs a role-play to check it, and only then plans the words and patterns to practise.",
+    "tryNext": "Before your next unit, write one line — \"by the end, students can…\" — and how you'll see it. Then choose activities.",
+    "says": [
+     "lots of activities but they don't learn",
+     "how do I plan a unit",
+     "unit planning"
+    ]
+   }
+  },
+  {
+   "id": "KN-CURRICULUM-ALIGNMENT",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "目標、上課內容、活動和考試都指向同一件事，學生才不會「上課學一套、考試考另一套」。",
+    "example": "上課都在練口說，期末卻只考選擇題，學生覺得口說練了沒用。加一小段口說評量後，大家更認真練。",
+    "tryNext": "對照下一次考試和這幾週的活動，找出一個上課有練但沒考，或考了但沒練的地方。",
+    "says": [
+     "教的跟考的不一樣",
+     "考試跟上課脫節",
+     "學生覺得練了沒用"
+    ]
+   },
+   "en": {
+    "plain": "Goals, lessons, activities and tests all point at the same thing, so students aren't taught one thing and tested on another.",
+    "example": "Lessons were all about speaking, but the final was multiple choice, so students decided speaking practice didn't matter. A short speaking check fixed that.",
+    "tryNext": "Compare your next test with the last few weeks of activities. Find one thing practised but not tested, or tested but never practised.",
+    "says": [
+     "what I teach isn't what's tested",
+     "the test doesn't match the lessons",
+     "students think practice is pointless"
+    ]
+   }
+  },
+  {
+   "id": "KN-LEARNING-PROGRESSION",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "能力從簡單到難的發展順序，幫你判斷學生下一步該學什麼。",
+    "example": "學生還不太會說簡單句，就要他寫複合句的作文。先確定簡單句穩了，再加 because 和 so。",
+    "tryNext": "挑一個學生卡住的能力，往前推一步，寫下「在這之前他們應該要會什麼」，下一堂課先檢查那一步。",
+    "says": [
+     "不知道下一步教什麼",
+     "學生基礎不夠",
+     "程度落差"
+    ]
+   },
+   "en": {
+    "plain": "The order in which a skill usually develops from simple to harder — it helps you decide what students need next.",
+    "example": "Students who can barely make simple sentences are asked to write essays full of complex ones. Making simple sentences solid first, then adding because and so, works better.",
+    "tryNext": "Pick a skill students are stuck on, step back once and write down what they'd need first. Check that step next lesson.",
+    "says": [
+     "what should I teach next",
+     "their basics aren't there",
+     "big gaps in level"
+    ]
+   }
+  },
+  {
+   "id": "KN-TASK-DESIGN",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "設計讓學生必須動腦、必須說或寫出東西的任務，不只是照步驟做完。",
+    "example": "填空學習單學生抄課本就能完成。改成「用三個新單字寫一則給朋友的訊息」，學生得真的思考。",
+    "tryNext": "把下一堂課一個填空練習改成一個要學生自己產出一兩句的任務，比較學生花的心力。",
+    "says": [
+     "學習單太無聊",
+     "學生抄完就沒了",
+     "活動沒有挑戰"
+    ]
+   },
+   "en": {
+    "plain": "Design tasks that make students think and say or write something, not just follow steps to the end.",
+    "example": "A gap-fill worksheet could be finished by copying from the book. \"Write a message to a friend using three new words\" made students actually think.",
+    "tryNext": "Turn one gap-fill exercise in your next lesson into a task where students produce a sentence or two of their own. Compare the effort it draws out.",
+    "says": [
+     "worksheets are boring",
+     "they just copy",
+     "activities aren't challenging"
+    ]
+   }
+  },
+  {
+   "id": "KN-CHECKPOINTS",
+   "type": "assessment",
+   "level": "basic",
+   "zh": {
+    "plain": "上課中途放幾個小檢查，馬上知道誰沒跟上，可以當場調整。",
+    "example": "講完新文法直接進練習，結果一半的人做錯。中間加一題用白板舉牌的小題，就能先發現誤會。",
+    "tryNext": "下一堂課講完重點後，用一題請全班同時舉手或寫小白板回答，看有幾個人答對再決定要不要再講一次。",
+    "says": [
+     "上完才發現學生沒懂",
+     "不知道學生懂了沒",
+     "學生假裝聽懂"
+    ]
+   },
+   "en": {
+    "plain": "Quick checks in the middle of the lesson tell you right away who's lost, so you can adjust on the spot.",
+    "example": "Going straight from a new grammar point into practice, half the class got it wrong. One mini-whiteboard question in between would have caught the confusion.",
+    "tryNext": "After the main explanation next lesson, ask one question everyone answers at once — hands, cards or mini-whiteboards. Count correct answers before deciding whether to re-teach.",
+    "says": [
+     "I only find out after class they didn't get it",
+     "I don't know if they understand",
+     "students pretend to understand"
+    ]
+   }
+  },
+  {
+   "id": "KN-LESSON-STRUCTURE",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "一堂課怎麼分段、節奏怎麼排，會影響學生專不專心、參不參與。",
+    "example": "五十分鐘一路講到底，學生後半段都在滑手機。改成講十分鐘、練十分鐘輪替，專注度好很多。",
+    "tryNext": "下一堂課把講解切成每段不超過十分鐘，中間插入一個學生要動手或開口的小活動。",
+    "says": [
+     "學生不專心",
+     "上課後半段都放空",
+     "時間不夠用",
+     "節奏"
+    ]
+   },
+   "en": {
+    "plain": "How a lesson is broken into parts and paced affects attention and participation.",
+    "example": "Fifty minutes of straight talking had students on their phones by the second half. Alternating ten minutes of input with ten of practice kept them with it.",
+    "tryNext": "Next lesson, keep each stretch of explanation under ten minutes and put a short activity in between where students write or speak.",
+    "says": [
+     "students lose focus",
+     "they drift off halfway",
+     "never enough time",
+     "pacing"
+    ]
+   }
+  },
+  {
+   "id": "KN-MATERIALS-ADAPTATION",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "依學生程度和目標調整教材，不用照本宣科，也不用全部重寫。",
+    "example": "課本文章對這班太難，老師把長句拆短、補三個關鍵字註解，內容不變，學生就讀得下去。",
+    "tryNext": "挑下一課教材中最難的一段，只改一件事（拆句、加註解或刪掉一題），看學生完成的人數。",
+    "says": [
+     "課本太難",
+     "課本太簡單",
+     "教材不適合我的學生"
+    ]
+   },
+   "en": {
+    "plain": "Adjust materials to your students' level and goals — no need to follow the book word for word or rewrite everything.",
+    "example": "The textbook passage is too hard for this class. Breaking up long sentences and glossing three key words keeps the content but makes it readable.",
+    "tryNext": "Take the hardest part of your next unit and change just one thing — split sentences, add glosses or drop a question. See how many students finish.",
+    "says": [
+     "the textbook is too hard",
+     "the textbook is too easy",
+     "the materials don't suit my students"
+    ]
+   }
+  },
+  {
+   "id": "KN-AI-OUTPUT-AUDIT",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "用 AI 做的教材，給學生前先檢查對不對、有沒有偏見、能不能用、適不適合這個年紀。",
+    "example": "AI 產生的閱讀測驗有一題答案根本不在文章裡，老師上課前自己做一遍才抓到。",
+    "tryNext": "下一次用 AI 做學習單時，自己先做完一遍，記下要改幾處，再決定要不要給學生。",
+    "says": [
+     "用 AI 出題",
+     "AI 做的教材可以用嗎",
+     "ChatGPT 做學習單"
+    ]
+   },
+   "en": {
+    "plain": "Before AI-made material reaches students, check it's correct, fair, allowed to use and right for their age.",
+    "example": "An AI-made reading quiz had a question whose answer wasn't in the text. The teacher only caught it by doing the quiz first.",
+    "tryNext": "Next time you make a worksheet with AI, do it yourself first and note how many fixes it needs before deciding to use it.",
+    "says": [
+     "making quizzes with AI",
+     "can I use AI materials",
+     "ChatGPT worksheets"
+    ]
+   }
+  },
+  {
+   "id": "KN-ACCESSIBILITY",
+   "type": "practice",
+   "level": "advanced",
+   "zh": {
+    "plain": "一開始就讓視力、聽力、語言或設備條件不同的學生都能參與。",
+    "example": "投影片字太小、顏色太淡，坐後面和視力不好的學生看不到。加大字、提高對比，全班都受惠。",
+    "tryNext": "下一堂課坐到教室最後一排看一次你的投影片，看不清楚的地方就改。",
+    "says": [
+     "學生看不到投影片",
+     "有特殊需求的學生",
+     "學生沒有電腦"
+    ]
+   },
+   "en": {
+    "plain": "Plan from the start so students with different eyesight, hearing, languages or devices can all take part.",
+    "example": "Slides with small, pale text were unreadable from the back row and for students with weaker eyesight. Bigger text and stronger contrast helped everyone.",
+    "tryNext": "Before your next lesson, sit in the back row and look at your slides. Fix anything you can't read easily.",
+    "says": [
+     "students can't see the slides",
+     "students with special needs",
+     "students without devices"
+    ]
+   }
+  },
+  {
+   "id": "KN-VALIDITY",
+   "type": "assessment",
+   "level": "advanced",
+   "zh": {
+    "plain": "考試有沒有真的考到你想考的能力，而不是考到背景知識、速度或對題型的熟悉。",
+    "example": "想考聽力，題目卻要讀很長的英文選項，結果閱讀慢的學生分數低，其實不是聽力不好。",
+    "tryNext": "看下一次考卷的一題，問自己「學生答錯，可能是因為什麼別的原因？」能改就改。",
+    "says": [
+     "考試考不出程度",
+     "分數不準",
+     "題目有問題"
+    ]
+   },
+   "en": {
+    "plain": "Whether a test really measures the skill you mean — not background knowledge, speed or familiarity with the format.",
+    "example": "A listening test came with long written options, so slow readers scored low even though their listening was fine.",
+    "tryNext": "Take one item from your next test and ask: \"If a student gets this wrong, what else could explain it?\" Fix it if you can.",
+    "says": [
+     "the test doesn't show real level",
+     "scores feel off",
+     "something's wrong with the questions"
+    ]
+   }
+  },
+  {
+   "id": "KN-FORMATIVE-ASSESSMENT",
+   "type": "assessment",
+   "level": "basic",
+   "zh": {
+    "plain": "上課過程中收集學生懂不懂的線索，馬上拿來調整你的教法和他們的學法。",
+    "example": "下課前請學生寫一張小紙條「今天最不懂的是什麼」，老師下一堂課就從大家最卡的地方開始。",
+    "tryNext": "下一堂課結束前留兩分鐘，請學生寫一句今天最不懂的地方，下一堂課先處理最多人寫的那個。",
+    "says": [
+     "不知道學生學會沒",
+     "考完才知道",
+     "怎麼知道教得有沒有用"
+    ]
+   },
+   "en": {
+    "plain": "Collecting signs of what students understand during learning — and using them right away to adjust teaching and studying.",
+    "example": "Before the bell, students write on a slip what confused them most. The next lesson starts with whatever came up most.",
+    "tryNext": "Keep two minutes at the end of the next lesson for students to write one thing they didn't get. Start the following lesson with the most common one.",
+    "says": [
+     "I don't know if they've learned it",
+     "I only find out at the test",
+     "how do I know if my teaching works"
+    ]
+   }
+  },
+  {
+   "id": "KN-ACTIONABLE-FEEDBACK",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "回饋要告訴學生下一步具體可以怎麼改，不是只有分數或「再加油」。",
+    "example": "作文只寫「文法要注意」，學生看完就收起來。改成「第二段三個動詞要改成過去式」，學生真的去改了。",
+    "tryNext": "下一次改作業時，每份只寫一個具體的下一步，並在下一堂課留五分鐘讓學生照著改。",
+    "says": [
+     "回饋沒人看",
+     "學生不看評語",
+     "改作業沒用",
+     "學生不改錯"
+    ]
+   },
+   "en": {
+    "plain": "Feedback should tell students a concrete next step, not just a mark or \"keep trying\".",
+    "example": "\"Watch your grammar\" on an essay got filed away unread. \"Change the three verbs in paragraph two to the past tense\" got acted on.",
+    "tryNext": "Next time you mark work, write just one concrete next step on each, and give five minutes in the following lesson for students to act on it.",
+    "says": [
+     "students ignore my feedback",
+     "nobody reads my comments",
+     "marking is pointless",
+     "they never fix their mistakes"
+    ]
+   }
+  },
+  {
+   "id": "KN-PARTICIPATION-STRUCTURES",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "誰說話、怎麼輪流、怎麼合作的安排方式，決定是不是每個人都有機會參與。",
+    "example": "分組討論總是同一個人在講。給每個人一個角色（提問者、記錄者、報告者），沉默的學生也有事做。",
+    "tryNext": "下一次分組時給每個人一個角色卡，並規定每人至少要說一句，觀察開口的人數。",
+    "says": [
+     "分組活動學生不開口",
+     "小組都是同一個人在講",
+     "學生不參與",
+     "分組討論冷場"
+    ]
+   },
+   "en": {
+    "plain": "How you set up who talks, how turns go and how students work together decides whether everyone gets to take part.",
+    "example": "In group discussions the same student always talks. Giving each person a role — asker, note-taker, reporter — gives quiet students something to do.",
+    "tryNext": "Next time you use groups, hand out role cards and ask everyone to say at least one sentence. Count how many speak.",
+    "says": [
+     "students stay quiet in group work",
+     "one person does all the talking",
+     "students don't take part",
+     "group discussion falls flat"
+    ]
+   }
+  },
+  {
+   "id": "KN-CLASSROOM-ROUTINES",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "固定、可預期的上課流程，讓管理少花時間，把時間留給學習。",
+    "example": "每次發學習單都要花五分鐘。固定由每排第一位去拿，兩週後一分鐘就發完。",
+    "tryNext": "挑一個每堂課都會浪費時間的環節（點名、發講義、分組），定一個固定做法並連續用兩週。",
+    "says": [
+     "上課秩序亂",
+     "浪費很多時間",
+     "學生進教室很吵"
+    ]
+   },
+   "en": {
+    "plain": "Fixed, predictable routines cut the time spent managing and leave more time for learning.",
+    "example": "Handing out worksheets took five minutes every time. Making the first student in each row collect them got it down to one minute within two weeks.",
+    "tryNext": "Pick one part of the lesson that always wastes time — taking the register, handing out papers, forming groups — set one fixed way to do it and stick with it for two weeks.",
+    "says": [
+     "the class is chaotic",
+     "so much time wasted",
+     "noisy start to lessons"
+    ]
+   }
+  },
+  {
+   "id": "KN-BEHAVIOR-SUPPORT",
+   "type": "practice",
+   "level": "advanced",
+   "zh": {
+    "plain": "用預防、教導和修復關係取代處罰，讓學生保有尊嚴也保有學習機會。",
+    "example": "學生上課一直講話，罰站沒用。課後跟他聊才知道他聽不懂，給他一個小任務後就安靜了。",
+    "tryNext": "挑一位常干擾上課的學生，下一堂課前私下跟他講一句話或給他一個小任務，看行為有沒有變。",
+    "says": [
+     "學生上課搗蛋",
+     "秩序管不動",
+     "處罰沒用",
+     "學生愛講話"
+    ]
+   },
+   "en": {
+    "plain": "Prevent, teach and repair relationships instead of punishing, so students keep their dignity and their chance to learn.",
+    "example": "A student kept chatting, and sending him out didn't help. A quiet word after class showed he was lost; giving him a small job calmed things down.",
+    "tryNext": "Pick one student who often disrupts. Before your next lesson, have a quick private word or give them a small job, and watch for changes.",
+    "says": [
+     "students misbehave",
+     "I can't control the class",
+     "punishment doesn't work",
+     "students won't stop talking"
+    ]
+   }
+  },
+  {
+   "id": "KN-LEARNER-VARIABILITY",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "程度、語言背景、興趣和需要都不一樣是常態，設計活動時就要先想到。",
+    "example": "同一班有剛從國外回來的學生，也有字母還不熟的學生。同一個題目準備兩種難度，大家都有事做。",
+    "tryNext": "下一堂課的主要活動準備一個簡單版和一個挑戰版，讓學生自己選，觀察誰選了哪個。",
+    "says": [
+     "程度落差大的班級",
+     "程度差很多",
+     "有人太快有人太慢",
+     "雙峰班"
+    ]
+   },
+   "en": {
+    "plain": "Differences in level, language background, interests and needs are normal — plan for them from the start.",
+    "example": "One class has a student just back from overseas and another still unsure of the alphabet. Two versions of the same task keep both busy.",
+    "tryNext": "Prepare an easier and a stretch version of your next main activity and let students choose. Notice who picks which.",
+    "says": [
+     "mixed-ability class",
+     "huge gap in levels",
+     "some finish early, some never finish"
+    ]
+   }
+  },
+  {
+   "id": "KN-UNIVERSAL-DESIGN",
+   "type": "practice",
+   "level": "advanced",
+   "zh": {
+    "plain": "提供多種看、做、參與的方式，讓更多學生能從同一個活動進來。",
+    "example": "說明活動時同時給口頭說明、寫在黑板上的步驟和一張示範圖，聽不懂的學生也能看懂。",
+    "tryNext": "下一次交代作業時，同時用說的、寫的和一個範例三種方式呈現，看來問「要做什麼」的人有沒有變少。",
+    "says": [
+     "學生聽不懂作業要做什麼",
+     "每個學生學習方式不同",
+     "融合教育"
+    ]
+   },
+   "en": {
+    "plain": "Offer more than one way to take in, show and engage with the same activity, so more students find a way in.",
+    "example": "Giving instructions out loud, writing the steps on the board and showing one example meant students who missed the spoken version still knew what to do.",
+    "tryNext": "Next time you set work, explain it out loud, write it down and show an example. See whether fewer students ask what they're supposed to do.",
+    "says": [
+     "they don't understand the instructions",
+     "every student learns differently",
+     "inclusive classroom"
+    ]
+   }
+  },
+  {
+   "id": "KN-TIERED-SUPPORT",
+   "type": "practice",
+   "level": "advanced",
+   "zh": {
+    "plain": "依學生目前的表現給不同程度的幫忙，進步了就調整，不把學生固定貼上某一組的標籤。",
+    "example": "小考後把需要多練的學生分出來加強，但下一次小考就重新分，不讓同一群人永遠在「慢組」。",
+    "tryNext": "下一次小考後只依這次結果分兩組練習，並告訴學生下次會重新分組。",
+    "says": [
+     "分組教學",
+     "補救教學",
+     "程度分組"
+    ]
+   },
+   "en": {
+    "plain": "Give different amounts of help based on how students are doing right now, and change it as they improve — no permanent labels.",
+    "example": "After a quiz, students who need more practice get extra help, but the groups are redone after the next quiz so nobody is stuck in the \"slow group\" for good.",
+    "tryNext": "After your next quiz, form two practice groups based on that quiz only, and tell students the groups will change next time.",
+    "says": [
+     "grouping by level",
+     "remedial teaching",
+     "streaming"
+    ]
+   }
+  },
+  {
+   "id": "KN-EVIDENCE-QUALITY",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "判斷一個研究或一個課堂觀察有多可信、在什麼條件下適用、有什麼限制。",
+    "example": "網路說「學習風格教學很有效」，但仔細看沒有可靠研究支持，老師就不必照這個重新分組。",
+    "tryNext": "下一次看到「保證有效」的教學法時，先查它在什麼樣的學生、什麼樣的班級試過，再決定要不要試。",
+    "says": [
+     "這個方法真的有效嗎",
+     "網路上的教學法可信嗎",
+     "研究怎麼看"
+    ]
+   },
+   "en": {
+    "plain": "Judging how far to trust a study or a classroom observation, when it applies and where it falls short.",
+    "example": "A post says teaching to \"learning styles\" works wonders. Looking closer, there's no solid research behind it, so there's no need to regroup the class around it.",
+    "tryNext": "Next time you see a method that \"always works\", check what kind of students and classes it was tried with before you try it.",
+    "says": [
+     "does this method really work",
+     "can I trust teaching tips online",
+     "how to read research"
+    ]
+   }
+  },
+  {
+   "id": "KN-CORRELATION-CAUSATION",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "兩件事一起變，不代表一件造成另一件；做決定前想想還有沒有別的原因。",
+    "example": "用了新 App 之後成績變好，但那段時間剛好也加了考前複習課，不能直接說是 App 的功勞。",
+    "tryNext": "下一次覺得某個做法有效時，寫下另外兩個可能也讓結果變好的原因。",
+    "says": [
+     "換了方法成績變好",
+     "是不是這個方法有用",
+     "效果怎麼判斷"
+    ]
+   },
+   "en": {
+    "plain": "Two things changing together doesn't mean one caused the other. Before deciding, think about what else might explain it.",
+    "example": "Grades went up after a new app — but extra revision classes started the same month, so the app can't take all the credit.",
+    "tryNext": "Next time something seems to work, write down two other reasons the results might have improved.",
+    "says": [
+     "grades went up after I changed something",
+     "is it really this method",
+     "how do I know it worked"
+    ]
+   }
+  },
+  {
+   "id": "KN-ACTION-RESEARCH",
+   "type": "practice",
+   "level": "advanced",
+   "zh": {
+    "plain": "老師用有步驟的方式研究自己課堂的問題，試、看、改，一輪一輪變好。",
+    "example": "老師發現學生回家都不做作業，試了兩週「作業只做五題但要訂正」，記錄繳交率，再決定要不要繼續。",
+    "tryNext": "挑一個課堂問題，下兩週只改一件事，每堂課記一個數字（例如交作業的人數），兩週後看變化。",
+    "says": [
+     "想改善教學",
+     "怎麼知道改變有沒有用",
+     "研究自己的課"
+    ]
+   },
+   "en": {
+    "plain": "Teachers studying a problem in their own classroom step by step: try something, look at what happens, adjust, repeat.",
+    "example": "Students weren't doing homework. The teacher tried two weeks of \"only five questions, but correct them\", tracked how many handed it in, and then decided whether to keep it.",
+    "tryNext": "Choose one classroom problem, change just one thing for two weeks, and note one number every lesson (like how many hand in homework). Compare after two weeks.",
+    "says": [
+     "I want to improve my teaching",
+     "how do I know if a change worked",
+     "studying my own class"
+    ]
+   }
+  },
+  {
+   "id": "KN-REFLECTIVE-CYCLE",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "看見、想想為什麼、決定、去做、再看一次，老師一圈一圈成長的方法。",
+    "example": "老師課後寫三句話：今天發生什麼、我覺得為什麼、下次要改什麼。一個月後回頭看，進步很清楚。",
+    "tryNext": "下一堂課結束後花三分鐘寫三句：發生了什麼、可能為什麼、下次改什麼。",
+    "says": [
+     "上完課很挫折",
+     "不知道怎麼進步",
+     "課後反思"
+    ]
+   },
+   "en": {
+    "plain": "Notice, think about why, decide, act, then look again — the loop teachers grow through.",
+    "example": "After each lesson the teacher writes three lines: what happened, why it might have, what to change next time. A month later the progress is easy to see.",
+    "tryNext": "After your next lesson, spend three minutes writing three lines: what happened, why it might have, and what you'll change.",
+    "says": [
+     "I feel frustrated after class",
+     "how do I get better",
+     "reflecting on lessons"
+    ]
+   }
+  },
+  {
+   "id": "KN-PEER-FEEDBACK",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "老師之間互相觀課、給回饋，重點是有根據又互相尊重，用來支持彼此，不是打分數。",
+    "example": "兩位老師約好互看一節課，只看一件事：學生開口的次數，課後交換紀錄，不評好壞。",
+    "tryNext": "找一位同事，請他下次看你上課十分鐘，只記一件你指定的事。",
+    "says": [
+     "被觀課很緊張",
+     "想跟同事交流",
+     "觀課回饋"
+    ]
+   },
+   "en": {
+    "plain": "Teachers watching each other teach and giving feedback that's grounded and respectful — to support, not to score.",
+    "example": "Two teachers agree to sit in on one lesson each and watch only one thing: how often students speak. They swap notes, no judgement.",
+    "tryNext": "Ask a colleague to watch ten minutes of your next lesson and note only one thing you choose.",
+    "says": [
+     "being observed makes me nervous",
+     "I want to learn from colleagues",
+     "lesson observation feedback"
+    ]
+   }
+  },
+  {
+   "id": "KN-GROWTH-PLAN",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "根據自己最想改善的地方，訂一個可以檢查的小目標和時間表。",
+    "example": "老師不寫「我要變成更好的老師」，而是寫「這個月每堂課提問後等五秒，月底看舉手的人數」。",
+    "tryNext": "寫下一個你這個月想改善的教學習慣，配一個每週可以數的數字。",
+    "says": [
+     "想進修但沒時間",
+     "不知道從哪裡開始進步",
+     "專業成長"
+    ]
+   },
+   "en": {
+    "plain": "A small, checkable goal and a timeline, based on what you most want to improve.",
+    "example": "Instead of \"become a better teacher\", the plan says \"wait five seconds after every question this month, and count the hands at the end of it\".",
+    "tryNext": "Write down one teaching habit you want to work on this month and one number you can count each week.",
+    "says": [
+     "no time for training",
+     "where do I start improving",
+     "professional growth"
+    ]
+   }
+  },
+  {
+   "id": "KN-CLASSROOM-LANGUAGE",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "老師上課講解、提問、回饋和管理時用的英文，要讓學生聽得懂、是真的英文、又能幫他們學。",
+    "example": "老師一直用中文下指令，學生學不到課堂英文。固定幾句簡單英文指令，兩週後學生就聽得懂了。",
+    "tryNext": "挑五句你每堂課都會說的話，下一堂課開始固定用英文說，並配上同樣的手勢。",
+    "says": [
+     "要不要全英上課",
+     "課堂英文",
+     "上課講中文還是英文"
+    ]
+   },
+   "en": {
+    "plain": "The English you use to explain, ask, give feedback and run the room — it should be clear, natural and help students learn.",
+    "example": "The teacher gave every instruction in Chinese, so students never picked up classroom English. A handful of simple, fixed English instructions were understood within two weeks.",
+    "tryNext": "Pick five things you say every lesson and start saying them in English next lesson, always with the same gesture.",
+    "says": [
+     "should I teach all in English",
+     "classroom English",
+     "Chinese or English in class"
+    ]
+   }
+  },
+  {
+   "id": "KN-TEACHER-LANGUAGE-DEVELOPMENT",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "老師自己長期維持和提升英文的計畫：多聽多讀、多說多寫、找人給回饋。",
+    "example": "老師每週聽兩集英文 podcast 並錄一段一分鐘的口說，一學期後講課流暢很多。",
+    "tryNext": "這週挑一個你上課要用的主題，先用英文錄一分鐘自己講，聽一次記下想改的地方。",
+    "says": [
+     "自己英文不夠好",
+     "怕學生問我不會的",
+     "老師英文能力"
+    ]
+   },
+   "en": {
+    "plain": "Teachers keeping up and improving their own English over time: lots of listening and reading, speaking and writing, and someone to give feedback.",
+    "example": "Two English podcasts a week and a one-minute recording of herself speaking made one teacher noticeably more fluent in class within a term.",
+    "tryNext": "This week, record yourself talking for one minute in English about a topic you'll teach. Listen back once and note what you'd change.",
+    "says": [
+     "my own English isn't good enough",
+     "afraid students will ask what I don't know",
+     "teacher English level"
+    ]
+   }
+  },
+  {
+   "id": "KN-LANGUAGE-PROFICIENCY-SCALES",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "描述語言程度等級的參照（例如 CEFR 的 A1 到 C2），用來定目標、看表現、溝通程度。",
+    "example": "家長問孩子「到底什麼程度」，老師用 CEFR 的描述說明「能用簡單句介紹自己，屬於 A1 到 A2」，家長比較懂。",
+    "tryNext": "找出你目前教材對應的 CEFR 等級，挑一句等級描述，下一堂課設計一個活動檢查學生做不做得到。",
+    "says": [
+     "學生是什麼程度",
+     "CEFR",
+     "全民英檢等級"
+    ]
+   },
+   "en": {
+    "plain": "Reference scales that describe language levels (like CEFR A1 to C2), used to set goals, read performance and talk about level.",
+    "example": "A parent asks what level their child is \"really\" at. Using the CEFR wording — can introduce themselves in simple sentences, around A1 to A2 — makes it concrete.",
+    "tryNext": "Find the CEFR level your current materials target, pick one level description and design an activity next lesson to check whether students can do it.",
+    "says": [
+     "what level are my students",
+     "CEFR",
+     "proficiency levels"
+    ]
+   }
+  },
+  {
+   "id": "KN-DIGITAL-TOOL-CHOICE",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "先想清楚上課目的和你想看到學生做什麼，再看工具合不合適、花不花錢、公不公平、有沒有隱私問題。",
+    "example": "老師想用很紅的遊戲化測驗 App，但它要學生註冊帳號，最後改用不用登入的工具。",
+    "tryNext": "下一次想用新工具前，先回答三個問題：它幫學生學什麼、學生需要帳號嗎、沒有手機的學生怎麼辦。",
+    "says": [
+     "要用什麼 App",
+     "數位工具推薦",
+     "線上教學工具"
+    ]
+   },
+   "en": {
+    "plain": "Get clear on the purpose and on what you want to see students do, then judge a tool on fit, cost, fairness and privacy.",
+    "example": "A teacher wanted a popular quiz-game app, but it needed student accounts, so they switched to a tool that works without sign-up.",
+    "tryNext": "Before trying the next new tool, answer three questions: what does it help students learn, do they need an account, and what about students without a phone?",
+    "says": [
+     "which app should I use",
+     "recommended digital tools",
+     "online teaching tools"
+    ]
+   }
+  },
+  {
+   "id": "KN-LEARNING-DATA-PRIVACY",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "學生資料能少收就少收、要先說清楚用途、不能認出是誰，而且由老師掌控。",
+    "example": "老師把學生作文貼進線上工具前，先把姓名和學校刪掉。",
+    "tryNext": "下一次把學生作業貼到任何網站或 AI 工具前，先刪掉姓名、學號和學校名稱。",
+    "says": [
+     "學生資料可以給 AI 嗎",
+     "隱私",
+     "個資"
+    ]
+   },
+   "en": {
+    "plain": "Collect as little student data as possible, say what it's for, make sure nobody can be identified, and keep the teacher in control.",
+    "example": "Before pasting a student essay into an online tool, the teacher deletes the name and school.",
+    "tryNext": "Next time you paste student work into any website or AI tool, remove names, student numbers and the school name first.",
+    "says": [
+     "can I give student data to AI",
+     "privacy",
+     "personal data"
+    ]
+   }
+  },
+  {
+   "id": "KN-HUMAN-AI-BOUNDARY",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "AI 可以幫忙解釋、出練習、給回饋，但專業判斷、打分數和老師的責任不能交給它。",
+    "example": "AI 幫學生作文標出文法錯誤很快，但要不要扣分、怎麼跟學生說，還是老師決定。",
+    "tryNext": "下一次用 AI 給學生回饋時，先自己看過並改掉至少一句，再交給學生。",
+    "says": [
+     "AI 可以幫我改作文嗎",
+     "AI 會取代老師嗎",
+     "用 AI 打分數"
+    ]
+   },
+   "en": {
+    "plain": "AI can help explain, make practice and give feedback, but professional judgement, grading and a teacher's responsibility can't be handed over.",
+    "example": "AI flags grammar errors in essays quickly, but whether to take marks off — and how to talk to the student about it — is still the teacher's call.",
+    "tryNext": "Next time you use AI for student feedback, read it first and change at least one line before students see it.",
+    "says": [
+     "can AI mark essays",
+     "will AI replace teachers",
+     "grading with AI"
+    ]
+   }
+  },
+  {
+   "id": "KN-STUDENT-RIGHTS",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "學生有受教、隱私、申訴和不被歧視的權利，是課堂決定不能越過的底線。",
+    "example": "老師想把學生的錯誤作文投影給全班看，先把名字遮住並問學生意願。",
+    "tryNext": "下一次要在課堂上公開學生作品時，先遮住姓名，並給學生說不的機會。",
+    "says": [
+     "學生權益",
+     "可以公開學生作業嗎",
+     "申訴"
+    ]
+   },
+   "en": {
+    "plain": "Students have rights to education, privacy, appeal and freedom from discrimination — the floor every classroom decision has to respect.",
+    "example": "Before projecting a student's essay with mistakes, the teacher hides the name and asks the student first.",
+    "tryNext": "Next time you show student work to the class, hide the name and give the student a chance to say no.",
+    "says": [
+     "student rights",
+     "can I show student work",
+     "appeals"
+    ]
+   }
+  },
+  {
+   "id": "KN-TEACHER-RIGHTS-DUTIES",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "老師的專業自主、勞動權益和法律上該做的事，界線在哪裡。",
+    "example": "補習班要求老師下班後隨時回家長訊息，老師先弄清楚契約怎麼寫，再跟主管討論回覆時間。",
+    "tryNext": "翻出你的聘約或工作規則，找出跟上課時數和下班聯絡有關的條文。",
+    "says": [
+     "老師的權利",
+     "下班還要回訊息",
+     "工作權益"
+    ]
+   },
+   "en": {
+    "plain": "Where the lines are on a teacher's professional freedom, employment rights and legal duties.",
+    "example": "A school expects teachers to answer parents' messages at any hour. The teacher checks the contract first, then agrees reply times with the manager.",
+    "tryNext": "Look up your contract or staff rules and find what they say about teaching hours and contact outside work.",
+    "says": [
+     "teacher rights",
+     "answering messages after hours",
+     "employment rights"
+    ]
+   }
+  },
+  {
+   "id": "KN-DUE-PROCESS",
+   "type": "concept",
+   "level": "advanced",
+   "zh": {
+    "plain": "處理牽涉學生或老師權益的事，要有公開、公平、可以申訴的正式程序。",
+    "example": "學生被懷疑作弊，老師先聽學生說明、留下紀錄，再依學校規定處理，而不是當場定罪。",
+    "tryNext": "確認你學校處理作弊或違規的流程寫在哪裡，下次遇到時照流程走。",
+    "says": [
+     "學生作弊怎麼處理",
+     "懲處流程",
+     "學生不服處分"
+    ]
+   },
+   "en": {
+    "plain": "Anything affecting a student's or teacher's rights should go through a formal process that's open, fair and can be appealed.",
+    "example": "When a student is suspected of cheating, the teacher hears their side, keeps a record and follows the school's rules instead of deciding on the spot.",
+    "tryNext": "Find where your school's procedure for cheating or misconduct is written down, so you can follow it next time.",
+    "says": [
+     "how to handle cheating",
+     "discipline procedures",
+     "students disputing a decision"
+    ]
+   }
+  },
+  {
+   "id": "KN-PARENT-COMMUNICATION",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "拿孩子實際的學習表現跟家長雙向溝通，尊重每個家庭的情況，一起幫孩子。",
+    "example": "老師不只說「孩子不認真」，而是給家長看兩份作業的前後比較，並問家長孩子在家怎麼讀書。",
+    "tryNext": "下一次聯絡家長時，附上一個孩子做得好的具體例子和一個可以在家幫忙的小事。",
+    "says": [
+     "家長溝通",
+     "家長抱怨",
+     "怎麼跟家長說孩子程度"
+    ]
+   },
+   "en": {
+    "plain": "Two-way conversations with parents built on what their child is actually doing, respecting each family's situation, to support the child together.",
+    "example": "Rather than \"your child isn't trying\", the teacher shows two pieces of work side by side and asks how the child studies at home.",
+    "tryNext": "Next time you contact a parent, include one specific thing their child did well and one small thing they could help with at home.",
+    "says": [
+     "talking to parents",
+     "parent complaints",
+     "explaining a child's level to parents"
+    ]
+   }
+  },
+  {
+   "id": "KN-PROFESSIONAL-COMMUNITY",
+   "type": "practice",
+   "level": "basic",
+   "zh": {
+    "plain": "老師們一起備課、互相看課、一起研究問題，讓個人經驗變成大家共享的專業。",
+    "example": "三位英文老師每兩週聚一次，各帶一個上課卡住的地方，一起想下一堂課可以試什麼。",
+    "tryNext": "約一位同事喝咖啡，各帶一個本週上課卡住的地方，交換一個下一堂課可以試的做法。",
+    "says": [
+     "一個人備課很累",
+     "想找人討論教學",
+     "教師社群"
+    ]
+   },
+   "en": {
+    "plain": "Teachers planning together, watching each other teach and looking into problems together, so personal experience becomes shared know-how.",
+    "example": "Three English teachers meet every two weeks, each bringing one moment that's stuck, and work out what to try next lesson.",
+    "tryNext": "Grab coffee with a colleague, each bring one thing that's stuck this week, and swap one idea to try next lesson.",
+    "says": [
+     "planning alone is exhausting",
+     "I want to talk teaching with someone",
+     "teacher community"
+    ]
+   }
+  },
+  {
+   "id": "KN-TEACHER-WELLBEING",
+   "type": "concept",
+   "level": "basic",
+   "zh": {
+    "plain": "老師的身心健康、工作量和能不能長久教下去，是持續進步的前提。",
+    "example": "老師每天改作業到半夜，上課越來越沒耐心。改成每份作業只改一個重點後，睡眠和上課狀態都變好。",
+    "tryNext": "這週挑一件最花時間的工作（改作業、備課），找一個能省一半時間的做法試一次。",
+    "says": [
+     "教書好累",
+     "工作太多",
+     "倦怠",
+     "改作業改不完"
+    ]
+   },
+   "en": {
+    "plain": "Teachers' physical and mental health, workload and ability to keep going over the years come before any long-term growth.",
+    "example": "Marking until midnight every night left one teacher short-tempered in class. Marking just one focus per assignment improved both sleep and lessons.",
+    "tryNext": "This week, pick the task that eats the most time (marking, planning) and try one way to do it in half the time.",
+    "says": [
+     "teaching is exhausting",
+     "too much work",
+     "burnout",
+     "endless marking"
+    ]
+   }
+  },
+  {
+   "id": "KN-LANGUAGE-TEST-CONSTRUCT",
+   "type": "assessment",
+   "level": "advanced",
+   "zh": {
+    "plain": "先說清楚一個測驗想測的語言能力到底是什麼，題型、評分和怎麼解讀分數才站得住。",
+    "example": "說是考「口說溝通」，評分表卻只看發音，結果很會溝通但有口音的學生分數很低。",
+    "tryNext": "拿你的口說或寫作評分表，寫一句「這份評分想知道學生能不能……」，再看每個評分項目是不是都在回答這一句。",
+    "says": [
+     "評分標準怎麼訂",
+     "口說怎麼評分",
+     "測驗設計"
+    ]
+   },
+   "en": {
+    "plain": "Being clear about exactly which language ability a test is meant to measure, so the format, marking and reading of scores hold up.",
+    "example": "A test said it measured \"spoken communication\", but the rubric only looked at pronunciation, so strong communicators with an accent scored low.",
+    "tryNext": "Take your speaking or writing rubric and write one line: \"This rubric wants to know whether students can…\". Check each criterion actually answers that.",
+    "says": [
+     "how to set marking criteria",
+     "how to grade speaking",
+     "test design"
+    ]
+   }
+  },
+  {
+   "id": "KN-WASHBACK",
+   "type": "assessment",
+   "level": "advanced",
+   "zh": {
+    "plain": "考試會反過來影響老師教什麼、怎麼教，可能是好影響也可能是壞影響。",
+    "example": "會考只考選擇題，上課就只剩刷題。學校加入口說小考後，課堂上的開口練習也變多了。",
+    "tryNext": "想想你最近一次因為考試而刪掉的活動，下一堂課找一個方法把它用五分鐘加回來。",
+    "says": [
+     "只能考試領導教學",
+     "上課都在刷題",
+     "考試影響教學"
+    ]
+   },
+   "en": {
+    "plain": "Tests shape what and how teachers teach — for better or for worse.",
+    "example": "With an all-multiple-choice exam, lessons turned into endless practice papers. Once a short speaking test was added, students started talking in class again.",
+    "tryNext": "Think of the last activity you dropped because of an exam. Find a way to bring it back for five minutes next lesson.",
+    "says": [
+     "teaching to the test",
+     "lessons are just practice papers",
+     "exams drive my teaching"
+    ]
+   }
+  },
+  {
+   "id": "KN-SCORING-CONSISTENCY",
+   "type": "assessment",
+   "level": "advanced",
+   "zh": {
+    "plain": "不同老師、不同時間改同一份作品，分數要差不多，分數才可信。",
+    "example": "兩位老師改同一篇作文差了五分。一起先看三份範例作文並對齊標準後，差距縮到一分內。",
+    "tryNext": "下一次改作文前，先挑三份作文試改，隔天再改一次同三份，看兩次分數差多少。",
+    "says": [
+     "每個老師打分不一樣",
+     "評分不一致",
+     "作文分數不公平"
+    ]
+   },
+   "en": {
+    "plain": "Different markers, or the same marker on different days, should give similar scores for the same work — that's what makes scores trustworthy.",
+    "example": "Two teachers' marks on the same essay were five points apart. After agreeing on three sample essays together, the gap shrank to one point.",
+    "tryNext": "Before marking your next batch of essays, mark three, then mark the same three again the next day and see how far apart the scores are.",
+    "says": [
+     "teachers grade differently",
+     "inconsistent marking",
+     "essay scores feel unfair"
+    ]
+   }
+  }
+ ]
+}

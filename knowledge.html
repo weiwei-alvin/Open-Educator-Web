@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Knowledge — Open Educator Web</title>
-  <meta name="description" content="Twenty-one disciplines of educator professional knowledge and a searchable knowledge graph of connected concepts.">
+  <meta name="description" content="Search teaching ideas in your own words: plain explanations, a classroom example, and one thing to try in your next lesson. Free, no sign-up.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -12,11 +12,12 @@
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="workspace.css">
   <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="knowledge.css">
   <script type="module" src="i18n.js"></script>
   <script type="module" src="nav.js"></script>
-  <script type="module" src="knowledge-graph-ui.js"></script>
+  <script type="module" src="knowledge-page.js"></script>
 </head>
-<body>
+<body class="home-poster kb-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-in">
@@ -37,66 +38,21 @@
     </div>
   </header>
   <main id="main">
-    <section class="section" id="disciplines" aria-labelledby="disciplines-heading">
+    <section class="hero kb-hero" data-kb-hero aria-labelledby="kb-heading">
       <div class="wrap">
-        <hr class="rule">
-        <h2 id="disciplines-heading">21 disciplines</h2>
-        <p class="measure">The professional knowledge behind the courses, grouped in five areas. Explore a discipline's concepts in the knowledge graph, or open its short courses in the Academy.</p>
-      <div class="area-head"><h3>Foundations of Education</h3></div>
-      <ul class="rows">
-        <li><div><h3>Educational Foundations</h3></div><a href="#knowledge-graph-explorer">Explore related concepts</a></li>
-        <li><div><h3>Educational Psychology</h3></div><a href="academy.html#find">See related short courses</a></li>
-        <li><div><h3>Learning Sciences</h3></div><a href="academy.html#find">See related short courses</a></li>
-        <li><div><h3>Philosophy and Ethics of Education</h3></div><a href="#knowledge-graph-explorer">Explore related concepts</a></li>
-      </ul>
-      <div class="area-head"><h3>Language Education Specialization</h3></div>
-      <ul class="rows">
-        <li><div><h3>English Linguistics</h3></div><a href="academy.html#find">See related short courses</a></li>
-        <li><div><h3>Second Language Acquisition</h3></div><a href="academy.html#find">See related short courses</a></li>
-        <li><div><h3>Language Teaching Methodology</h3></div><a href="academy.html#find">See related short courses</a></li>
-        <li><div><h3>English Subject Pedagogy</h3></div><a href="academy.html#find">See related short courses</a></li>
-        <li><div><h3>Teacher Language Proficiency and Classroom Language</h3></div><a href="#knowledge-graph-explorer">Explore related concepts</a></li>
-        <li><div><h3>Language Testing and Assessment</h3></div><a href="#knowledge-graph-explorer">Explore related concepts</a></li>
-      </ul>
-      <div class="area-head"><h3>Curriculum and Instruction</h3></div>
-      <ul class="rows">
-        <li><div><h3>Curriculum Design</h3></div><a href="academy.html#find">See related short courses</a></li>
-        <li><div><h3>Instructional Design</h3></div><a href="academy.html#find">See related short courses</a></li>
-        <li><div><h3>Materials Design and Resource Development</h3></div><a href="#knowledge-graph-explorer">Explore related concepts</a></li>
-        <li><div><h3>Educational Assessment</h3></div><a href="academy.html#find">See related short courses</a></li>
-        <li><div><h3>Digital Education and Artificial Intelligence</h3></div><a href="academy.html#find">See related short courses</a></li>
-      </ul>
-      <div class="area-head"><h3>Classroom and Educational Practice</h3></div>
-      <ul class="rows">
-        <li><div><h3>Classroom Management and Interaction</h3></div><a href="academy.html#find">See related short courses</a></li>
-        <li><div><h3>Differentiation and Inclusive Education</h3></div><a href="academy.html#find">See related short courses</a></li>
-        <li><div><h3>Teaching Practicum and Reflective Practice</h3></div><a href="academy.html#find">See related short courses</a></li>
-      </ul>
-      <div class="area-head"><h3>Teacher Professionalism and Educational Governance</h3></div>
-      <ul class="rows">
-        <li><div><h3>Educational Research Methods</h3></div><a href="academy.html#find">See related short courses</a></li>
-        <li><div><h3>Educational Policy, Law, and Student Rights</h3></div><a href="#knowledge-graph-explorer">Explore related concepts</a></li>
-        <li><div><h3>Professional Relationships, Career, and Teacher Wellbeing</h3></div><a href="#knowledge-graph-explorer">Explore related concepts</a></li>
-      </ul>
-      </div>
-    </section>
-
-    <section class="section" id="knowledge" aria-labelledby="knowledge-heading">
-      <div class="wrap">
-        <hr class="rule">
-        <h2 id="knowledge-heading">Knowledge — explore concepts</h2>
-        <p class="measure">Search a concept to see what it means, what it connects to, and which courses teach it.</p>
-        <div id="knowledge-graph-explorer">
-          <div class="filters">
-            <div><label for="kg-search">Search</label><input id="kg-search" type="search" data-kg-search placeholder="transfer / feedback"></div>
-            <div><label for="kg-topic">Topic</label><select id="kg-topic" data-kg-discipline><option value="">All topics</option></select></div>
-          </div>
-          <ul data-kg-list></ul>
-          <div data-kg-detail aria-live="polite"></div>
+        <h1 id="kb-heading">Find something you can try in your next lesson.</h1>
+        <p class="lede">Search in your own words: describe what's happening in class, or type the name of an idea you've heard of.</p>
+        <p class="kb-badges"><span class="preset-chip-badge">Free · no sign-up needed</span> <span class="kb-honest-line">Our own plain-language drafts, not yet reviewed by an expert.</span></p>
+        <div id="knowledge-graph-explorer" class="kb-app" data-no-i18n>
+          <noscript><p>The knowledge base search needs JavaScript. You can still open the short courses in the Academy.</p></noscript>
         </div>
+        <div id="disciplines" class="kb-filters-slot" data-kb-filters-slot data-no-i18n></div>
       </div>
     </section>
-
+    <section class="kb-results-section" data-kb-results-section aria-live="off">
+      <div class="wrap" data-kb-results data-no-i18n></div>
+      <p class="kb-visually-hidden" role="status" data-kb-status data-no-i18n></p>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-in">

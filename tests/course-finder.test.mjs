@@ -85,7 +85,11 @@ test("featured courses catalog and Academy finder/quiz separation", async () => 
   assert.ok(academy.includes('class="rows featured-courses"'));
   assert.ok(!academy.includes('class="academy-disciplines"'));
   const knowledge = await readFile(new URL("../knowledge.html", import.meta.url), "utf8");
-  assert.ok(knowledge.includes('id="disciplines"') && knowledge.includes("21 disciplines"));
+  // Knowledge shows disciplines as search filters (not a full list wall);
+  // the page loads the canonical discipline file to build them.
+  assert.ok(knowledge.includes('id="disciplines"') && knowledge.includes('src="knowledge-page.js"'));
+  const kbPage = await readFile(new URL("../knowledge-page.js", import.meta.url), "utf8");
+  assert.ok(kbPage.includes("core-disciplines.json"));
   assert.equal(finderShowsCatalog({}), false, "catalog hidden by default");
   assert.equal(finderShowsCatalog({ browseAll: true }), true);
   assert.equal(finderShowsCatalog({ query: "grammar" }), true);
