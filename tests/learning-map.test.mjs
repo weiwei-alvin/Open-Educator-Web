@@ -35,6 +35,18 @@ function makeFakeFetch({ originAManifest, peerManifest, peerCatalog, failPeer = 
   const calls = [];
   const fetchImpl = async (url) => {
     calls.push(String(url));
+    if (String(url).includes("matching-rules.json")) {
+      if (failPeer) throw new Error("Simulated peer network offline");
+      return { ok: true, status: 200, headers: new Headers({ "access-control-allow-origin": "*" }),
+        json: async () => ({ schemaVersion: "open-stack-matching-rules.v1",
+          synonyms: [
+            { pattern: "難度|太難|壓力|興趣|不想學|不喜歡", flags: "i", expand: "程度落差 差異化 differentiation levels" },
+            { pattern: "背不|記不住|隔天就忘|忘記", flags: "i", expand: "單字 記憶 vocabulary" },
+            { pattern: "不開口|口說", flags: "i", expand: "口說 不開口 speaking" },
+            { pattern: "文法", flags: "i", expand: "文法 寫作 grammar writing" },
+          ],
+          scoring: { keywordWeight: 2, titleWeight: 3, presetIdWeight: 2, minScore: 1, maxResults: 3 } }) };
+    }
     if (String(url).includes("catalog.json")) {
       if (failPeer) throw new Error("Simulated peer network offline");
       return {
@@ -197,6 +209,7 @@ test("approve fetches peer manifest & public catalog, renders 3 cards, and expor
   assert.deepEqual(calls, [
     "https://open-stack.pages.dev/agent-manifest.json",
     "https://open-stack.pages.dev/catalog.json",
+    "https://open-stack.pages.dev/matching-rules.json",
   ]);
 
   const rendered = collectText(root);
@@ -368,7 +381,7 @@ test("third card opens the keyless experiment designer from a typed challenge an
     click("Download experiment Markdown");
     assert.equal(downloads[0][2], "text/markdown");
     assert.match(downloads[0][1], /Count turns without a teacher prompt/);
-    assert.equal(calls.length, 2);
+    assert.equal(calls.length, 3);
     click("Back to learning map");
     click("Open experiment designer");
     assert.equal(root.querySelectorAll("textarea")[2].value, "Count turns without a teacher prompt");
@@ -392,7 +405,7 @@ test("consent card two columns list note separately and librarian returns materi
     root.querySelectorAll("button").find((b) => b.textContent.includes("Continue →")).dispatch("click");
     const text = collectText(root);
     assert.match(text, /What will be used to search the materials library/);
-    assert.match(text, /matched against the public catalog in your browser — it is not sent out/);
+    assert.match(text, /load the librarian's matching rules from Open Stack and run them here — your summary is not sent out/);
     assert.doesNotMatch(text, /What will be sent to Open Stack/);
     assert.match(text, /What will not be sent/);
     assert.match(text, /Your note : 每週小考一次/);

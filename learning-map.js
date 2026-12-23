@@ -854,23 +854,32 @@ export function validateManifest(manifest) {
   };
 }
 
-const MATERIAL_SYNONYMS = [
-  [/難度|太難|壓力|興趣|不想學|不喜歡|too hard|difficulty|pressure|interest|motivat/i, "程度落差 差異化 differentiation levels"],
-  [/背不|記不住|忘記|forget|memor/i, "單字 記憶 vocabulary"],
-  [/不開口|口說|speaking|silent/i, "口說 不開口 speaking"],
-];
-export function searchOpenStackMaterials(catalog, summary = {}, presetId = "") {
+// Matching rules are defined by the Open Stack librarian (matching-rules.json
+// on the peer site) and loaded after consent; this site only runs them in the
+// teacher's browser. Changing a rule on Open Stack changes results here
+// without touching this site. No rules loaded = no match claimed.
+export function searchOpenStackMaterials(catalog, summary = {}, presetId = "", rules = null) {
   const entries = Array.isArray(catalog?.entries) ? catalog.entries : [];
+  if (!rules || rules.schemaVersion !== "open-stack-matching-rules.v1") return [];
+  const scoring = rules.scoring || {};
+  const keywordWeight = Number(scoring.keywordWeight) || 0;
+  const titleWeight = Number(scoring.titleWeight) || 0;
+  const presetIdWeight = Number(scoring.presetIdWeight) || 0;
+  const minScore = Number(scoring.minScore) || 1;
   let hay = [summary.challenge, summary.confirmedHypothesis, summary.aggregateEvidence, presetId].join(" ").toLowerCase();
-  for (const [pattern, terms] of MATERIAL_SYNONYMS) if (pattern.test(hay)) hay += " " + terms;
+  for (const rule of Array.isArray(rules.synonyms) ? rules.synonyms : []) {
+    try {
+      if (new RegExp(rule.pattern, rule.flags || "i").test(hay)) hay += " " + String(rule.expand || "");
+    } catch { /* skip a malformed peer rule rather than guessing */ }
+  }
   const scored = entries.map((entry) => {
     const keys = String(entry.keywords || "").toLowerCase().split(/\s+/).filter((k) => k.length > 1);
-    let score = keys.filter((k) => hay.includes(k)).length * 2;
-    if (hay.includes(String(entry.title || "").toLowerCase())) score += 3;
-    if (presetId && String(entry.id || "").includes(presetId)) score += 2;
+    let score = keys.filter((k) => hay.includes(k)).length * keywordWeight;
+    if (hay.includes(String(entry.title || "").toLowerCase())) score += titleWeight;
+    if (presetId && String(entry.id || "").includes(presetId)) score += presetIdWeight;
     return { entry, score };
   }).sort((a, b) => b.score - a.score);
-  return scored.filter((x) => x.score > 0).map((x) => x.entry);
+  return scored.filter((x) => x.score >= minScore).map((x) => x.entry);
 }
 
 export async function fetchPeerLearningMap({
@@ -894,9 +903,13 @@ export async function fetchPeerLearningMap({
   const isOpenStack = base === OPEN_STACK;
   const catalogUrl = `${base}/${isOpenStack ? "catalog.json" : "public-catalog.json"}`;
 
-  const [manifestRes, catalogRes] = await Promise.all([
+  const rulesUrl = `${base}/matching-rules.json`;
+  const [manifestRes, catalogRes, rulesRes] = await Promise.all([
     fetchImpl(manifestUrl, { mode: "cors", redirect: "error", credentials: "omit" }),
     fetchImpl(catalogUrl, { mode: "cors", redirect: "error", credentials: "omit" }),
+    isOpenStack
+      ? fetchImpl(rulesUrl, { mode: "cors", redirect: "error", credentials: "omit" })
+      : Promise.resolve(null),
   ]);
 
   if (!manifestRes?.ok) {
@@ -906,7 +919,10 @@ export async function fetchPeerLearningMap({
     throw new Error(`Peer public catalog request failed (HTTP ${catalogRes?.status ?? "error"}) at ${catalogUrl}`);
   }
 
-  const [manifest, catalog] = await Promise.all([manifestRes.json(), catalogRes.json()]);
+  const [manifest, catalog, matchingRules] = await Promise.all([
+    manifestRes.json(), catalogRes.json(),
+    rulesRes?.ok ? rulesRes.json().catch(() => null) : Promise.resolve(null),
+  ]);
   const manifestCheck = validateManifest(manifest);
   if (!manifestCheck.valid) {
     throw new Error(`Peer manifest invalid: ${manifestCheck.reason}`);
@@ -916,7 +932,7 @@ export async function fetchPeerLearningMap({
   let coreConcept = matchApprovedMicroModule(catalog, preset);
   let librarianMaterials = [];
   if (isOpenStack || catalog?.schemaVersion === "open-stack-catalog.v1") {
-    librarianMaterials = searchOpenStackMaterials(catalog, preview.payload.summary, preset.id);
+    librarianMaterials = searchOpenStackMaterials(catalog, preview.payload.summary, preset.id, matchingRules);
     const top = librarianMaterials[0] || null;
     coreConcept = top ? {
       id: top.id, title: top.title, titleEn: top.titleEn || "", domainId: preset.domainId,
@@ -1610,7 +1626,7 @@ export function mountLearningMap(root, {
       const left = el("section", "consent-col consent-send");
       left.append(
         el("h3", "", "What will be used to search the materials library"),
-        el("p", "small muted", `Your summary is matched against the public catalog in your browser — it is not sent out. (Our materials library is called Open Stack: ${preview.destination})`),
+        el("p", "small muted", `Your summary stays in your browser: we load the librarian's matching rules from Open Stack and run them here — your summary is not sent out. (Our materials library is called Open Stack: ${preview.destination})`),
       );
       const list = el("ul", "lm-evidence-list");
       for (const [label, value] of [

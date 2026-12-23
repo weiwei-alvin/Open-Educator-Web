@@ -1436,8 +1436,7 @@ export const ZH_PATTERNS = [
   [/^Essential question: (.+)$/, (m) => `核心問題：${translateText(m[1])}`],
   [/^Estimated Time: (\d+) min$/, "預估時間：$1 分鐘"],
   [/^License: (.+)$/, (m) => `授權：${translateText(m[1])}`],
-  [/^Why: find a ready-made resource for your problem\. Your summary is matched against the public catalog in your browser — it is not sent out\. \(Library: Open Stack, (.+)\)$/, (m) => '為什麼查：幫你找一份現成教材。你的摘要只在瀏覽器裡和公開目錄比對，不會送出。（教材庫：Open Stack，' + m[1] + '）'],
-  [/^Source: (.+) · Licence: (.+)$/, (m) => '來源：' + translateText(m[1]) + ' · 授權：' + m[2]],
+    [/^Source: (.+) · Licence: (.+)$/, (m) => '來源：' + translateText(m[1]) + ' · 授權：' + m[2]],
   [/^Focus skills: (.+)$/, (m) => "重點教學能力：" + m[1].split(", ").map(translateText).join("、")],
   [/^(\d+)\. (.+)$/, (m) => `${m[1]}. ${translateText(m[2])}`],
   [/^Will send: (.+) \/ (.+)$/, (m) => `將送出：${translateText(m[1])}／${translateText(m[2])}`],
@@ -1447,6 +1446,7 @@ export const ZH_PATTERNS = [
   [/^The service answered HTTP (\d+)\. The key may still work; you can save and try\.$/,
     "服務回應 HTTP $1。金鑰可能仍可使用；你可以先儲存再試。"],
   [/^Service: (.+) · Model: (.+)$/, (m) => `服務：${translateText(m[1])} · 模型：${m[2]}`],
+  [/^Your summary stays in your browser: we load the librarian's matching rules from Open Stack and run them here — your summary is not sent out\. \(Our materials library is called Open Stack: (.+)\)$/, (m) => '你的摘要留在瀏覽器裡：我們載入 Open Stack 圖書館員的比對規則，在這裡執行，不會送出。（教材庫：Open Stack，' + m[1] + '）'],
   [/^(.+): (.+)$/, (m) => { const key = translateText(m[1]); return key === m[1] ? m[0] : key + "：" + translateText(m[2]); }],
 ];
 
