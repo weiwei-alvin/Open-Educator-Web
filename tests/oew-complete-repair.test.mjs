@@ -30,7 +30,7 @@ const click = (root, value) => {
 };
 
 test("literal user sentence selects independent vocabulary tree, never grammar or invented class data", async () => {
-  const doc = new StubDocument(); globalThis.document = doc;
+  const doc = StubDocument.homepage(); globalThis.document = doc;
   const textarea = new StubElement("textarea"); textarea.value = "我的學生背不起來單字";
   const root = new StubElement("div"), submit = new StubElement("button"), draft = store();
   let calls = 0;
@@ -41,17 +41,16 @@ test("literal user sentence selects independent vocabulary tree, never grammar o
   assert.deepEqual(app.getState().hypotheses.map(h=>h.id), ["vocabulary-retrieval","vocabulary-spacing","vocabulary-context"]);
   assert.ok(!PRESETS.grammar.keywords.includes("vocabulary"));
   assert.equal(calls, 0);
-  assert.match(collect(root), /Example only — not your classroom data/);
+  assert.match(collect(root), /common causes we wrote in advance — no AI was called/);
   assert.doesNotMatch(collect(root), /24\/28|86%|32%/);
   const preview = buildConsentPreviewFromState(app.getState());
   assert.doesNotMatch(preview.previewText, /24\/28|86%|32%/);
-  click(root, "Continue →");
+  click(root, "Find ready-made materials");
   assert.match(collect(root), /Privacy check: passed. Your data has not been sent/);
-  assert.match(collect(root), /Open Stack Librarian/);
-  assert.equal(root.querySelectorAll("details").length, 1);
-  assert.notEqual(root.querySelectorAll("details")[0].open, true);
-  click(root, "Back to Step 1");
-  click(root, "This is not my problem");
+  assert.match(collect(root), /Open Stack is our open materials library/);
+  assert.equal(root.querySelectorAll("details").length, 2);
+  for (const d of root.querySelectorAll("details")) assert.notEqual(d.open, true);
+  click(root, "Describe it again");
   assert.equal(app.getState(), null);
   assert.equal(textarea.value, "我的學生背不起來單字");
   assert.equal(JSON.parse(draft.getItem(LEARNING_DRAFT_KEY)).input, textarea.value);
@@ -77,7 +76,7 @@ test("opt-in de-identified bounded cache, ranked similar candidates, expiry and 
 });
 
 test("UI candidate reuse is explicit and sends no AI requests", async () => {
-  const doc = new StubDocument(); globalThis.document = doc;
+  const doc = StubDocument.homepage(); globalThis.document = doc;
   const db = store(), draft = store();
   // Node's language is English by default; candidate uses the same site language.
   saveDiagnosisCandidate(db, { input, diagnosis:candidate, lang:getLang(), consent:true }, validateDiagnosisPayload);

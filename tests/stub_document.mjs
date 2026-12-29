@@ -85,6 +85,17 @@ export class StubDocument {
   }
 
   /**
+   * Make a page with the homepage's input block, which learning-map.js hides and shows.
+   *
+   * :return: A StubDocument that answers ".hero-form".
+   */
+  static homepage() {
+    const page = new StubDocument();
+    page.provide(".hero-form", [new StubElement("div")]);
+    return page;
+  }
+
+  /**
    * Return the element for "#id", or the first match given with provide().
    *
    * :param selector: A CSS selector.

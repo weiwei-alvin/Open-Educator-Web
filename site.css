@@ -239,51 +239,10 @@ input[type="search"],input[type="text"],select,textarea{width:100%;font:inherit;
 .consent-col{border:1px solid var(--oew-border);border-radius:12px;padding:var(--oew-space-4)}
 @media(max-width:700px){.consent-cols{grid-template-columns:1fr}}
 
-.belief-line{margin:1.5rem 0 0;font-family:var(--font-serif,serif);color:var(--ink,#252C28)}
-.hero-form textarea{width:100%;box-sizing:border-box;background:#E5EBE2;border:1px solid var(--oew-border-strong);border-bottom:3px solid #B49A68;border-radius:8px;padding:.8rem;font:inherit;font-size:1.125rem;line-height:1.5;resize:vertical}
+.belief-line{margin:1.5rem 0 0;font-family:var(--font-serif,serif);color:var(--oew-ink)}
+.hero-form textarea{width:100%;box-sizing:border-box;background:var(--oew-pale-sage);border:1px solid var(--oew-border-strong);border-bottom:3px solid var(--oew-gold);border-radius:8px;padding:.8rem;font:inherit;font-size:1.125rem;line-height:1.5;resize:vertical}
 .hero-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--oew-space-4);list-style:none;margin:1.25rem 0 0;padding:0}
-.hero-roles li{border-top:2px solid #244D40;padding-top:.5rem}
-.hero-roles strong{display:block;color:#244D40}
+.hero-roles li{border-top:2px solid var(--oew-pine-700);padding-top:.5rem}
+.hero-roles strong{display:block;color:var(--oew-pine-700)}
 .hero-roles span{color:var(--oew-text-muted);font-size:var(--oew-text-small)}
 @media(max-width:700px){.hero-roles{grid-template-columns:1fr}}
-
-/* Homepage Claude poster palette (user-approved 2026-12-23): deep green + bright yellow.
-   Yellow always pairs with near-black text for WCAG contrast; white text on deep green. */
-body.home-poster{--poster-green:#1d4a38;--poster-green-deep:#143628;--poster-yellow:#f2e14c;--poster-ink:#161a17;background:var(--poster-green)}
-body.home-poster .site-header{background:var(--poster-green);border-bottom:1px solid rgba(255,255,255,.25)}
-body.home-poster .wordmark,body.home-poster #siteNav a,body.home-poster .lang-btn{color:#fff}
-body.home-poster .wordmark em{color:var(--poster-yellow)}
-body.home-poster #siteNav a:hover,body.home-poster #siteNav a[aria-current="page"]{color:var(--poster-yellow);border-bottom-color:var(--poster-yellow)}
-body.home-poster .menu-btn{background:transparent;color:#fff;border-color:#fff}
-body.home-poster .lang-btn{background:transparent;border-color:rgba(255,255,255,.6)}
-body.home-poster .lang-btn[aria-pressed="true"]{background:var(--poster-yellow);color:var(--poster-ink);border-color:var(--poster-yellow)}
-body.home-poster .hero{background:var(--poster-green);border-bottom:0;color:#fff}
-body.home-poster .hero h1,body.home-poster .hero h1 .line2,body.home-poster .lede,body.home-poster .hero-mission{color:#fff}
-body.home-poster .hero-form{background:transparent;border:0;padding:0}
-body.home-poster .hero-input-label{color:#fff}
-body.home-poster .hero-form .muted{color:#e8f0ea}
-body.home-poster .hero-form textarea{background:var(--poster-yellow);color:var(--poster-ink);border:0;border-bottom:0;border-radius:2px;font-weight:700;font-size:1.375rem;padding:1rem}
-body.home-poster .hero-form textarea::placeholder{color:#3d4420}
-body.home-poster .btn-primary{background:var(--poster-yellow);color:var(--poster-ink);border-color:var(--poster-yellow);font-weight:700}
-body.home-poster .btn-primary:hover{background:#fff36b;color:var(--poster-ink)}
-body.home-poster .preset-chip{background:transparent;color:#fff;border:0;border-bottom:2px solid rgba(255,255,255,.7);border-radius:0;padding:.5rem .25rem}
-body.home-poster .preset-chip:hover{background:rgba(255,255,255,.12);color:#fff;border-bottom-color:var(--poster-yellow)}
-body.home-poster .preset-chip--featured{border-bottom-color:var(--poster-yellow)}
-body.home-poster .preset-chip-badge{background:var(--poster-yellow);color:var(--poster-ink)}
-body.home-poster .hero-roles li{border-top:2px solid rgba(255,255,255,.55)}
-body.home-poster .hero-roles strong{color:#fff}
-body.home-poster .hero-roles span{color:#e8f0ea}
-body.home-poster .belief-line{color:#fff}
-body.home-poster #privacy-line{color:#e8f0ea}
-body.home-poster .lm-step-card{background:#fff;color:var(--poster-ink);border:0;border-top:10px solid var(--poster-yellow);border-radius:2px}
-body.home-poster .lm-step-card h2,body.home-poster .lm-step-card h3{color:var(--poster-ink)}
-body.home-poster .lm-bottleneck-box{background:var(--poster-yellow);color:var(--poster-ink);border:0;font-weight:700}
-body.home-poster .consent-send{background:var(--poster-yellow);color:var(--poster-ink);border:0}
-body.home-poster .consent-send .muted{color:#333a1e}
-body.home-poster .consent-keep{background:var(--poster-green);color:#fff;border:0}
-body.home-poster .consent-keep h3,body.home-poster .consent-keep .muted{color:#fff}
-body.home-poster .lm-result-card{border-top:6px solid var(--poster-yellow)}
-body.home-poster .site-footer{background:var(--poster-green-deep);color:#fff}
-body.home-poster .site-footer .wordmark,body.home-poster .site-footer nav a,body.home-poster .site-footer .muted{color:#fff}
-body.home-poster :focus-visible{outline:3px solid var(--poster-yellow);outline-offset:2px}
-body.home-poster .lm-step-card :focus-visible{outline-color:var(--poster-green)}
